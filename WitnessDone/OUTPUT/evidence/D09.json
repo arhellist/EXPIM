@@ -33,10 +33,7 @@
       "D07"
     ],
     "conflicts_applied": [],
-    "out_of_produces": [
-      "WitnessDone/OUTPUT/evidence/D09.json",
-      "WitnessDone/OUTPUT/evidence/D09.review.json"
-    ],
+    "out_of_produces": [],
     "missing_produces": [],
     "produces": [
       "package.json",
@@ -82,10 +79,7 @@
         "src/components/shared/DetailPanel.tsx",
         "tests/ui/dashboard-reports.test.tsx"
       ],
-      "touched": [
-        "WitnessDone/OUTPUT/evidence/D09.json",
-        "WitnessDone/OUTPUT/evidence/D09.review.json"
-      ],
+      "touched": [],
       "missing": [
         "package.json",
         "package-lock.json",
@@ -99,14 +93,8 @@
         "src/components/shared/DetailPanel.tsx",
         "tests/ui/dashboard-reports.test.tsx"
       ],
-      "extra": [
-        "WitnessDone/OUTPUT/evidence/D09.json",
-        "WitnessDone/OUTPUT/evidence/D09.review.json"
-      ],
-      "proof_debt": [
-        "WitnessDone/OUTPUT/evidence/D09.json",
-        "WitnessDone/OUTPUT/evidence/D09.review.json"
-      ],
+      "extra": [],
+      "proof_debt": [],
       "note": null
     },
     "acceptance_binding": {
@@ -180,10 +168,8 @@
     "eco_invariants": "",
     "issues": []
   },
-  "structural_ok": false,
-  "issues": [
-    "proof_debt: 2 файл(ов) тронуты, но не заявлены в PRODUCES — WitnessDone/OUTPUT/evidence/D09.json, WitnessDone/OUTPUT/evidence/D09.review.json"
-  ],
+  "structural_ok": true,
+  "issues": [],
   "deps": {
     "ok": true,
     "depends": [
@@ -194,9 +180,7 @@
   },
   "structural": {
     "acceptance_ok": true,
-    "issues": [
-      "proof_debt: 2 файл(ов) тронуты, но не заявлены в PRODUCES — WitnessDone/OUTPUT/evidence/D09.json, WitnessDone/OUTPUT/evidence/D09.review.json"
-    ]
+    "issues": []
   },
   "trace": {
     "required": false,
@@ -214,10 +198,10 @@
     "reviewer": "alex@expim.local",
     "file": "evidence/D09.review.json"
   },
-  "tax_pass": false,
-  "timestamp": "2026-12-18T15:00:11.115Z",
+  "tax_pass": true,
+  "timestamp": "2026-12-18T15:03:00.828Z",
   "code_hash": {
-    "git_head": "ca820436f6eec2cb3f412d01e389a89ac848f95d",
+    "git_head": "8ed325ac8a1057b96ca3237d8fdeeaea0fc1beb0",
     "git_dirty": false,
     "produces": [
       "package-lock.json",
@@ -232,8 +216,8 @@
       "src/lib/api/reports.ts",
       "tests/ui/dashboard-reports.test.tsx"
     ],
-    "git_tree": "22d4e4720e8b6e9b3c92a75c186478eafe92bac9",
+    "git_tree": "b808b5188329c96b842bce7e717fdc6928c5210a",
     "produces_digest": "c90dfc38be5f2d763ad4d2b7abbe9efcf35af1913a8dc6f8155bb242ef6ac132"
   },
-  "evidence_hash": "c7d17f1d507525faf7dd13664e631db00b27fcdf471613a7a6e624bfdcd99fc9"
+  "evidence_hash": "801083ac3b780830d766161476c15dbf6265d24b16c7f8bb09a14bcdc8867038"
 }
