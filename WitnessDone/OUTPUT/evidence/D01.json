@@ -175,9 +175,9 @@
     "issues": []
   },
   "tax_pass": true,
-  "timestamp": "2026-12-18T16:14:05.783Z",
+  "timestamp": "2026-12-18T16:18:01.211Z",
   "code_hash": {
-    "git_head": "c216c9fa9b4ac0fbf91c6f4a55ac22fd167763a2",
+    "git_head": "9d18155b9525715833f0e61f8f3d10a2c47ed7aa",
     "git_dirty": false,
     "produces": [
       ".env.example",
@@ -274,8 +274,8 @@
       "tsconfig.json",
       "vitest.config.ts"
     ],
-    "git_tree": "afb0968ae332b6a358b70ad6a079a7a977637c6e",
+    "git_tree": "934cb3bd4bc8b7f733284db3c5fefed253c0af7d",
     "produces_digest": "d136efce85a54fe9bdadccd56ed52e5a6240e639fc1cdfa5d4908eaee428ea1e"
   },
-  "evidence_hash": "613e9cbdf0b90412c052928565d68412814e3b47bbc8cb82b01265540ac5b440"
+  "evidence_hash": "4c415c6ad76feb6f50e6344670c85362f0cfb807b68a20308a4308d7ebb6bedb"
 }
