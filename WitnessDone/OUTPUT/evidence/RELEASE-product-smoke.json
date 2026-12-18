@@ -97,13 +97,13 @@
   },
   "issues": [],
   "tax_pass": true,
-  "timestamp": "2026-12-18T15:44:54.401Z",
+  "timestamp": "2026-12-18T17:59:49.833Z",
   "evidence_name": "RELEASE-product-smoke.json",
   "code_hash": {
-    "git_head": "2f0488cb0fa58be49e686fffda8f4de91019033c",
+    "git_head": "15292c2d146b838c3ded7c731c960c17b8c520a4",
     "git_dirty": null,
     "produces": [],
-    "git_tree": "4a7307c87246be16a6db2bf2c2de068e8839b9b8"
+    "git_tree": "04668e41a98e96ae383a8bfa89133407e1087bce"
   },
-  "evidence_hash": "241b02f9dfb66a879e9e82dd78048e2678d1b13c91dab82e4a2b1a68ce31d84f"
+  "evidence_hash": "f7aaa87057dd191c0b6056956f005b0e99ebed75b01f7bb47fb23e5337fa4b1c"
 }
