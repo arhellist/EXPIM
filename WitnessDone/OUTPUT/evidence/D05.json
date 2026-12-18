@@ -177,9 +177,9 @@
     "file": "evidence/D05.review.json"
   },
   "tax_pass": true,
-  "timestamp": "2026-12-18T11:11:58.802Z",
+  "timestamp": "2026-12-18T18:22:36.478Z",
   "code_hash": {
-    "git_head": "b64a1276b119613aa0f3b747cff6377ee28c6560",
+    "git_head": "7987ead2ee7b7740f976056de4c0f70b0cc7b648",
     "git_dirty": false,
     "produces": [
       "src/app/api/sales/route.ts",
@@ -188,8 +188,8 @@
       "src/lib/validation/sales.ts",
       "tests/api/sales.test.ts"
     ],
-    "git_tree": "fb583551bd6009d10a8e454e16c87fb14e440061",
+    "git_tree": "11ec5a8e10790053ded2d37b26a3e1ff23a070c8",
     "produces_digest": "c7315efda68e7d620abce69abd1a5b555bcc7c54477cbdf0ee0ecf9f5eb16469"
   },
-  "evidence_hash": "1fbde0a50d185ee88c3a3038ffa3f998e0ee3167224ad482a117c65829d780e6"
+  "evidence_hash": "5c8c88fe398010b75bca3d265614baaf551d96589cdea6dcd6865d6133f5603b"
 }
