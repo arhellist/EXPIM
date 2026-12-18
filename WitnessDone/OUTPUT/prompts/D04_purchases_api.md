@@ -72,6 +72,8 @@ GATE: none
 
 ## PRODUCES
 
+- package.json
+- package-lock.json
 - src/app/api/purchases/route.ts
 - src/lib/validation/purchases.ts
 - src/infrastructure/repositories/purchaseRepository.ts
