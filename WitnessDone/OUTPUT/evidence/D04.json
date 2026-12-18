@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "d": "D04",
+  "level": "L2",
+  "gate": "pre_ci",
+  "producer": "arhellist@mail.ru",
+  "commands_skipped": false,
+  "scopes": {
+    "unit": true,
+    "module": true,
+    "app": true,
+    "eco": true
+  },
+  "fit": {
+    "ops_checked": [
+      "GET /api/purchases",
+      "POST /api/purchases"
+    ],
+    "acceptance_ids": [
+      "A04.1",
+      "A04.2",
+      "A04.3",
+      "A04.4",
+      "A04.5",
+      "A04.6"
+    ],
+    "acceptance_source": "prompt",
+    "depends_done": [
+      "D03"
+    ],
+    "conflicts_applied": [],
+    "out_of_produces": [],
+    "missing_produces": [],
+    "produces": [
+      "package.json",
+      "package-lock.json",
+      "src/app/api/purchases/route.ts",
+      "src/lib/validation/purchases.ts",
+      "src/infrastructure/repositories/purchaseRepository.ts",
+      "src/infrastructure/audit/auditLog.ts",
+      "tests/api/purchases.test.ts"
+    ],
+    "conflicts_ref": "none (поле не указано)",
+    "acceptance_min": 6,
+    "acceptance_max": 12,
+    "conflicts_ref_file": "docs/07_conflicts.md",
+    "conflicts_blockers": [],
+    "invariants": {
+      "catalog": "/home/alex/Документы/Проекты/EXPIM/WitnessDone/OUTPUT/docs/project-invariants.md",
+      "catalog_exists": false,
+      "module": "",
+      "selected": [],
+      "referenced": [],
+      "waived": [],
+      "skip_reason": null,
+      "issues": []
+    },
+    "plan": {
+      "ok": true,
+      "base": "HEAD",
+      "declared": [
+        "package.json",
+        "package-lock.json",
+        "src/app/api/purchases/route.ts",
+        "src/lib/validation/purchases.ts",
+        "src/infrastructure/repositories/purchaseRepository.ts",
+        "src/infrastructure/audit/auditLog.ts",
+        "tests/api/purchases.test.ts"
+      ],
+      "touched": [],
+      "missing": [
+        "package.json",
+        "package-lock.json",
+        "src/app/api/purchases/route.ts",
+        "src/lib/validation/purchases.ts",
+        "src/infrastructure/repositories/purchaseRepository.ts",
+        "src/infrastructure/audit/auditLog.ts",
+        "tests/api/purchases.test.ts"
+      ],
+      "extra": [],
+      "proof_debt": [],
+      "note": null
+    },
+    "acceptance_binding": {
+      "ok": true,
+      "bound_ids": [
+        "A04.1",
+        "A04.2",
+        "A04.3",
+        "A04.4",
+        "A04.5",
+        "A04.6"
+      ],
+      "unbound": [],
+      "phantom": [],
+      "hollow": [],
+      "skipped": [],
+      "exempt": [],
+      "phrase_missing": [],
+      "files": [
+        "tests/api/purchases.test.ts"
+      ],
+      "binding_hash": "514bd21351ccda3f20683dbb2a8db20977180d72fbf129f06e83a1b238b03004"
+    }
+  },
+  "commands": [
+    {
+      "cmd": "npm run lint",
+      "exit": 0
+    },
+    {
+      "cmd": "npx tsc --noEmit",
+      "exit": 0
+    },
+    {
+      "cmd": "npm test",
+      "exit": 0
+    }
+  ],
+  "module": {
+    "ok": true,
+    "module": "none"
+  },
+  "app": {
+    "ok": true,
+    "ops_checked": [
+      "GET /api/purchases",
+      "POST /api/purchases"
+    ],
+    "declared_ops": [
+      "GET /api/dashboard",
+      "GET /api/integrations/jobs",
+      "GET /api/inventory",
+      "GET /api/operations/{type}/{id}/details",
+      "GET /api/products",
+      "GET /api/purchases",
+      "GET /api/reports/marketplaces",
+      "GET /api/reports/products",
+      "GET /api/sales",
+      "POST /api/integrations/{marketplace}/sync",
+      "POST /api/purchases",
+      "POST /api/sales"
+    ],
+    "missing": [],
+    "note": null
+  },
+  "eco": {
+    "ok": true,
+    "eco_invariants": "",
+    "issues": []
+  },
+  "structural_ok": false,
+  "issues": [
+    "review: review отсутствует: evidence/D04.review.json"
+  ],
+  "deps": {
+    "ok": true,
+    "depends": [
+      "D03"
+    ],
+    "notDone": []
+  },
+  "structural": {
+    "acceptance_ok": true,
+    "issues": [
+      "review: review отсутствует: evidence/D04.review.json"
+    ]
+  },
+  "trace": {
+    "required": false,
+    "ok": true,
+    "file": "evidence/D04.trace.json",
+    "hash": null,
+    "entries": 0,
+    "issues": []
+  },
+  "review": {
+    "required": true,
+    "ok": false,
+    "issues": [
+      "review отсутствует: evidence/D04.review.json"
+    ],
+    "verdict": null,
+    "reviewer": null,
+    "file": "evidence/D04.review.json"
+  },
+  "tax_pass": false,
+  "timestamp": "2026-12-18T11:05:53.671Z",
+  "code_hash": {
+    "git_head": "c4463cbfb589e77a1d3a52e9c32ac5e6a049f0a5",
+    "git_dirty": false,
+    "produces": [
+      "package-lock.json",
+      "package.json",
+      "src/app/api/purchases/route.ts",
+      "src/infrastructure/audit/auditLog.ts",
+      "src/infrastructure/repositories/purchaseRepository.ts",
+      "src/lib/validation/purchases.ts",
+      "tests/api/purchases.test.ts"
+    ],
+    "git_tree": "6bc55cf55110f00f43d3fd194ef19cc34449e10b",
+    "produces_digest": "87c0335e746a9c361110d353e2c801b5e6fd24a8467b1fe6ad65d148021b2119"
+  },
+  "evidence_hash": "0f22414b24f51dbace321637e6c0e974b4d0821a4230ab9500fa114282fe9df9"
+}
