@@ -77,11 +77,11 @@ GATE: human confirm before coding
 |------|----------|
 | module | none |
 | conflicts_ref | none |
-| app_contracts | none |
+| app_contracts | GET /api/products |
 | runtime_trace_required | yes |
 | depends_done | D01 |
 | eco_invariants | no-secrets |
-| acceptance_ops | A02.1, A02.2, A02.3 (spot-check SQL на human confirm) |
+| acceptance_ops | A02.1, A02.2, A02.3 |
 | pre_ci | required |
 | pre_release | skip |
 

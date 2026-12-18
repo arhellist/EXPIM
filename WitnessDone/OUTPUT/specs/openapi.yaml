@@ -1,0 +1,39 @@
+openapi: 3.0.3
+info:
+  title: EXPIM API
+  version: 0.1.0
+paths:
+  /api/dashboard:
+    get:
+      operationId: getDashboard
+  /api/purchases:
+    get:
+      operationId: listPurchases
+    post:
+      operationId: createPurchase
+  /api/sales:
+    get:
+      operationId: listSales
+    post:
+      operationId: createSale
+  /api/products:
+    get:
+      operationId: listProducts
+  /api/inventory:
+    get:
+      operationId: getInventory
+  /api/reports/products:
+    get:
+      operationId: reportProducts
+  /api/reports/marketplaces:
+    get:
+      operationId: reportMarketplaces
+  /api/operations/{type}/{id}/details:
+    get:
+      operationId: operationDetails
+  /api/integrations/{marketplace}/sync:
+    post:
+      operationId: syncMarketplace
+  /api/integrations/jobs:
+    get:
+      operationId: listSyncJobs
