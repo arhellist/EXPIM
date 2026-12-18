@@ -31,13 +31,7 @@
       "D05"
     ],
     "conflicts_applied": [],
-    "out_of_produces": [
-      "WitnessDone/OUTPUT/evidence/D10a.json",
-      "src/app/(app)/integrations/page.tsx",
-      "src/components/integrations/JobsTable.tsx",
-      "src/components/integrations/SyncCards.tsx",
-      "tests/ui/integrations.test.tsx"
-    ],
+    "out_of_produces": [],
     "missing_produces": [],
     "produces": [
       "src/infrastructure/marketplace/types.ts",
@@ -73,13 +67,7 @@
         "src/app/api/integrations/jobs/route.ts",
         "tests/api/integrations-sync.test.ts"
       ],
-      "touched": [
-        "WitnessDone/OUTPUT/evidence/D10a.json",
-        "src/app/(app)/integrations/page.tsx",
-        "src/components/integrations/JobsTable.tsx",
-        "src/components/integrations/SyncCards.tsx",
-        "tests/ui/integrations.test.tsx"
-      ],
+      "touched": [],
       "missing": [
         "src/infrastructure/marketplace/types.ts",
         "src/infrastructure/marketplace/MockMarketplaceAdapters.ts",
@@ -88,12 +76,8 @@
         "src/app/api/integrations/jobs/route.ts",
         "tests/api/integrations-sync.test.ts"
       ],
-      "extra": [
-        "WitnessDone/OUTPUT/evidence/D10a.json"
-      ],
-      "proof_debt": [
-        "WitnessDone/OUTPUT/evidence/D10a.json"
-      ],
+      "extra": [],
+      "proof_debt": [],
       "note": null
     },
     "acceptance_binding": {
@@ -165,10 +149,8 @@
     "eco_invariants": "",
     "issues": []
   },
-  "structural_ok": false,
-  "issues": [
-    "proof_debt: 1 файл(ов) тронуты, но не заявлены в PRODUCES — WitnessDone/OUTPUT/evidence/D10a.json"
-  ],
+  "structural_ok": true,
+  "issues": [],
   "deps": {
     "ok": true,
     "depends": [
@@ -179,9 +161,7 @@
   },
   "structural": {
     "acceptance_ok": true,
-    "issues": [
-      "proof_debt: 1 файл(ов) тронуты, но не заявлены в PRODUCES — WitnessDone/OUTPUT/evidence/D10a.json"
-    ]
+    "issues": []
   },
   "trace": {
     "required": false,
@@ -199,10 +179,10 @@
     "reviewer": "alex@expim.local",
     "file": "evidence/D10a.review.json"
   },
-  "tax_pass": false,
-  "timestamp": "2026-12-18T15:14:58.922Z",
+  "tax_pass": true,
+  "timestamp": "2026-12-18T15:16:51.562Z",
   "code_hash": {
-    "git_head": "4d275c9ac28ef6283db7e8bf4f2830d9e5ac2564",
+    "git_head": "d17fce7ac137849df86d848df9231638df07ac3f",
     "git_dirty": false,
     "produces": [
       "src/app/api/integrations/[marketplace]/sync/route.ts",
@@ -212,8 +192,8 @@
       "src/infrastructure/marketplace/types.ts",
       "tests/api/integrations-sync.test.ts"
     ],
-    "git_tree": "0d85506e2c6187ab312c8ee14d4ec3b651f4721c",
+    "git_tree": "3337bb126483f999710b0714a136cd797781b144",
     "produces_digest": "dc47808fed6a6aea68881e8f532ff372cea12fafd75e6a39fdc6bdcd24993ae7"
   },
-  "evidence_hash": "a19dd7b5d57acf645c431acc5863d5df5c2c8571862116ce92469d1a9a4eef6f"
+  "evidence_hash": "4d0126562ab9f1eb1775160bd4c5eadd6c6c815db3f66a64d04803912f753905"
 }
