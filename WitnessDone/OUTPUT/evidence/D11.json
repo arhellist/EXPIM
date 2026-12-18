@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "d": "D11",
+  "level": "L2",
+  "gate": "pre_ci",
+  "producer": "arhellist@mail.ru",
+  "commands_skipped": false,
+  "scopes": {
+    "unit": true,
+    "module": true,
+    "app": true,
+    "eco": true
+  },
+  "fit": {
+    "ops_checked": [
+      "GET /api/dashboard"
+    ],
+    "acceptance_ids": [
+      "A11.1",
+      "A11.2",
+      "A11.3",
+      "A11.4",
+      "A11.5",
+      "A11.6",
+      "A11.7"
+    ],
+    "acceptance_source": "prompt",
+    "depends_done": [
+      "D06",
+      "D10a",
+      "D01"
+    ],
+    "conflicts_applied": [],
+    "out_of_produces": [],
+    "missing_produces": [],
+    "produces": [
+      "queries/reports.sql",
+      "README.md",
+      "src/middleware.ts",
+      ".github/workflows/ci.yml",
+      "scripts/run-reports-sql.ts",
+      "tests/platform/auth-middleware.test.ts",
+      "tests/platform/reports-sql.test.ts"
+    ],
+    "conflicts_ref": "none (поле не указано)",
+    "acceptance_min": 6,
+    "acceptance_max": 12,
+    "conflicts_ref_file": "docs/07_conflicts.md",
+    "conflicts_blockers": [],
+    "invariants": {
+      "catalog": "/home/alex/Документы/Проекты/EXPIM/WitnessDone/OUTPUT/docs/project-invariants.md",
+      "catalog_exists": false,
+      "module": "",
+      "selected": [],
+      "referenced": [],
+      "waived": [],
+      "skip_reason": null,
+      "issues": []
+    },
+    "plan": {
+      "ok": true,
+      "base": "HEAD",
+      "declared": [
+        "queries/reports.sql",
+        "README.md",
+        "src/middleware.ts",
+        ".github/workflows/ci.yml",
+        "scripts/run-reports-sql.ts",
+        "tests/platform/auth-middleware.test.ts",
+        "tests/platform/reports-sql.test.ts"
+      ],
+      "touched": [],
+      "missing": [
+        "queries/reports.sql",
+        "README.md",
+        "src/middleware.ts",
+        ".github/workflows/ci.yml",
+        "scripts/run-reports-sql.ts",
+        "tests/platform/auth-middleware.test.ts",
+        "tests/platform/reports-sql.test.ts"
+      ],
+      "extra": [],
+      "proof_debt": [],
+      "note": null
+    },
+    "acceptance_binding": {
+      "ok": true,
+      "bound_ids": [
+        "A11.1",
+        "A11.2",
+        "A11.3",
+        "A11.4",
+        "A11.5",
+        "A11.6",
+        "A11.7"
+      ],
+      "unbound": [],
+      "phantom": [],
+      "hollow": [],
+      "skipped": [],
+      "exempt": [],
+      "phrase_missing": [],
+      "files": [
+        "tests/platform/auth-middleware.test.ts",
+        "tests/platform/reports-sql.test.ts"
+      ],
+      "binding_hash": "b269c3181688ea1021b7329fd6fe2feeb100fec0e4e56bb918f13ca28481b338"
+    }
+  },
+  "commands": [
+    {
+      "cmd": "npm run lint",
+      "exit": 0
+    },
+    {
+      "cmd": "npx tsc --noEmit",
+      "exit": 0
+    },
+    {
+      "cmd": "npm test",
+      "exit": 0
+    }
+  ],
+  "module": {
+    "ok": true,
+    "module": "none"
+  },
+  "app": {
+    "ok": true,
+    "ops_checked": [
+      "GET /api/dashboard"
+    ],
+    "declared_ops": [
+      "GET /api/dashboard",
+      "GET /api/integrations/jobs",
+      "GET /api/inventory",
+      "GET /api/operations/{type}/{id}/details",
+      "GET /api/products",
+      "GET /api/purchases",
+      "GET /api/reports/marketplaces",
+      "GET /api/reports/products",
+      "GET /api/sales",
+      "POST /api/integrations/{marketplace}/sync",
+      "POST /api/purchases",
+      "POST /api/sales"
+    ],
+    "missing": [],
+    "note": null
+  },
+  "eco": {
+    "ok": true,
+    "eco_invariants": "no-secrets",
+    "issues": []
+  },
+  "structural_ok": false,
+  "issues": [
+    "review: review отсутствует: evidence/D11.review.json"
+  ],
+  "deps": {
+    "ok": true,
+    "depends": [
+      "D06",
+      "D10a",
+      "D01"
+    ],
+    "notDone": []
+  },
+  "structural": {
+    "acceptance_ok": true,
+    "issues": [
+      "review: review отсутствует: evidence/D11.review.json"
+    ]
+  },
+  "trace": {
+    "required": false,
+    "ok": true,
+    "file": "evidence/D11.trace.json",
+    "hash": null,
+    "entries": 0,
+    "issues": []
+  },
+  "review": {
+    "required": true,
+    "ok": false,
+    "issues": [
+      "review отсутствует: evidence/D11.review.json"
+    ],
+    "verdict": null,
+    "reviewer": null,
+    "file": "evidence/D11.review.json"
+  },
+  "tax_pass": false,
+  "timestamp": "2026-12-18T15:28:14.024Z",
+  "code_hash": {
+    "git_head": "1319b992f417b4365a31009582128b1e8c9e5ea5",
+    "git_dirty": false,
+    "produces": [
+      ".github/workflows/ci.yml",
+      "README.md",
+      "queries/reports.sql",
+      "scripts/run-reports-sql.ts",
+      "src/middleware.ts",
+      "tests/platform/auth-middleware.test.ts",
+      "tests/platform/reports-sql.test.ts"
+    ],
+    "git_tree": "c602fca87e160675ac307210676b47b6702966b9",
+    "produces_digest": "cd97c8c4df39f385e2c6dda81dd03a56ccac894012dbcf30d06c5da48197a382"
+  },
+  "evidence_hash": "cb1f81c668f4e5a07cfaa62ddcbbe7143f148405df0897cf0cfa64b6560a2cb1"
+}
