@@ -16,4 +16,4 @@
 | D09 | done | dashboard UI — evidence/D09.json |
 | D10 | done | integrations D10a+D10b — evidence/D10a.json, D10b.json |
 | D10a | done | mock sync API — evidence/D10a.json |
-| D11 | not_started | SQL, README, CI |
+| D11 | done | SQL, README, CI — evidence/D11.json |
