@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "d": "D07",
+  "level": "L1",
+  "gate": "pre_ci",
+  "producer": "arhellist@mail.ru",
+  "commands_skipped": false,
+  "scopes": {
+    "unit": true,
+    "module": true,
+    "app": true,
+    "eco": true
+  },
+  "fit": {
+    "ops_checked": [],
+    "acceptance_ids": [
+      "A07.1",
+      "A07.2",
+      "A07.3",
+      "A07.4",
+      "A07.5"
+    ],
+    "acceptance_source": "prompt",
+    "depends_done": [
+      "D01"
+    ],
+    "conflicts_applied": [],
+    "out_of_produces": [],
+    "missing_produces": [],
+    "produces": [
+      "package.json",
+      "package-lock.json",
+      "vitest.config.ts",
+      "tailwind.config.ts",
+      "src/app/layout.tsx",
+      "src/app/globals.css",
+      "src/lib/format.ts",
+      "src/components/layout/AppSidebar.tsx",
+      "src/components/layout/AppTopbar.tsx",
+      "src/components/layout/FiltersProvider.tsx",
+      "src/app/(app)/layout.tsx",
+      "src/app/(app)/**/page.tsx",
+      "src/components/layout/StubSection.tsx",
+      "tests/ui/shell.test.tsx"
+    ],
+    "conflicts_ref": "none (поле не указано)",
+    "acceptance_min": 3,
+    "acceptance_max": null,
+    "conflicts_ref_file": "docs/07_conflicts.md",
+    "conflicts_blockers": [],
+    "invariants": {
+      "catalog": "/home/alex/Документы/Проекты/EXPIM/WitnessDone/OUTPUT/docs/project-invariants.md",
+      "catalog_exists": false,
+      "module": "LIBRARY crud-table (adapt)",
+      "selected": [],
+      "referenced": [],
+      "waived": [],
+      "skip_reason": null,
+      "issues": []
+    },
+    "plan": {
+      "ok": true,
+      "base": "HEAD",
+      "declared": [
+        "package.json",
+        "package-lock.json",
+        "vitest.config.ts",
+        "tailwind.config.ts",
+        "src/app/layout.tsx",
+        "src/app/globals.css",
+        "src/lib/format.ts",
+        "src/components/layout/AppSidebar.tsx",
+        "src/components/layout/AppTopbar.tsx",
+        "src/components/layout/FiltersProvider.tsx",
+        "src/app/(app)/layout.tsx",
+        "src/app/(app)/**/page.tsx",
+        "src/components/layout/StubSection.tsx",
+        "tests/ui/shell.test.tsx"
+      ],
+      "touched": [],
+      "missing": [
+        "package.json",
+        "package-lock.json",
+        "vitest.config.ts",
+        "tailwind.config.ts",
+        "src/app/layout.tsx",
+        "src/app/globals.css",
+        "src/lib/format.ts",
+        "src/components/layout/AppSidebar.tsx",
+        "src/components/layout/AppTopbar.tsx",
+        "src/components/layout/FiltersProvider.tsx",
+        "src/app/(app)/layout.tsx",
+        "src/app/(app)/**/page.tsx",
+        "src/components/layout/StubSection.tsx",
+        "tests/ui/shell.test.tsx"
+      ],
+      "extra": [],
+      "proof_debt": [],
+      "note": null
+    },
+    "acceptance_binding": {
+      "ok": true,
+      "bound_ids": [
+        "A07.1",
+        "A07.2",
+        "A07.3",
+        "A07.4",
+        "A07.5"
+      ],
+      "unbound": [],
+      "phantom": [],
+      "hollow": [],
+      "skipped": [],
+      "exempt": [],
+      "phrase_missing": [],
+      "files": [
+        "tests/ui/shell.test.tsx"
+      ],
+      "binding_hash": "eb92432bc7630525d829a52eb08f2caec2d83682469f9d6d084f415fd65f87bd"
+    }
+  },
+  "commands": [
+    {
+      "cmd": "npm run lint",
+      "exit": 0
+    },
+    {
+      "cmd": "npx tsc --noEmit",
+      "exit": 0
+    },
+    {
+      "cmd": "npm test",
+      "exit": 0
+    }
+  ],
+  "module": {
+    "ok": true,
+    "module": "none"
+  },
+  "app": {
+    "ok": true,
+    "ops_checked": [],
+    "note": "no ops in FIT_CHECKS (allowed for L0/L1)"
+  },
+  "eco": {
+    "ok": true,
+    "eco_invariants": "design-tokens",
+    "issues": []
+  },
+  "structural_ok": true,
+  "issues": [],
+  "deps": {
+    "ok": true,
+    "depends": [
+      "D01"
+    ],
+    "notDone": []
+  },
+  "structural": {
+    "acceptance_ok": true,
+    "issues": []
+  },
+  "trace": {
+    "required": false,
+    "ok": true,
+    "file": "evidence/D07.trace.json",
+    "hash": null,
+    "entries": 0,
+    "issues": []
+  },
+  "review": {
+    "required": false,
+    "ok": true,
+    "issues": []
+  },
+  "tax_pass": true,
+  "timestamp": "2026-12-18T11:22:52.548Z",
+  "code_hash": {
+    "git_head": "0ababdbd5981decf0a7bf10ea9744f7a584a9285",
+    "git_dirty": false,
+    "produces": [
+      "package-lock.json",
+      "package.json",
+      "src/app/(app)/integrations/page.tsx",
+      "src/app/(app)/inventory/page.tsx",
+      "src/app/(app)/layout.tsx",
+      "src/app/(app)/page.tsx",
+      "src/app/(app)/purchases/page.tsx",
+      "src/app/(app)/reports/page.tsx",
+      "src/app/(app)/sales/page.tsx",
+      "src/app/globals.css",
+      "src/app/layout.tsx",
+      "src/components/layout/AppSidebar.tsx",
+      "src/components/layout/AppTopbar.tsx",
+      "src/components/layout/FiltersProvider.tsx",
+      "src/components/layout/StubSection.tsx",
+      "src/lib/format.ts",
+      "tailwind.config.ts",
+      "tests/ui/shell.test.tsx",
+      "vitest.config.ts"
+    ],
+    "git_tree": "acfe46ab5894e998b8c80086c58bb60edae8dbad",
+    "produces_digest": "86238006d9568aa58580fc55d03830dc0f783fd2e435857776c5821564e03442"
+  },
+  "evidence_hash": "59cc45f5b56a108c5804746e1737d1e5c16278fd7a48e29ce151666f70e0ea94"
+}
