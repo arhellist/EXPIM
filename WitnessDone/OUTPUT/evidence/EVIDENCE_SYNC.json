@@ -1,0 +1,16 @@
+{
+  "gate": "evidence-sync",
+  "rows": 11,
+  "acts": 11,
+  "issues": [],
+  "tax_pass": true,
+  "timestamp": "2026-12-18T15:35:12.769Z",
+  "evidence_name": "EVIDENCE_SYNC.json",
+  "code_hash": {
+    "git_head": "f98acb5d4c1acb4a37ceb46f7cc13fb49494308e",
+    "git_dirty": null,
+    "produces": [],
+    "git_tree": "fecf8ca8d71446751d5870b56a7a6cb357b689e1"
+  },
+  "evidence_hash": "16cfe06d8a368fe2cc281796edd154fff717b547da894c47c0661754b424fa05"
+}

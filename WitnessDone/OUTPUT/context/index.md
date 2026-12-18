@@ -61,9 +61,10 @@
 | c053 | `spec-state/baseline/auth/spec.md` | (spec) | baseline-spec | auth |
 | c054 | `spec-state/baseline/integrations/spec.md` | (spec) | baseline-spec | integrations |
 | c055 | `spec-state/baseline/inventory/spec.md` | (spec) | baseline-spec | inventory |
-| c056 | `spec-state/baseline/reporting/spec.md` | (spec) | baseline-spec | reporting |
+| c056 | `spec-state/baseline/platform/spec.md` | (spec) | baseline-spec | platform |
+| c057 | `spec-state/baseline/reporting/spec.md` | (spec) | baseline-spec | reporting |
 
 ## Stats
 
-- total_chunks: 56
+- total_chunks: 57
 - updated: 2026-12-18

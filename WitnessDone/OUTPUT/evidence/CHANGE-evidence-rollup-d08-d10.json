@@ -1,0 +1,38 @@
+{
+  "change_id": "evidence-rollup-d08-d10",
+  "gate": "change",
+  "schema_version": 1,
+  "delta_valid": true,
+  "tasks_completed": true,
+  "commands_skipped": false,
+  "commands": [
+    {
+      "cmd": "npm run lint",
+      "exit": 0
+    },
+    {
+      "cmd": "npx tsc --noEmit",
+      "exit": 0
+    },
+    {
+      "cmd": "npm test",
+      "exit": 0
+    }
+  ],
+  "approval": {
+    "required": false,
+    "ok": true,
+    "issues": [],
+    "level": null
+  },
+  "issues": [],
+  "tax_pass": true,
+  "timestamp": "2026-12-18T15:37:07.545Z",
+  "code_hash": {
+    "git_head": "f98acb5d4c1acb4a37ceb46f7cc13fb49494308e",
+    "git_dirty": null,
+    "produces": [],
+    "git_tree": "fecf8ca8d71446751d5870b56a7a6cb357b689e1"
+  },
+  "evidence_hash": "e37762bbb6dc2d13c7454beadd87c72e5e7646ff133333e07daa1d0f4ca2c147"
+}

@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "d": "D10",
+  "level": "L2",
+  "gate": "pre_ci",
+  "producer": "arhellist@mail.ru",
+  "aggregate_of": [
+    "D10a",
+    "D10b"
+  ],
+  "commands_skipped": true,
+  "note": "Сводный акт сплит-шагов; детальные акты в aggregate_of",
+  "scopes": {
+    "unit": true,
+    "module": true,
+    "app": true,
+    "eco": true
+  },
+  "fit": {
+    "acceptance_ids": [
+      "A10.1",
+      "A10.10",
+      "A10.11",
+      "A10.2",
+      "A10.3",
+      "A10.4",
+      "A10.5",
+      "A10.6",
+      "A10.7",
+      "A10.8",
+      "A10.9"
+    ],
+    "acceptance_source": "aggregate",
+    "depends_done": [],
+    "produces": [
+      "src/app/(app)/integrations/page.tsx",
+      "src/app/api/integrations/[marketplace]/sync/route.ts",
+      "src/app/api/integrations/jobs/route.ts",
+      "src/components/integrations/JobsTable.tsx",
+      "src/components/integrations/SyncCards.tsx",
+      "src/infrastructure/marketplace/MockMarketplaceAdapters.ts",
+      "src/infrastructure/marketplace/syncMarketplace.ts",
+      "src/infrastructure/marketplace/types.ts",
+      "tests/api/integrations-sync.test.ts",
+      "tests/ui/integrations.test.tsx"
+    ],
+    "ops_checked": [
+      "POST /api/integrations/{marketplace}/sync",
+      "GET /api/integrations/jobs"
+    ],
+    "plan": {
+      "ok": true,
+      "proof_debt": []
+    },
+    "acceptance_binding": {
+      "ok": true,
+      "bound_ids": [
+        "A10.1",
+        "A10.10",
+        "A10.11",
+        "A10.2",
+        "A10.3",
+        "A10.4",
+        "A10.5",
+        "A10.6",
+        "A10.7",
+        "A10.8",
+        "A10.9"
+      ]
+    }
+  },
+  "app": {
+    "ok": true,
+    "ops_checked": [
+      "POST /api/integrations/{marketplace}/sync",
+      "GET /api/integrations/jobs"
+    ]
+  },
+  "structural_ok": true,
+  "issues": [],
+  "review": {
+    "required": true,
+    "ok": true,
+    "issues": []
+  },
+  "tax_pass": true,
+  "timestamp": "2026-12-18T15:33:10.244Z",
+  "code_hash": {
+    "git_head": "f98acb5d4c1acb4a37ceb46f7cc13fb49494308e",
+    "git_dirty": false,
+    "produces": [
+      "src/app/(app)/integrations/page.tsx",
+      "src/app/api/integrations/[marketplace]/sync/route.ts",
+      "src/app/api/integrations/jobs/route.ts",
+      "src/components/integrations/JobsTable.tsx",
+      "src/components/integrations/SyncCards.tsx",
+      "src/infrastructure/marketplace/MockMarketplaceAdapters.ts",
+      "src/infrastructure/marketplace/syncMarketplace.ts",
+      "src/infrastructure/marketplace/types.ts",
+      "tests/api/integrations-sync.test.ts",
+      "tests/ui/integrations.test.tsx"
+    ],
+    "git_tree": "fecf8ca8d71446751d5870b56a7a6cb357b689e1",
+    "produces_digest": "c87b23a8dd20780d348a65edce0b59238f8fb3ae44d03e7613dea41983fcb5c7"
+  },
+  "evidence_hash": "a73533673c7fbf8593d1ecf11356bbfa2db735e29d41ea09abdc92ecc76c4d05"
+}

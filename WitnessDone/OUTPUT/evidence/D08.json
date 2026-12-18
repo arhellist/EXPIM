@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "d": "D08",
+  "level": "L1",
+  "gate": "pre_ci",
+  "producer": "arhellist@mail.ru",
+  "aggregate_of": [
+    "D08a",
+    "D08b"
+  ],
+  "commands_skipped": true,
+  "note": "Сводный акт сплит-шагов; детальные акты в aggregate_of",
+  "scopes": {
+    "unit": true,
+    "module": true,
+    "app": true,
+    "eco": true
+  },
+  "fit": {
+    "acceptance_ids": [
+      "A08.1",
+      "A08.2",
+      "A08.3",
+      "A08.4",
+      "A08.5",
+      "A08.6",
+      "A08.7",
+      "A08.8",
+      "A08.9"
+    ],
+    "acceptance_source": "aggregate",
+    "depends_done": [],
+    "produces": [
+      "package-lock.json",
+      "package.json",
+      "src/app/(app)/inventory/page.tsx",
+      "src/app/(app)/layout.tsx",
+      "src/app/(app)/purchases/page.tsx",
+      "src/app/(app)/sales/page.tsx",
+      "src/components/inventory/InventoryTable.tsx",
+      "src/components/providers/QueryProvider.tsx",
+      "src/components/purchases/PurchaseForm.tsx",
+      "src/components/sales/SaleForm.tsx",
+      "src/lib/api/client.ts",
+      "src/lib/api/inventory.ts",
+      "src/lib/api/products.ts",
+      "src/lib/api/purchases.ts",
+      "src/lib/api/sales.ts",
+      "tests/ui/inventory.test.tsx",
+      "tests/ui/purchases-sales.test.tsx"
+    ],
+    "ops_checked": [
+      "POST /api/purchases",
+      "POST /api/sales",
+      "GET /api/inventory"
+    ],
+    "plan": {
+      "ok": true,
+      "proof_debt": []
+    },
+    "acceptance_binding": {
+      "ok": true,
+      "bound_ids": [
+        "A08.1",
+        "A08.2",
+        "A08.3",
+        "A08.4",
+        "A08.5",
+        "A08.6",
+        "A08.7",
+        "A08.8",
+        "A08.9"
+      ]
+    }
+  },
+  "app": {
+    "ok": true,
+    "ops_checked": [
+      "POST /api/purchases",
+      "POST /api/sales",
+      "GET /api/inventory"
+    ]
+  },
+  "structural_ok": true,
+  "issues": [],
+  "review": {
+    "required": false,
+    "ok": true,
+    "issues": []
+  },
+  "tax_pass": true,
+  "timestamp": "2026-12-18T15:33:10.188Z",
+  "code_hash": {
+    "git_head": "f98acb5d4c1acb4a37ceb46f7cc13fb49494308e",
+    "git_dirty": false,
+    "produces": [
+      "package-lock.json",
+      "package.json",
+      "src/app/(app)/inventory/page.tsx",
+      "src/app/(app)/layout.tsx",
+      "src/app/(app)/purchases/page.tsx",
+      "src/app/(app)/sales/page.tsx",
+      "src/components/inventory/InventoryTable.tsx",
+      "src/components/providers/QueryProvider.tsx",
+      "src/components/purchases/PurchaseForm.tsx",
+      "src/components/sales/SaleForm.tsx",
+      "src/lib/api/client.ts",
+      "src/lib/api/inventory.ts",
+      "src/lib/api/products.ts",
+      "src/lib/api/purchases.ts",
+      "src/lib/api/sales.ts",
+      "tests/ui/inventory.test.tsx",
+      "tests/ui/purchases-sales.test.tsx"
+    ],
+    "git_tree": "fecf8ca8d71446751d5870b56a7a6cb357b689e1",
+    "produces_digest": "e325b048fa1d480070005acd5c4a7e7639d8237dafaabbfc88a99517ef6166da"
+  },
+  "evidence_hash": "edea4cee2d1a4d94c5d95f3d6e08c7aeb4c4a1ddce899edbfc3c0139dde6fe9d"
+}

@@ -12,3 +12,4 @@
 | 10b | 2025-12-18 | d-prompt-quality ✓, self-audit ✓, product-smoke ✓, PASS |
 | D01–D11 (runtime) | 2025-12-18 | код продукта, evidence tax_pass по шагам |
 | R01 | 2025-12-18 | spec-state/baseline (4 домена, 9 требований), baseline gate tax_pass |
+| R02–R05 | 2025-12-18 | change evidence-rollup-d08-d10: D08/D10 aggregate acts, platform baseline, evidence-sync ✓ |
