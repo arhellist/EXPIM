@@ -179,9 +179,9 @@
     "file": "evidence/D04.review.json"
   },
   "tax_pass": true,
-  "timestamp": "2026-12-18T11:06:48.259Z",
+  "timestamp": "2026-12-18T18:20:54.526Z",
   "code_hash": {
-    "git_head": "e1fd4c3eed071bf7bc0781126495657f8e312dd7",
+    "git_head": "3ecef8d72b3459f0e857e7271867a70ee9167187",
     "git_dirty": false,
     "produces": [
       "package-lock.json",
@@ -192,8 +192,8 @@
       "src/lib/validation/purchases.ts",
       "tests/api/purchases.test.ts"
     ],
-    "git_tree": "549a287062ee2abd39c67c860a0d607d90dc0a3e",
-    "produces_digest": "87c0335e746a9c361110d353e2c801b5e6fd24a8467b1fe6ad65d148021b2119"
+    "git_tree": "71faf55c1c39ea657924cb12fcb34f576ff19863",
+    "produces_digest": "533bb85b3d29da9564d2be00b8ee9d90fb2b9200fceaa1f359c2d56e437ada52"
   },
-  "evidence_hash": "66a10df9f8de90ccc388d885a4dfda6ca99c47df9f43c2e593123206041c06cc"
+  "evidence_hash": "188f33f610310339bcfa09a0d0c74a647ac17f14a88cdfeb3a471d4cfe9900c1"
 }

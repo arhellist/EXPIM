@@ -2,7 +2,7 @@
   "d": "D04",
   "verdict": "supports",
   "reviewer": "alex@expim.local",
-  "notes": "Purchases API A04 зелёные",
+  "notes": "brownfield reseal",
   "acceptance_ids": [
     "A04.1",
     "A04.2",
@@ -12,7 +12,7 @@
     "A04.6"
   ],
   "code_hash": {
-    "git_head": "c4463cbfb589e77a1d3a52e9c32ac5e6a049f0a5",
+    "git_head": "3ecef8d72b3459f0e857e7271867a70ee9167187",
     "git_dirty": false,
     "produces": [
       "package-lock.json",
@@ -23,10 +23,10 @@
       "src/lib/validation/purchases.ts",
       "tests/api/purchases.test.ts"
     ],
-    "git_tree": "6bc55cf55110f00f43d3fd194ef19cc34449e10b",
-    "produces_digest": "87c0335e746a9c361110d353e2c801b5e6fd24a8467b1fe6ad65d148021b2119"
+    "git_tree": "71faf55c1c39ea657924cb12fcb34f576ff19863",
+    "produces_digest": "533bb85b3d29da9564d2be00b8ee9d90fb2b9200fceaa1f359c2d56e437ada52"
   },
   "evidence_ref": "evidence/D04.json",
-  "evidence_hash": "0f22414b24f51dbace321637e6c0e974b4d0821a4230ab9500fa114282fe9df9",
-  "timestamp": "2026-12-18T11:05:56.071Z"
+  "evidence_hash": "472b1ecf51535f835447c7e15f80008b161d99b3039bee2025201b777eac4a1c",
+  "timestamp": "2026-12-18T18:19:05.296Z"
 }
