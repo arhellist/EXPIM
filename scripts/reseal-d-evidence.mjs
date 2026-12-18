@@ -32,7 +32,19 @@ function commitEvidence(d) {
 function refreshReview(d) {
   const r = spawnSync(
     'node',
-    ['WitnessDone/SEED/sp-tools/sp.mjs', 'review', d, '--verdict', 'supports', '--notes', 'brownfield reseal', '--root', '.'],
+    [
+      'WitnessDone/SEED/sp-tools/sp.mjs',
+      'review',
+      d,
+      '--verdict',
+      'supports',
+      '--notes',
+      'brownfield reseal',
+      '--reviewer',
+      'alex@expim.local',
+      '--root',
+      '.',
+    ],
     { cwd: root, stdio: 'inherit' },
   );
   return r.status === 0;
