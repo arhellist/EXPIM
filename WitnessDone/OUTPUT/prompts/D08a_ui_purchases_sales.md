@@ -66,6 +66,14 @@ GATE: none
 
 ## PRODUCES
 
+- package.json
+- package-lock.json
+- src/app/(app)/layout.tsx
+- src/components/providers/QueryProvider.tsx
+- src/lib/api/client.ts
+- src/lib/api/purchases.ts
+- src/lib/api/sales.ts
+- src/lib/api/products.ts
 - src/app/(app)/purchases/page.tsx
 - src/app/(app)/sales/page.tsx
 - src/components/purchases/PurchaseForm.tsx
@@ -73,7 +81,7 @@ GATE: none
 
 Тесты:
 
-- tests/ui/purchases-sales.test.tsx — A08.2, A08.3
+- tests/ui/purchases-sales.test.tsx — A08.2, A08.3, A08.5
 
 
 

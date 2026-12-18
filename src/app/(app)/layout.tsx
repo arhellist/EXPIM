@@ -4,11 +4,13 @@ import { useState, type ReactNode } from 'react';
 import { AppSidebar } from '@/components/layout/AppSidebar';
 import { AppTopbar } from '@/components/layout/AppTopbar';
 import { FiltersProvider } from '@/components/layout/FiltersProvider';
+import { QueryProvider } from '@/components/providers/QueryProvider';
 
 export default function AppLayout({ children }: { children: ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
+    <QueryProvider>
     <FiltersProvider>
       <div className="app-shell" data-mobile-open={mobileOpen} data-testid="app-shell">
         <AppSidebar mobileOpen={mobileOpen} onNavigate={() => setMobileOpen(false)} />
@@ -26,5 +28,6 @@ export default function AppLayout({ children }: { children: ReactNode }) {
         </div>
       </div>
     </FiltersProvider>
+    </QueryProvider>
   );
 }
