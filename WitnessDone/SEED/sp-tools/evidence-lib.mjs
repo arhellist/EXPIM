@@ -19,6 +19,8 @@ export const REVIEW_VERDICTS = ['supports', 'does_not_support', 'unclear'];
  */
 export const BOOKKEEPING_PREFIXES = [
   'OUTPUT/',
+  /** EXPIM: фабрика в WitnessDone/ — акты в WitnessDone/OUTPUT/evidence (DEC-006/007) */
+  'WitnessDone/OUTPUT/',
   'journal/',
   'spec-state/',
   'witness-done/OUTPUT/',
