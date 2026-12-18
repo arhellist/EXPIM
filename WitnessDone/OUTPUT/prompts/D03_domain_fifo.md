@@ -67,7 +67,7 @@ GATE: none
 ## FIT_CHECKS
 
 | module | gap fifo-domain |
-| app_contracts | none |
+| app_contracts | GET /api/dashboard |
 | runtime_trace_required | no |
 | depends_done | D02 |
 | acceptance_ops | |
@@ -91,6 +91,9 @@ GATE: none
 
 ## PRODUCES
 
+- package.json
+- package-lock.json
+- vitest.config.ts
 - src/domain/fifo/consume.ts
 - src/domain/fifo/errors.ts
 - src/domain/finance/aggregates.ts

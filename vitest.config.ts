@@ -6,6 +6,8 @@ export default defineConfig({
     environment: 'node',
     include: ['tests/**/*.test.ts'],
     testTimeout: 180_000,
+    // Интеграционные тесты с общей БД — без параллельного seed.
+    fileParallelism: false,
   },
   resolve: {
     alias: {
