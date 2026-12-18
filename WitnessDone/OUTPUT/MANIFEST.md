@@ -7,7 +7,7 @@
 | Поле | Значение |
 |------|----------|
 | Проект | EXPIM — управленческая аналитика |
-| MODE | greenfield |
+| MODE | brownfield |
 | Режим прогона | full |
 | PROJECT_ROOT | `/home/alex/Документы/Проекты/EXPIM` |
 | FACTORY_PATH (путь к фабрике) | `WitnessDone/` |
@@ -22,8 +22,10 @@
 | wave_status | done |
 | c_subwave | C4 |
 | c2_batch | all |
-| last_completed_step | 10b |
-| Текущий шаг | D01 (разработка) |
+| last_completed_step | R01 |
+| Текущий шаг | brownfield / change-цикл (R02+) |
+| R01_baseline_specs | done |
+| spec-state домены | auth, inventory, reporting, integrations |
 | 10b_self_audit | done |
 | answers_attempts | 0 |
 | defaults_applied | false |

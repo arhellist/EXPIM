@@ -1,0 +1,16 @@
+version: 1
+baseline_dir: baseline
+changes_dir: changes
+archive_dir: archive
+domains:
+  - auth
+  - inventory
+  - reporting
+  - integrations
+requirements:
+  keywords:
+    - MUST
+    - SHALL
+    - SHOULD
+    - MAY
+  scenario_format: GIVEN_WHEN_THEN

@@ -10,3 +10,5 @@
 | Волна C 09 | 2025-12-18 | D01–D11 полные промпты, packs, test-plans |
 | Волна C4 10 | 2025-12-18 | assembly READY_WITH_GAPS |
 | 10b | 2025-12-18 | d-prompt-quality ✓, self-audit ✓, product-smoke ✓, PASS |
+| D01–D11 (runtime) | 2025-12-18 | код продукта, evidence tax_pass по шагам |
+| R01 | 2025-12-18 | spec-state/baseline (4 домена, 9 требований), baseline gate tax_pass |

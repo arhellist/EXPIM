@@ -1,0 +1,36 @@
+{
+  "gate": "baseline",
+  "domains": [
+    {
+      "domain": "auth",
+      "requirements": 2,
+      "scenarios": 4
+    },
+    {
+      "domain": "integrations",
+      "requirements": 2,
+      "scenarios": 4
+    },
+    {
+      "domain": "inventory",
+      "requirements": 3,
+      "scenarios": 6
+    },
+    {
+      "domain": "reporting",
+      "requirements": 2,
+      "scenarios": 4
+    }
+  ],
+  "issues": [],
+  "tax_pass": true,
+  "timestamp": "2026-12-18T15:31:12.510Z",
+  "evidence_name": "BASELINE.json",
+  "code_hash": {
+    "git_head": "83c9d3ea9d6217476ce59a89c787ce21571fabe3",
+    "git_dirty": null,
+    "produces": [],
+    "git_tree": "46f027021fbbe0611c35b64e10eea9381595d718"
+  },
+  "evidence_hash": "8900ecb8296e4507bb582add5862e4f142d45a60106393262de865b8bd18fd7c"
+}
