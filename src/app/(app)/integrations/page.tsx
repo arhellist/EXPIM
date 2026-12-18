@@ -1,5 +1,31 @@
-import { StubSection } from '@/components/layout/StubSection';
+'use client';
+
+import { useQuery } from '@tanstack/react-query';
+import { JobsTable, type RawPayloadRow, type SyncJobRow } from '@/components/integrations/JobsTable';
+import { SyncCards } from '@/components/integrations/SyncCards';
+import { apiFetch } from '@/lib/api/client';
+
+type IntegrationsSnapshot = {
+  jobs: SyncJobRow[];
+  payloads: RawPayloadRow[];
+};
 
 export default function IntegrationsPage() {
-  return <StubSection title="Интеграции" hint="Sync Ozon/WB — D10." />;
+  const jobsQ = useQuery({
+    queryKey: ['integrations-jobs'],
+    queryFn: () => apiFetch<IntegrationsSnapshot>('/api/integrations/jobs'),
+    refetchInterval: 15_000,
+  });
+
+  return (
+    <div className="space-y-8">
+      <h1 className="font-display text-2xl text-white">Интеграции</h1>
+      <SyncCards />
+      {jobsQ.isError ? (
+        <p className="text-sm text-red-300">Не удалось загрузить журнал синхронизаций</p>
+      ) : (
+        <JobsTable jobs={jobsQ.data?.jobs ?? []} payloads={jobsQ.data?.payloads ?? []} />
+      )}
+    </div>
+  );
 }
