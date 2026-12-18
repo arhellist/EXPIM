@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "d": "D06",
+  "level": "L2",
+  "gate": "pre_ci",
+  "producer": "arhellist@mail.ru",
+  "commands_skipped": false,
+  "scopes": {
+    "unit": true,
+    "module": true,
+    "app": true,
+    "eco": true
+  },
+  "fit": {
+    "ops_checked": [
+      "GET /api/dashboard",
+      "GET /api/reports/products",
+      "GET /api/reports/marketplaces",
+      "GET /api/inventory",
+      "GET /api/products",
+      "GET /api/operations/{type}/{id}/details"
+    ],
+    "acceptance_ids": [
+      "A06.1",
+      "A06.2",
+      "A06.3",
+      "A06.4",
+      "A06.5",
+      "A06.6",
+      "A06.7",
+      "A06.8"
+    ],
+    "acceptance_source": "prompt",
+    "depends_done": [
+      "D05"
+    ],
+    "conflicts_applied": [],
+    "out_of_produces": [],
+    "missing_produces": [],
+    "produces": [
+      "src/lib/validation/reports.ts",
+      "src/infrastructure/queries/reporting.ts",
+      "src/lib/api/errors.ts",
+      "src/app/api/dashboard/route.ts",
+      "src/app/api/reports/products/route.ts",
+      "src/app/api/reports/marketplaces/route.ts",
+      "src/app/api/inventory/route.ts",
+      "src/app/api/products/route.ts",
+      "src/app/api/operations/[type]/[id]/details/route.ts",
+      "tests/api/dashboard-reports.test.ts"
+    ],
+    "conflicts_ref": "none (поле не указано)",
+    "acceptance_min": 6,
+    "acceptance_max": 12,
+    "conflicts_ref_file": "docs/07_conflicts.md",
+    "conflicts_blockers": [],
+    "invariants": {
+      "catalog": "/home/alex/Документы/Проекты/EXPIM/WitnessDone/OUTPUT/docs/project-invariants.md",
+      "catalog_exists": false,
+      "module": "",
+      "selected": [],
+      "referenced": [],
+      "waived": [],
+      "skip_reason": null,
+      "issues": []
+    },
+    "plan": {
+      "ok": true,
+      "base": "HEAD",
+      "declared": [
+        "src/lib/validation/reports.ts",
+        "src/infrastructure/queries/reporting.ts",
+        "src/lib/api/errors.ts",
+        "src/app/api/dashboard/route.ts",
+        "src/app/api/reports/products/route.ts",
+        "src/app/api/reports/marketplaces/route.ts",
+        "src/app/api/inventory/route.ts",
+        "src/app/api/products/route.ts",
+        "src/app/api/operations/[type]/[id]/details/route.ts",
+        "tests/api/dashboard-reports.test.ts"
+      ],
+      "touched": [],
+      "missing": [
+        "src/lib/validation/reports.ts",
+        "src/infrastructure/queries/reporting.ts",
+        "src/lib/api/errors.ts",
+        "src/app/api/dashboard/route.ts",
+        "src/app/api/reports/products/route.ts",
+        "src/app/api/reports/marketplaces/route.ts",
+        "src/app/api/inventory/route.ts",
+        "src/app/api/products/route.ts",
+        "src/app/api/operations/[type]/[id]/details/route.ts",
+        "tests/api/dashboard-reports.test.ts"
+      ],
+      "extra": [],
+      "proof_debt": [],
+      "note": null
+    },
+    "acceptance_binding": {
+      "ok": true,
+      "bound_ids": [
+        "A06.1",
+        "A06.2",
+        "A06.3",
+        "A06.4",
+        "A06.5",
+        "A06.6",
+        "A06.7",
+        "A06.8"
+      ],
+      "unbound": [],
+      "phantom": [],
+      "hollow": [],
+      "skipped": [],
+      "exempt": [],
+      "phrase_missing": [],
+      "files": [
+        "tests/api/dashboard-reports.test.ts"
+      ],
+      "binding_hash": "ab007ce37359cf555de9650f30d687496c90e7970675fef2aaa767e9ffbca702"
+    }
+  },
+  "commands": [
+    {
+      "cmd": "npm run lint",
+      "exit": 0
+    },
+    {
+      "cmd": "npx tsc --noEmit",
+      "exit": 0
+    },
+    {
+      "cmd": "npm test",
+      "exit": 0
+    }
+  ],
+  "module": {
+    "ok": true,
+    "module": "none"
+  },
+  "app": {
+    "ok": true,
+    "ops_checked": [
+      "GET /api/dashboard",
+      "GET /api/reports/products",
+      "GET /api/reports/marketplaces",
+      "GET /api/inventory",
+      "GET /api/products",
+      "GET /api/operations/{type}/{id}/details"
+    ],
+    "declared_ops": [
+      "GET /api/dashboard",
+      "GET /api/integrations/jobs",
+      "GET /api/inventory",
+      "GET /api/operations/{type}/{id}/details",
+      "GET /api/products",
+      "GET /api/purchases",
+      "GET /api/reports/marketplaces",
+      "GET /api/reports/products",
+      "GET /api/sales",
+      "POST /api/integrations/{marketplace}/sync",
+      "POST /api/purchases",
+      "POST /api/sales"
+    ],
+    "missing": [],
+    "note": null
+  },
+  "eco": {
+    "ok": true,
+    "eco_invariants": "",
+    "issues": []
+  },
+  "structural_ok": false,
+  "issues": [
+    "review: review отсутствует: evidence/D06.review.json"
+  ],
+  "deps": {
+    "ok": true,
+    "depends": [
+      "D05"
+    ],
+    "notDone": []
+  },
+  "structural": {
+    "acceptance_ok": true,
+    "issues": [
+      "review: review отсутствует: evidence/D06.review.json"
+    ]
+  },
+  "trace": {
+    "required": false,
+    "ok": true,
+    "file": "evidence/D06.trace.json",
+    "hash": null,
+    "entries": 0,
+    "issues": []
+  },
+  "review": {
+    "required": true,
+    "ok": false,
+    "issues": [
+      "review отсутствует: evidence/D06.review.json"
+    ],
+    "verdict": null,
+    "reviewer": null,
+    "file": "evidence/D06.review.json"
+  },
+  "tax_pass": false,
+  "timestamp": "2026-12-18T11:15:33.622Z",
+  "code_hash": {
+    "git_head": "3842038ee20c05c9aa34651e6791427bb00589f1",
+    "git_dirty": false,
+    "produces": [
+      "src/app/api/dashboard/route.ts",
+      "src/app/api/inventory/route.ts",
+      "src/app/api/operations/[type]/[id]/details/route.ts",
+      "src/app/api/products/route.ts",
+      "src/app/api/reports/marketplaces/route.ts",
+      "src/app/api/reports/products/route.ts",
+      "src/infrastructure/queries/reporting.ts",
+      "src/lib/api/errors.ts",
+      "src/lib/validation/reports.ts",
+      "tests/api/dashboard-reports.test.ts"
+    ],
+    "git_tree": "90a18388ec0ed959365ca90637168672fccb0f5d",
+    "produces_digest": "ca52b9f73c3d4d37419d16f5598688b69774edabcc56237b7f09a0317dbae408"
+  },
+  "evidence_hash": "56587ae10e2f2d6a7b9335461ed2eeb5769612e2e8cd3b21477b8ca821935dd6"
+}

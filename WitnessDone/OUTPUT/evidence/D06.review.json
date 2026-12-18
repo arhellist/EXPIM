@@ -1,0 +1,37 @@
+{
+  "d": "D06",
+  "verdict": "supports",
+  "reviewer": "alex@expim.local",
+  "notes": "Dashboard A06 oracles OK",
+  "acceptance_ids": [
+    "A06.1",
+    "A06.2",
+    "A06.3",
+    "A06.4",
+    "A06.5",
+    "A06.6",
+    "A06.7",
+    "A06.8"
+  ],
+  "code_hash": {
+    "git_head": "3842038ee20c05c9aa34651e6791427bb00589f1",
+    "git_dirty": false,
+    "produces": [
+      "src/app/api/dashboard/route.ts",
+      "src/app/api/inventory/route.ts",
+      "src/app/api/operations/[type]/[id]/details/route.ts",
+      "src/app/api/products/route.ts",
+      "src/app/api/reports/marketplaces/route.ts",
+      "src/app/api/reports/products/route.ts",
+      "src/infrastructure/queries/reporting.ts",
+      "src/lib/api/errors.ts",
+      "src/lib/validation/reports.ts",
+      "tests/api/dashboard-reports.test.ts"
+    ],
+    "git_tree": "90a18388ec0ed959365ca90637168672fccb0f5d",
+    "produces_digest": "ca52b9f73c3d4d37419d16f5598688b69774edabcc56237b7f09a0317dbae408"
+  },
+  "evidence_ref": "evidence/D06.json",
+  "evidence_hash": "56587ae10e2f2d6a7b9335461ed2eeb5769612e2e8cd3b21477b8ca821935dd6",
+  "timestamp": "2026-12-18T11:15:35.866Z"
+}
