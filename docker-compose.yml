@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: expim
+      POSTGRES_PASSWORD: expim
+      POSTGRES_DB: expim
+    ports:
+      - '5432:5432'
+    volumes:
+      - expim_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U expim -d expim']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  expim_pg_data:
