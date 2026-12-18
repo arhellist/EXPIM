@@ -1,0 +1,22 @@
+{
+  "sales": [
+    {
+      "externalSaleId": "mock-ozon-sync-001",
+      "soldAt": "2025-12-10T00:00:00+03:00",
+      "externalProductId": "OZON-B-001",
+      "quantity": 1,
+      "unitPrice": "1300.00"
+    }
+  ],
+  "returns": [],
+  "expenses": [
+    {
+      "externalExpenseId": "mock-ozon-exp-comm-001",
+      "externalSaleId": "mock-ozon-sync-001",
+      "type": "COMMISSION",
+      "amount": "80.00",
+      "occurredAt": "2025-12-10T00:00:00+03:00",
+      "externalProductId": "OZON-B-001"
+    }
+  ]
+}

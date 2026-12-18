@@ -1,0 +1,22 @@
+{
+  "sales": [
+    {
+      "externalSaleId": "mock-wb-sync-001",
+      "soldAt": "2025-12-11T00:00:00+03:00",
+      "externalProductId": "WB-A-001",
+      "quantity": 1,
+      "unitPrice": "1450.00"
+    }
+  ],
+  "returns": [],
+  "expenses": [
+    {
+      "externalExpenseId": "mock-wb-exp-log-001",
+      "externalSaleId": "mock-wb-sync-001",
+      "type": "LOGISTICS",
+      "amount": "45.00",
+      "occurredAt": "2025-12-11T00:00:00+03:00",
+      "externalProductId": "WB-A-001"
+    }
+  ]
+}
