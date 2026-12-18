@@ -1,0 +1,31 @@
+{
+  "d": "D05",
+  "verdict": "supports",
+  "reviewer": "alex@expim.local",
+  "notes": "Sales API A05 OK",
+  "acceptance_ids": [
+    "A05.1",
+    "A05.2",
+    "A05.3",
+    "A05.4",
+    "A05.5",
+    "A05.6",
+    "A05.7"
+  ],
+  "code_hash": {
+    "git_head": "adbc714b92a04e66e597e07ddd8433674f37b27b",
+    "git_dirty": false,
+    "produces": [
+      "src/app/api/sales/route.ts",
+      "src/infrastructure/repositories/saleRepository.ts",
+      "src/infrastructure/services/createSale.ts",
+      "src/lib/validation/sales.ts",
+      "tests/api/sales.test.ts"
+    ],
+    "git_tree": "c66ca0b642e22980f07aacc1bdc1300a4cbbd74a",
+    "produces_digest": "c7315efda68e7d620abce69abd1a5b555bcc7c54477cbdf0ee0ecf9f5eb16469"
+  },
+  "evidence_ref": "evidence/D05.json",
+  "evidence_hash": "04562c65261f299ea990867a382c422ee4b0c11e87621483ca8dd764aacc0ce0",
+  "timestamp": "2026-12-18T11:11:01.964Z"
+}

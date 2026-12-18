@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "d": "D05",
+  "level": "L2",
+  "gate": "pre_ci",
+  "producer": "arhellist@mail.ru",
+  "commands_skipped": false,
+  "scopes": {
+    "unit": true,
+    "module": true,
+    "app": true,
+    "eco": true
+  },
+  "fit": {
+    "ops_checked": [
+      "GET /api/sales",
+      "POST /api/sales"
+    ],
+    "acceptance_ids": [
+      "A05.1",
+      "A05.2",
+      "A05.3",
+      "A05.4",
+      "A05.5",
+      "A05.6",
+      "A05.7"
+    ],
+    "acceptance_source": "prompt",
+    "depends_done": [
+      "D03",
+      "D04"
+    ],
+    "conflicts_applied": [],
+    "out_of_produces": [],
+    "missing_produces": [],
+    "produces": [
+      "src/app/api/sales/route.ts",
+      "src/lib/validation/sales.ts",
+      "src/infrastructure/services/createSale.ts",
+      "src/infrastructure/repositories/saleRepository.ts",
+      "tests/api/sales.test.ts"
+    ],
+    "conflicts_ref": "none (поле не указано)",
+    "acceptance_min": 6,
+    "acceptance_max": 12,
+    "conflicts_ref_file": "docs/07_conflicts.md",
+    "conflicts_blockers": [],
+    "invariants": {
+      "catalog": "/home/alex/Документы/Проекты/EXPIM/WitnessDone/OUTPUT/docs/project-invariants.md",
+      "catalog_exists": false,
+      "module": "",
+      "selected": [],
+      "referenced": [],
+      "waived": [],
+      "skip_reason": null,
+      "issues": []
+    },
+    "plan": {
+      "ok": true,
+      "base": "HEAD",
+      "declared": [
+        "src/app/api/sales/route.ts",
+        "src/lib/validation/sales.ts",
+        "src/infrastructure/services/createSale.ts",
+        "src/infrastructure/repositories/saleRepository.ts",
+        "tests/api/sales.test.ts"
+      ],
+      "touched": [],
+      "missing": [
+        "src/app/api/sales/route.ts",
+        "src/lib/validation/sales.ts",
+        "src/infrastructure/services/createSale.ts",
+        "src/infrastructure/repositories/saleRepository.ts",
+        "tests/api/sales.test.ts"
+      ],
+      "extra": [],
+      "proof_debt": [],
+      "note": null
+    },
+    "acceptance_binding": {
+      "ok": true,
+      "bound_ids": [
+        "A05.1",
+        "A05.2",
+        "A05.3",
+        "A05.4",
+        "A05.5",
+        "A05.6",
+        "A05.7"
+      ],
+      "unbound": [],
+      "phantom": [],
+      "hollow": [],
+      "skipped": [],
+      "exempt": [],
+      "phrase_missing": [],
+      "files": [
+        "tests/api/sales.test.ts"
+      ],
+      "binding_hash": "688c72f79759106d5f0e9706277cacdeabe663791a740455f6aaa03adeae4539"
+    }
+  },
+  "commands": [
+    {
+      "cmd": "npm run lint",
+      "exit": 0
+    },
+    {
+      "cmd": "npx tsc --noEmit",
+      "exit": 0
+    },
+    {
+      "cmd": "npm test",
+      "exit": 0
+    }
+  ],
+  "module": {
+    "ok": true,
+    "module": "none"
+  },
+  "app": {
+    "ok": true,
+    "ops_checked": [
+      "GET /api/sales",
+      "POST /api/sales"
+    ],
+    "declared_ops": [
+      "GET /api/dashboard",
+      "GET /api/integrations/jobs",
+      "GET /api/inventory",
+      "GET /api/operations/{type}/{id}/details",
+      "GET /api/products",
+      "GET /api/purchases",
+      "GET /api/reports/marketplaces",
+      "GET /api/reports/products",
+      "GET /api/sales",
+      "POST /api/integrations/{marketplace}/sync",
+      "POST /api/purchases",
+      "POST /api/sales"
+    ],
+    "missing": [],
+    "note": null
+  },
+  "eco": {
+    "ok": true,
+    "eco_invariants": "",
+    "issues": []
+  },
+  "structural_ok": false,
+  "issues": [
+    "review: review отсутствует: evidence/D05.review.json"
+  ],
+  "deps": {
+    "ok": true,
+    "depends": [
+      "D03",
+      "D04"
+    ],
+    "notDone": []
+  },
+  "structural": {
+    "acceptance_ok": true,
+    "issues": [
+      "review: review отсутствует: evidence/D05.review.json"
+    ]
+  },
+  "trace": {
+    "required": false,
+    "ok": true,
+    "file": "evidence/D05.trace.json",
+    "hash": null,
+    "entries": 0,
+    "issues": []
+  },
+  "review": {
+    "required": true,
+    "ok": false,
+    "issues": [
+      "review отсутствует: evidence/D05.review.json"
+    ],
+    "verdict": null,
+    "reviewer": null,
+    "file": "evidence/D05.review.json"
+  },
+  "tax_pass": false,
+  "timestamp": "2026-12-18T11:11:00.196Z",
+  "code_hash": {
+    "git_head": "adbc714b92a04e66e597e07ddd8433674f37b27b",
+    "git_dirty": false,
+    "produces": [
+      "src/app/api/sales/route.ts",
+      "src/infrastructure/repositories/saleRepository.ts",
+      "src/infrastructure/services/createSale.ts",
+      "src/lib/validation/sales.ts",
+      "tests/api/sales.test.ts"
+    ],
+    "git_tree": "c66ca0b642e22980f07aacc1bdc1300a4cbbd74a",
+    "produces_digest": "c7315efda68e7d620abce69abd1a5b555bcc7c54477cbdf0ee0ecf9f5eb16469"
+  },
+  "evidence_hash": "04562c65261f299ea990867a382c422ee4b0c11e87621483ca8dd764aacc0ce0"
+}
