@@ -149,11 +149,12 @@ model SaleItem {
 }
 
 model Return {
-  id         String   @id @default(cuid())
-  saleItemId String
-  quantity   Int
-  amount     Decimal  @db.Decimal(14, 2)
-  returnedAt DateTime
+  id              String   @id @default(cuid())
+  saleItemId      String
+  quantity        Int
+  amount          Decimal  @db.Decimal(14, 2)
+  returnedAt      DateTime
+  idempotencyKey  String?  @unique
 
   saleItem SaleItem @relation(fields: [saleItemId], references: [id], onDelete: Cascade)
 }

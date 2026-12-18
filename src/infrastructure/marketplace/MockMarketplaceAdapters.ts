@@ -21,6 +21,7 @@ const bundleSchema = z.object({
   returns: z
     .array(
       z.object({
+        externalReturnId: z.string().min(1),
         externalSaleId: z.string().min(1),
         externalProductId: z.string().min(1),
         quantity: z.number().int().positive(),

@@ -22,10 +22,11 @@
 | wave_status | done |
 | c_subwave | C4 |
 | c2_batch | all |
-| last_completed_step | R01 |
+| last_completed_step | R05 |
 | Текущий шаг | brownfield / change-цикл (R02+) |
 | R01_baseline_specs | done |
-| spec-state домены | auth, inventory, reporting, integrations |
+| spec-state домены | auth, inventory, reporting, integrations, platform |
+| change_archive | evidence-rollup-d08-d10, playwright-product-smoke (done) |
 | 10b_self_audit | done |
 | answers_attempts | 0 |
 | defaults_applied | false |

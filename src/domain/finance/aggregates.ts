@@ -43,6 +43,40 @@ export function buildSaleFinancialEntries(params: {
   ];
 }
 
+/** Записи возврата: уменьшают выручку и COGS в отчётах за период returnedAt. */
+export function buildReturnFinancialEntries(params: {
+  returnId: string;
+  saleId: string;
+  productId: string;
+  marketplace: string;
+  revenueAmount: Decimal;
+  cogsAmount: Decimal;
+  returnedAt: Date;
+}): FinancialEntryDraft[] {
+  return [
+    {
+      type: 'RETURN_REVENUE',
+      amount: params.revenueAmount,
+      occurredAt: params.returnedAt,
+      productId: params.productId,
+      marketplace: params.marketplace,
+      saleId: params.saleId,
+      sourceType: 'RETURN',
+      sourceId: params.returnId,
+    },
+    {
+      type: 'RETURN_COGS',
+      amount: params.cogsAmount,
+      occurredAt: params.returnedAt,
+      productId: params.productId,
+      marketplace: params.marketplace,
+      saleId: params.saleId,
+      sourceType: 'RETURN',
+      sourceId: params.returnId,
+    },
+  ];
+}
+
 export function buildExpenseFinancialEntry(params: {
   expenseId: string;
   amount: Decimal;

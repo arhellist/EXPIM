@@ -31,3 +31,32 @@
 - GIVEN отсутствует `D10a.json`
 - WHEN проверяется готовность rollup D10
 - THEN операция MUST завершиться ошибкой валидации, без фиктивного `tax_pass: true`
+
+### Requirement: Playwright product smoke (одна сессия)
+
+Репозиторий MUST предоставлять исполняемый Playwright-сценарий в **одной** браузерной сессии, который проходит ключевой UI-контур: загрузка дашборда с KPI и страница интеграций с mock-синхронизацией Ozon.  
+Скрипт product-smoke SHALL вызывать этот сценарий при наличии `DATABASE_URL` и печатать акт `RELEASE-product-smoke.json` после успешного прогона.
+
+#### Scenario: happy path
+- GIVEN PostgreSQL с применёнными миграциями и seed, `SKIP_API_AUTH=true`, `next dev` доступен через webServer Playwright
+- WHEN выполняется `npm run test:e2e` (файл product-smoke)
+- THEN пользователь видит KPI «Выручка» на `/` и сообщение «Синхронизация завершена» после клика «Синхронизировать» на `/integrations`
+
+#### Scenario: negative / boundary
+- GIVEN `DATABASE_URL` не задан
+- WHEN запускается product-smoke / Playwright
+- THEN прогон MUST завершиться с ненулевым кодом и понятным сообщением (не silent `exit 0`)
+
+### Requirement: Health check API
+
+Приложение MUST отвечать `GET /api/health` кодом **200** и JSON `{ "ok": true }` без аутентификации для smoke и CI.
+
+#### Scenario: happy path
+- GIVEN приложение запущено
+- WHEN GET `/api/health`
+- THEN статус **200** и тело содержит `ok: true`
+
+#### Scenario: negative / boundary
+- GIVEN запрос не на `/api/health`
+- WHEN GET `/api/does-not-exist`
+- THEN это не заменяет health и MUST не считаться прохождением smoke health-step

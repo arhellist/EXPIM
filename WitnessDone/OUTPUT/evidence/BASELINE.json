@@ -8,18 +8,18 @@
     },
     {
       "domain": "integrations",
-      "requirements": 2,
-      "scenarios": 4
-    },
-    {
-      "domain": "inventory",
       "requirements": 3,
       "scenarios": 6
     },
     {
+      "domain": "inventory",
+      "requirements": 4,
+      "scenarios": 8
+    },
+    {
       "domain": "platform",
-      "requirements": 2,
-      "scenarios": 4
+      "requirements": 3,
+      "scenarios": 6
     },
     {
       "domain": "reporting",
@@ -29,13 +29,13 @@
   ],
   "issues": [],
   "tax_pass": true,
-  "timestamp": "2026-12-18T15:35:20.882Z",
+  "timestamp": "2026-12-18T16:04:20.881Z",
   "evidence_name": "BASELINE.json",
   "code_hash": {
-    "git_head": "f98acb5d4c1acb4a37ceb46f7cc13fb49494308e",
+    "git_head": "2f0488cb0fa58be49e686fffda8f4de91019033c",
     "git_dirty": null,
     "produces": [],
-    "git_tree": "fecf8ca8d71446751d5870b56a7a6cb357b689e1"
+    "git_tree": "4a7307c87246be16a6db2bf2c2de068e8839b9b8"
   },
-  "evidence_hash": "16725a2e98bac702bc43ab1c6a48088f114b7eb1348f9cc87a5cdad5301b5b84"
+  "evidence_hash": "e7541642ac65211c0a93e8e5ceab706b692ebeaedd174a290f4886bdc6269cea"
 }

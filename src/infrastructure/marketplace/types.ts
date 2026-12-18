@@ -28,6 +28,7 @@ export type MockExpenseLine = {
 };
 
 export type MockReturnLine = {
+  externalReturnId: string;
   externalSaleId: string;
   externalProductId: string;
   quantity: number;
@@ -51,4 +52,6 @@ export type SyncJobStats = {
   salesSkipped: number;
   expensesCreated: number;
   expensesSkipped: number;
+  returnsCreated: number;
+  returnsSkipped: number;
 };

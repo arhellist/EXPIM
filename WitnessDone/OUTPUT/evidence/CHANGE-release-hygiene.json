@@ -1,0 +1,38 @@
+{
+  "change_id": "release-hygiene",
+  "gate": "change",
+  "schema_version": 1,
+  "delta_valid": true,
+  "tasks_completed": true,
+  "commands_skipped": false,
+  "commands": [
+    {
+      "cmd": "npm run lint",
+      "exit": 0
+    },
+    {
+      "cmd": "npx tsc --noEmit",
+      "exit": 0
+    },
+    {
+      "cmd": "npm test",
+      "exit": 0
+    }
+  ],
+  "approval": {
+    "required": false,
+    "ok": true,
+    "issues": [],
+    "level": null
+  },
+  "issues": [],
+  "tax_pass": true,
+  "timestamp": "2026-12-18T16:08:25.679Z",
+  "code_hash": {
+    "git_head": "2f0488cb0fa58be49e686fffda8f4de91019033c",
+    "git_dirty": null,
+    "produces": [],
+    "git_tree": "4a7307c87246be16a6db2bf2c2de068e8839b9b8"
+  },
+  "evidence_hash": "3d5adf44ed5bdccbf4b95d6d79352bfbb41459b62de70d0866831f31190a2ca8"
+}

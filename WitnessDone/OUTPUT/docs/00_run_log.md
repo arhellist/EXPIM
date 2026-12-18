@@ -13,3 +13,6 @@
 | D01–D11 (runtime) | 2025-12-18 | код продукта, evidence tax_pass по шагам |
 | R01 | 2025-12-18 | spec-state/baseline (4 домена, 9 требований), baseline gate tax_pass |
 | R02–R05 | 2025-12-18 | change evidence-rollup-d08-d10: D08/D10 aggregate acts, platform baseline, evidence-sync ✓ |
+| R02–R05 | 2025-12-18 | change playwright-product-smoke: Playwright e2e, product-smoke tax_pass, CHANGE + baseline platform ✓ |
+| R02–R05 | 2025-12-18 | change sales-returns-p1: FIFO return, API/UI, sync returns, CHANGE tax_pass ✓ |
+| R02–R05 | 2025-12-18 | change release-hygiene: /api/health, progress+DEC journal, CHANGE tax_pass ✓ |

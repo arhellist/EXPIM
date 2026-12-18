@@ -2,17 +2,27 @@
 # EXPIM product smoke (pre-release contour)
 # Labels: A06.1 A10.1 A10.2 — see WitnessDone/OUTPUT/docs/runbooks/product-smoke.md
 set -euo pipefail
-BASE_URL="${BASE_URL:-http://localhost:3000}"
-if ! curl -sf "${BASE_URL}/api/health" >/dev/null 2>&1; then
-  echo "SKIP: app not running at ${BASE_URL} (greenfield — run after D06+)"
-  exit 0
+
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+cd "$ROOT"
+
+if [[ -z "${DATABASE_URL:-}" ]]; then
+  echo "FAIL: DATABASE_URL не задан — product-smoke требует PostgreSQL (migrate + seed)" >&2
+  exit 1
 fi
-# A06.1 health/dashboard slice
-curl -sf "${BASE_URL}/api/health" | grep -q .
-echo "OK A06.1"
-# A10.1 A10.2 integration sync idempotency — delegated to wave script when routes exist
-if [[ -x "$(dirname "$0")/wave-api-smoke.sh" ]]; then
-  bash "$(dirname "$0")/wave-api-smoke.sh" || exit 1
-  echo "OK A10.1 A10.2"
+
+export SKIP_API_AUTH="${SKIP_API_AUTH:-true}"
+export NODE_ENV="${NODE_ENV:-development}"
+
+if [[ ! -f playwright.config.ts ]]; then
+  echo "FAIL: playwright.config.ts не найден" >&2
+  exit 1
 fi
-exit 0
+
+if ! npx playwright test --list tests/e2e/product-smoke.spec.ts >/dev/null 2>&1; then
+  echo "FAIL: Playwright не настроен (npm ci + npx playwright install chromium)" >&2
+  exit 1
+fi
+
+npx playwright test tests/e2e/product-smoke.spec.ts
+echo "OK product-smoke (Playwright)"

@@ -1,4 +1,4 @@
-import type { Marketplace, Prisma } from '@prisma/client';
+import type { FinancialTransactionType, Marketplace, Prisma } from '@prisma/client';
 import Decimal from 'decimal.js';
 import { aggregatePeriodMetrics, money } from '@/domain/finance/aggregates';
 import type { PeriodQuery } from '@/lib/validation/reports';
@@ -37,14 +37,28 @@ async function loadSaleItemsForPeriod(period: { from: Date; to: Date }, marketpl
   });
 }
 
-async function loadCogsTotal(period: { from: Date; to: Date }, marketplace?: Marketplace): Promise<Decimal> {
-  const agg = await prisma.fifoConsumption.aggregate({
+async function sumFinancialTypes(
+  types: FinancialTransactionType[],
+  period: { from: Date; to: Date },
+  marketplace?: Marketplace,
+  productId?: string,
+): Promise<Decimal> {
+  const agg = await prisma.financialTransaction.aggregate({
     _sum: { amount: true },
     where: {
-      saleItem: { sale: saleWhere(period, marketplace) },
+      type: { in: types },
+      occurredAt: { gte: period.from, lte: period.to },
+      ...(marketplace ? { marketplace } : {}),
+      ...(productId ? { productId } : {}),
     },
   });
   return money(agg._sum.amount?.toString() ?? '0');
+}
+
+async function loadCogsTotal(period: { from: Date; to: Date }, marketplace?: Marketplace): Promise<Decimal> {
+  const cogs = await sumFinancialTypes(['COGS'], period, marketplace);
+  const returned = await sumFinancialTypes(['RETURN_COGS'], period, marketplace);
+  return cogs.minus(returned);
 }
 
 async function loadExpensesTotal(period: { from: Date; to: Date }, marketplace?: Marketplace): Promise<Decimal> {
@@ -76,11 +90,20 @@ export async function computePeriodKpi(query: PeriodQuery) {
   const expensesTotal = await loadExpensesTotal(period, mp);
   const inventoryValue = await loadInventoryValue();
 
+  const revenueFromSales = saleItems.reduce(
+    (s, si) => s.plus(money(si.unitPrice.toString()).mul(si.quantity)),
+    new Decimal(0),
+  );
+  const revenueReturns = await sumFinancialTypes(['RETURN_REVENUE'], period, mp);
+  const revenueNet = revenueFromSales.minus(revenueReturns);
+
   const metrics = aggregatePeriodMetrics({
-    sales: saleItems.map((si) => ({
-      quantity: si.quantity,
-      unitPrice: money(si.unitPrice.toString()),
-    })),
+    sales: [
+      {
+        quantity: 1,
+        unitPrice: revenueNet,
+      },
+    ],
     cogsTotal,
     expensesTotal,
     inventoryValue,
@@ -161,21 +184,18 @@ export async function getProductReportRows(fromYmd: string, toYmd: string, marke
   const rows = [];
   for (const p of products) {
     const saleItems = await prisma.saleItem.findMany({
-      where: {
-        productId: p.id,
-        sale: saleWhere(period, marketplace),
-      },
+      where: { productId: p.id, sale: saleWhere(period, marketplace) },
       select: { quantity: true, unitPrice: true },
     });
-    const revenue = saleItems.reduce(
+    const revenueGross = saleItems.reduce(
       (s, si) => s.plus(money(si.unitPrice.toString()).mul(si.quantity)),
       new Decimal(0),
     );
-    const cogsAgg = await prisma.fifoConsumption.aggregate({
-      _sum: { amount: true },
-      where: { saleItem: { productId: p.id, sale: saleWhere(period, marketplace) } },
-    });
-    const cogs = money(cogsAgg._sum.amount?.toString() ?? '0');
+    const revenueRet = await sumFinancialTypes(['RETURN_REVENUE'], period, marketplace, p.id);
+    const revenue = revenueGross.minus(revenueRet);
+    const cogsGross = await sumFinancialTypes(['COGS'], period, marketplace, p.id);
+    const cogsRet = await sumFinancialTypes(['RETURN_COGS'], period, marketplace, p.id);
+    const cogs = cogsGross.minus(cogsRet);
     const expAgg = await prisma.expense.aggregate({
       _sum: { amount: true },
       where: {

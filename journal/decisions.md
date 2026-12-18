@@ -13,3 +13,7 @@
 |----|---------|------|--------|--------|
 | DEC-001 | D02 GATE: пользователь продолжил — human confirm; даты seed Europe/Moscow mid… | 2026-12-18 | принято | — |
 | DEC-002 | D02: VERIFICATION_TAX L2 вместо L3 — seed/DB без внешнего HTTP-контура; runti… | 2026-12-18 | принято | — |
+| DEC-003 | change id playwright-product-smoke: intake 20261218-1938, Playwright одна сес… | 2026-12-18 | принято | 20261218-1938-prodolzhay |
+| DEC-004 | change id sales-returns-p1: UC11 возвраты | 2026-12-18 | принято | 20261218-1951-prodolzhay |
+| DEC-005 | change id release-hygiene: progress.md, DEC-001/002, GET /api/health | 2026-12-18 | принято | 20261218-2004-prodolzhay |
+| DEC-006 | change evidence-reseal-pre-release: перепечать D01–D11 после brownfield, prod… | 2026-12-18 | принято | — |

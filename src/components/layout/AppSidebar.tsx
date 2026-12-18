@@ -8,6 +8,7 @@ const NAV = [
   { href: '/reports', label: 'Отчёты' },
   { href: '/purchases', label: 'Поступления' },
   { href: '/sales', label: 'Продажи' },
+  { href: '/returns', label: 'Возвраты' },
   { href: '/inventory', label: 'Остатки' },
   { href: '/integrations', label: 'Интеграции' },
 ] as const;

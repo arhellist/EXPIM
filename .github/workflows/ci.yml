@@ -40,3 +40,8 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - run: npx playwright install chromium
+      - run: npm run test:e2e
+        env:
+          SKIP_API_AUTH: "true"
+          NODE_ENV: development

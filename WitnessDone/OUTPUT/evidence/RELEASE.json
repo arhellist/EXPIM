@@ -1,0 +1,174 @@
+{
+  "d": null,
+  "gate": "pre_release",
+  "mode": "full",
+  "tax_pass": false,
+  "issues": [
+    "done D01: code_hash.produces_digest не совпадает: PRODUCES изменены после приёмки",
+    "done D01: code_hash.produces содержит отсутствующие файлы: src/app/page.tsx, src/infrastructure/.gitkeep",
+    "done D02: code_hash.produces_digest не совпадает: PRODUCES изменены после приёмки",
+    "done D03: code_hash.produces_digest не совпадает: PRODUCES изменены после приёмки",
+    "done D04: code_hash.produces_digest не совпадает: PRODUCES изменены после приёмки",
+    "done D06: code_hash.produces_digest не совпадает: PRODUCES изменены после приёмки",
+    "done D07: code_hash.produces_digest не совпадает: PRODUCES изменены после приёмки",
+    "done D08: акт снят без команд (--skip-commands) — линт/типы/тесты не гонялись",
+    "done D08: code_hash.produces_digest не совпадает: PRODUCES изменены после приёмки",
+    "done D09: code_hash.produces_digest не совпадает: PRODUCES изменены после приёмки",
+    "done D10: акт снят без команд (--skip-commands) — линт/типы/тесты не гонялись",
+    "done D10: code_hash.produces_digest не совпадает: PRODUCES изменены после приёмки",
+    "done D11: code_hash.produces_digest не совпадает: PRODUCES изменены после приёмки",
+    "smoke: акт изменён в рабочем дереве после коммита (WitnessDone/OUTPUT/evidence/RELEASE-product-smoke.json) — верни коммит или пересоздай акт",
+    "runtime: нет акта RELEASE-runtime-verify.json — план есть, верификация в рантайме не прогонялась"
+  ],
+  "smoke": {
+    "required": true,
+    "ok": false,
+    "file": "evidence/RELEASE-product-smoke.json",
+    "issues": [
+      "акт изменён в рабочем дереве после коммита (WitnessDone/OUTPUT/evidence/RELEASE-product-smoke.json) — верни коммит или пересоздай акт"
+    ],
+    "runtime": {
+      "labels": [
+        "A06.1",
+        "A10.1",
+        "A10.2"
+      ],
+      "uncovered_acceptance": [
+        "A01.1",
+        "A01.2",
+        "A01.3",
+        "A01.4",
+        "A01.5",
+        "A02.1",
+        "A02.2",
+        "A02.3",
+        "A02.4",
+        "A02.5",
+        "A02.6",
+        "A02.7",
+        "A03.1",
+        "A03.2",
+        "A03.3",
+        "A03.4",
+        "A03.5",
+        "A03.6",
+        "A03.7",
+        "A04.1",
+        "A04.2",
+        "A04.3",
+        "A04.4",
+        "A04.5",
+        "A04.6",
+        "A05.1",
+        "A05.2",
+        "A05.3",
+        "A05.4",
+        "A05.5",
+        "A05.6",
+        "A05.7",
+        "A06.2",
+        "A06.3",
+        "A06.4",
+        "A06.5",
+        "A06.6",
+        "A06.7",
+        "A06.8",
+        "A07.1",
+        "A07.2",
+        "A07.3",
+        "A07.4",
+        "A07.5",
+        "A08.1",
+        "A08.2",
+        "A08.3",
+        "A08.4",
+        "A08.5",
+        "A08.6",
+        "A08.7",
+        "A08.8",
+        "A08.9",
+        "A09.1",
+        "A09.2",
+        "A09.3",
+        "A09.4",
+        "A09.5",
+        "A09.6",
+        "A09.7",
+        "A10.10",
+        "A10.11",
+        "A10.3",
+        "A10.4",
+        "A10.5",
+        "A10.6",
+        "A10.7",
+        "A10.8",
+        "A10.9",
+        "A11.1",
+        "A11.2",
+        "A11.3",
+        "A11.4",
+        "A11.5",
+        "A11.6",
+        "A11.7"
+      ]
+    },
+    "code_hash": {
+      "git_head": "2f0488cb0fa58be49e686fffda8f4de91019033c",
+      "git_dirty": null,
+      "produces": [],
+      "git_tree": "4a7307c87246be16a6db2bf2c2de068e8839b9b8"
+    },
+    "script_sha256": "33042f833795c45000b498acba11720415e0fea7dcd9b21f862412bd527068af"
+  },
+  "runtime": {
+    "required": true,
+    "ok": false,
+    "issues": [
+      "нет акта RELEASE-runtime-verify.json — план есть, верификация в рантайме не прогонялась"
+    ]
+  },
+  "coverage_confidence": {
+    "value": 1,
+    "residual_risk": "низкий: почти всё заявленное подтверждено актами и тестами",
+    "components": {
+      "produces_with_act": {
+        "share": 1,
+        "confirmed": 198,
+        "total": 198
+      },
+      "acceptance_with_tests": {
+        "share": 1,
+        "confirmed": 79,
+        "total": 79
+      },
+      "l3_with_trace": {
+        "share": 0,
+        "confirmed": 0,
+        "total": 0
+      }
+    },
+    "weights_applied": {
+      "produces_with_act": {
+        "share": 1,
+        "confirmed": 198,
+        "total": 198,
+        "weight": 0.63
+      },
+      "acceptance_with_tests": {
+        "share": 1,
+        "confirmed": 79,
+        "total": 79,
+        "weight": 0.37
+      }
+    },
+    "note": "статистическая оценка, а не замена tax_pass: веса перераспределены по компонентам с непустым знаменателем"
+  },
+  "timestamp": "2026-12-18T16:08:45.768Z",
+  "code_hash": {
+    "git_head": "2f0488cb0fa58be49e686fffda8f4de91019033c",
+    "git_dirty": null,
+    "produces": [],
+    "git_tree": "4a7307c87246be16a6db2bf2c2de068e8839b9b8"
+  },
+  "evidence_hash": "584bf2fc051bb765ac1ea070a876d579f2d92f328ec5a264f1aaef6e918d516e"
+}

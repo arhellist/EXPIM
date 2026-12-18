@@ -9,6 +9,12 @@ import {
   InsufficientStockBusinessError,
   SaleValidationError,
 } from '@/infrastructure/services/createSale';
+import {
+  createReturn,
+  ReturnConflictError,
+  ReturnValidationError,
+} from '@/infrastructure/services/createReturn';
+import type { MockReturnLine } from '@/infrastructure/marketplace/types';
 
 const toMoney = (value: string) => new Prisma.Decimal(money(value).toFixed(2));
 
@@ -75,6 +81,60 @@ async function resolveProductId(
     });
   }
   return { productId: mapping.productId };
+}
+
+async function upsertSyncedReturn(
+  marketplace: Marketplace,
+  line: MockReturnLine,
+  stats: SyncJobStats,
+): Promise<void> {
+  const idempotencyKey = `sync:RETURN:${marketplace}:${line.externalReturnId}`;
+  const sale = await prisma.sale.findFirst({
+    where: { marketplace, externalSaleId: line.externalSaleId },
+    include: {
+      items: {
+        include: {
+          product: {
+            include: {
+              mappings: {
+                where: { marketplace, externalProductId: line.externalProductId },
+              },
+            },
+          },
+        },
+      },
+    },
+  });
+  if (!sale) {
+    throw new MarketplaceSyncError('SALE_NOT_FOUND', `Продажа ${line.externalSaleId} не найдена для возврата`, 400);
+  }
+
+  const saleItem = sale.items.find((i) => i.product.mappings.length > 0 && i.quantity >= line.quantity);
+  if (!saleItem) {
+    throw new MarketplaceSyncError('SALE_ITEM_NOT_FOUND', 'Строка продажи для возврата не найдена', 400);
+  }
+
+  const existing = await prisma.return.findUnique({ where: { idempotencyKey } });
+  if (existing) {
+    stats.returnsSkipped += 1;
+    return;
+  }
+
+  try {
+    await createReturn({
+      saleItemId: saleItem.id,
+      quantity: line.quantity,
+      amount: Number(line.amount),
+      returnedAt: new Date(line.returnedAt),
+      idempotencyKey,
+    });
+    stats.returnsCreated += 1;
+  } catch (e) {
+    if (e instanceof ReturnValidationError || e instanceof ReturnConflictError) {
+      throw new MarketplaceSyncError(e.code, e.message, e.status, e.details);
+    }
+    throw e;
+  }
 }
 
 async function upsertSyncedExpense(
@@ -188,6 +248,10 @@ async function processBundle(
     for (const expense of bundle.expenses) {
       await upsertSyncedExpense(marketplace, expense, stats);
     }
+
+    for (const line of bundle.returns) {
+      await upsertSyncedReturn(marketplace, line, stats);
+    }
   } catch (e) {
     await rollbackSales(createdSaleIds);
     throw e;
@@ -250,6 +314,8 @@ export async function runMarketplaceSync(marketplace: Marketplace): Promise<Sync
     salesSkipped: 0,
     expensesCreated: 0,
     expensesSkipped: 0,
+    returnsCreated: 0,
+    returnsSkipped: 0,
   };
 
   try {

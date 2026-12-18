@@ -16,3 +16,10 @@
 | D09 | done | dashboard UI — evidence/D09.json |
 | D10 | done | integrations D10a+D10b — evidence/D10.json (+ D10a, D10b) |
 | D11 | done | SQL, README, CI — evidence/D11.json |
+
+## Brownfield changes (вне таблицы D — иначе ломается progress-lib)
+
+- **evidence-rollup-d08-d10** — завершён; `evidence/CHANGE-evidence-rollup-d08-d10.json` (архив).
+- **playwright-product-smoke** — Playwright e2e; `CHANGE-playwright-product-smoke.json`, `RELEASE-product-smoke.json`.
+- **sales-returns-p1** — UC11 возвраты; `CHANGE-sales-returns-p1.json`.
+- **release-hygiene** — health API, doctor; `CHANGE-release-hygiene.json`.

@@ -60,10 +60,14 @@ npm run lint
 npm run typecheck
 npm run test
 npm run build
+
+# E2E product smoke (нужны migrate + seed, SKIP_API_AUTH=true)
+npx playwright install chromium
+SKIP_API_AUTH=true npm run test:e2e
 ```
 
 Полный контур Witness Done: [`WitnessDone/OUTPUT/tooling/verify-commands.md`](WitnessDone/OUTPUT/tooling/verify-commands.md).
 
 ## CI
 
-GitHub Actions: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) — `lint`, `typecheck`, `test` (Postgres service + migrate + seed), `build`. Секреты в репозиторий не коммитятся; в CI используются заглушки `INTERNAL_API_TOKEN` и `SKIP_API_AUTH=true` для тестов.
+GitHub Actions: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) — `lint`, `typecheck`, `test` (Postgres service + migrate + seed), `build`, Playwright product-smoke (`test:e2e`). Секреты в репозиторий не коммитятся; в CI используются заглушки `INTERNAL_API_TOKEN` и `SKIP_API_AUTH=true` для тестов и e2e.
