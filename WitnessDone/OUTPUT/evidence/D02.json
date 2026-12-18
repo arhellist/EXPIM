@@ -173,20 +173,21 @@
     "file": "evidence/D02.review.json"
   },
   "tax_pass": true,
-  "timestamp": "2026-12-18T10:53:19.979Z",
+  "timestamp": "2026-12-18T18:07:06.785Z",
   "code_hash": {
-    "git_head": "d80e7a633394026bc0155dd47359007c24f8f9a8",
+    "git_head": "76765f8906d3ae2bea6b618d62e43ca10aba6749",
     "git_dirty": false,
     "produces": [
       "prisma/migrations/20261218104125_init/migration.sql",
+      "prisma/migrations/20261218165200_return_idempotency_key/migration.sql",
       "prisma/migrations/migration_lock.toml",
       "prisma/schema.prisma",
       "prisma/seed.ts",
       "src/infrastructure/prisma/client.ts",
       "tests/db/seed-oracles.test.ts"
     ],
-    "git_tree": "10ed5add6d0ce5f710e7cae9e16e3aed2e66bccd",
-    "produces_digest": "a5c150787b31af9318ead5be965105df669edc1efb20d02ad086c4162aac38a0"
+    "git_tree": "e0456220dedaeaf7d64a7f81e704c122b34f5fc6",
+    "produces_digest": "7db7bfbec67e2b158b6177d953357c0f435fbf1a183c137e7599e160fd640ca3"
   },
-  "evidence_hash": "bfa85116b1b2fbac5fd3b75d6bc76b7a59554001ac8d7ac7dc581003ca40f189"
+  "evidence_hash": "9d3eb19697371469598032846a0a57e3850dfe9b015efbc288ff5bfb84dbdea0"
 }
