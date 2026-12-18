@@ -1,0 +1,32 @@
+{
+  "d": "D10a",
+  "verdict": "supports",
+  "reviewer": "alex@expim.local",
+  "notes": "Mock sync idempotency and jobs API verified",
+  "acceptance_ids": [
+    "A10.1",
+    "A10.2",
+    "A10.3",
+    "A10.4",
+    "A10.5",
+    "A10.6",
+    "A10.7"
+  ],
+  "code_hash": {
+    "git_head": "38ed286e6de1d408887400f6d91a35ce270a9603",
+    "git_dirty": false,
+    "produces": [
+      "src/app/api/integrations/[marketplace]/sync/route.ts",
+      "src/app/api/integrations/jobs/route.ts",
+      "src/infrastructure/marketplace/MockMarketplaceAdapters.ts",
+      "src/infrastructure/marketplace/syncMarketplace.ts",
+      "src/infrastructure/marketplace/types.ts",
+      "tests/api/integrations-sync.test.ts"
+    ],
+    "git_tree": "453825a4a10d3738299915593a404fe7dc8ddaa3",
+    "produces_digest": "dc47808fed6a6aea68881e8f532ff372cea12fafd75e6a39fdc6bdcd24993ae7"
+  },
+  "evidence_ref": "evidence/D10a.json",
+  "evidence_hash": "eb4ea96dc68361479bcc0ad7405e94b9e0c184396366bcf3a573693ddddccc5c",
+  "timestamp": "2026-12-18T15:12:00.000Z"
+}
