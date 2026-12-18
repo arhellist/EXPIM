@@ -63,7 +63,7 @@ GATE: none
 
 | app_contracts | GET /api/dashboard, GET /api/reports/products, GET /api/reports/marketplaces, GET /api/operations/{type}/{id}/details |
 | depends_done | D06, D07 |
-| acceptance_ops | A09.5 (perf p95 — ops smoke optional) |
+| acceptance_ops | |
 
 ## VERIFICATION_TAX
 
@@ -72,6 +72,11 @@ GATE: none
 
 ## PRODUCES
 
+- package.json
+- package-lock.json
+- src/lib/api/dashboard.ts
+- src/lib/api/reports.ts
+- src/lib/api/operations.ts
 - src/app/(app)/page.tsx
 - src/app/(app)/reports/page.tsx
 - src/components/dashboard/KpiGrid.tsx
@@ -80,7 +85,7 @@ GATE: none
 
 Тесты:
 
-- tests/ui/dashboard-reports.test.tsx — A09.1, A09.3, A09.4
+- tests/ui/dashboard-reports.test.tsx — A09.1–A09.7
 
 
 

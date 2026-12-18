@@ -1,5 +1,140 @@
-import { StubSection } from '@/components/layout/StubSection';
+'use client';
+
+import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
+import { useFilters } from '@/components/layout/FiltersProvider';
+import { DetailPanel, type SelectedOperation } from '@/components/shared/DetailPanel';
+import { fetchOperationDetails } from '@/lib/api/operations';
+import { fetchMarketplaceReport, fetchProductReport } from '@/lib/api/reports';
+import { formatRub } from '@/lib/format';
+
+type Tab = 'products' | 'marketplaces';
 
 export default function ReportsPage() {
-  return <StubSection title="Отчёты" />;
+  const { periodFrom, periodTo, marketplace } = useFilters();
+  const mp = marketplace === 'ALL' ? undefined : marketplace;
+  const [tab, setTab] = useState<Tab>('products');
+  const [selected, setSelected] = useState<SelectedOperation | null>(null);
+
+  const productsQ = useQuery({
+    queryKey: ['reports-products', periodFrom, periodTo, marketplace],
+    queryFn: () => fetchProductReport(periodFrom, periodTo, mp),
+    enabled: tab === 'products',
+  });
+
+  const mpQ = useQuery({
+    queryKey: ['reports-mp', periodFrom, periodTo],
+    queryFn: () => fetchMarketplaceReport(periodFrom, periodTo),
+    enabled: tab === 'marketplaces',
+  });
+
+  const detailsQ = useQuery({
+    queryKey: ['operation', selected?.type, selected?.id],
+    queryFn: () => {
+      if (!selected) throw new Error('operation not selected');
+      return fetchOperationDetails(selected.type, selected.id);
+    },
+    enabled: !!selected,
+  });
+
+  return (
+    <div className="space-y-6">
+      <h1 className="font-display text-2xl text-white">Отчёты</h1>
+      <div className="flex gap-2">
+        <button
+          type="button"
+          className={`pill ${tab === 'products' ? 'pill-active' : ''}`}
+          onClick={() => setTab('products')}
+        >
+          По товарам
+        </button>
+        <button
+          type="button"
+          className={`pill ${tab === 'marketplaces' ? 'pill-active' : ''}`}
+          data-testid="reports-tab-marketplaces"
+          onClick={() => setTab('marketplaces')}
+        >
+          По маркетплейсам
+        </button>
+      </div>
+
+      {tab === 'products' ? (
+        <ReportTable
+          testId="reports-products-table"
+          loading={productsQ.isLoading}
+          headers={['SKU', 'Товар', 'Выручка', 'COGS', 'Расходы', 'Прибыль']}
+          rows={(productsQ.data ?? []).map((r) => [
+            r.sku,
+            r.name,
+            formatRub(r.revenue),
+            formatRub(r.cogs),
+            formatRub(r.expenses),
+            formatRub(r.netProfit),
+          ])}
+        />
+      ) : (
+        <ReportTable
+          testId="reports-marketplaces-table"
+          loading={mpQ.isLoading}
+          headers={['МП', 'Выручка', 'COGS', 'Расходы', 'Прибыль']}
+          rows={(mpQ.data ?? []).map((r) => [
+            r.marketplace,
+            formatRub(r.revenue),
+            formatRub(r.cogs),
+            formatRub(r.expenses),
+            formatRub(r.netProfit),
+          ])}
+        />
+      )}
+
+      <DetailPanel
+        open={!!selected}
+        onClose={() => setSelected(null)}
+        loading={detailsQ.isLoading}
+        title={selected?.label ?? 'Детали'}
+        payload={detailsQ.data ?? null}
+        error={null}
+      />
+    </div>
+  );
+}
+
+function ReportTable({
+  testId,
+  loading,
+  headers,
+  rows,
+}: {
+  testId: string;
+  loading: boolean;
+  headers: string[];
+  rows: string[][];
+}) {
+  if (loading) return <p className="text-expim-text-secondary">Загрузка отчёта…</p>;
+  return (
+    <div className="overflow-x-auto rounded-expim border border-expim-border">
+      <table className="w-full text-sm" data-testid={testId}>
+        <thead className="sticky top-0 bg-expim-bg1 text-expim-text-secondary">
+          <tr>
+            {headers.map((h) => (
+              <th key={h} className="px-4 py-2 text-left">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((cells, i) => (
+            <tr key={i} className="border-t border-expim-border/50">
+              {cells.map((c, j) => (
+                <td key={j} className={`px-4 py-2 ${j > 0 && j >= headers.length - 4 ? 'font-mono text-right' : ''}`}>
+                  {c}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
 }
