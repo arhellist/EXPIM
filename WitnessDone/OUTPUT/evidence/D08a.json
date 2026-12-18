@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "d": "D08a",
+  "level": "L1",
+  "gate": "pre_ci",
+  "producer": "arhellist@mail.ru",
+  "commands_skipped": false,
+  "scopes": {
+    "unit": true,
+    "module": true,
+    "app": true,
+    "eco": true
+  },
+  "fit": {
+    "ops_checked": [
+      "POST /api/purchases",
+      "POST /api/sales"
+    ],
+    "acceptance_ids": [
+      "A08.1",
+      "A08.2",
+      "A08.3",
+      "A08.4",
+      "A08.5"
+    ],
+    "acceptance_source": "prompt",
+    "depends_done": [
+      "D04",
+      "D05",
+      "D07"
+    ],
+    "conflicts_applied": [],
+    "out_of_produces": [],
+    "missing_produces": [],
+    "produces": [
+      "package.json",
+      "package-lock.json",
+      "src/app/(app)/layout.tsx",
+      "src/components/providers/QueryProvider.tsx",
+      "src/lib/api/client.ts",
+      "src/lib/api/purchases.ts",
+      "src/lib/api/sales.ts",
+      "src/lib/api/products.ts",
+      "src/app/(app)/purchases/page.tsx",
+      "src/app/(app)/sales/page.tsx",
+      "src/components/purchases/PurchaseForm.tsx",
+      "src/components/sales/SaleForm.tsx",
+      "tests/ui/purchases-sales.test.tsx"
+    ],
+    "conflicts_ref": "none (поле не указано)",
+    "acceptance_min": 3,
+    "acceptance_max": null,
+    "conflicts_ref_file": "docs/07_conflicts.md",
+    "conflicts_blockers": [],
+    "invariants": {
+      "catalog": "/home/alex/Документы/Проекты/EXPIM/WitnessDone/OUTPUT/docs/project-invariants.md",
+      "catalog_exists": false,
+      "module": "",
+      "selected": [],
+      "referenced": [],
+      "waived": [],
+      "skip_reason": null,
+      "issues": []
+    },
+    "plan": {
+      "ok": true,
+      "base": "HEAD",
+      "declared": [
+        "package.json",
+        "package-lock.json",
+        "src/app/(app)/layout.tsx",
+        "src/components/providers/QueryProvider.tsx",
+        "src/lib/api/client.ts",
+        "src/lib/api/purchases.ts",
+        "src/lib/api/sales.ts",
+        "src/lib/api/products.ts",
+        "src/app/(app)/purchases/page.tsx",
+        "src/app/(app)/sales/page.tsx",
+        "src/components/purchases/PurchaseForm.tsx",
+        "src/components/sales/SaleForm.tsx",
+        "tests/ui/purchases-sales.test.tsx"
+      ],
+      "touched": [],
+      "missing": [
+        "package.json",
+        "package-lock.json",
+        "src/app/(app)/layout.tsx",
+        "src/components/providers/QueryProvider.tsx",
+        "src/lib/api/client.ts",
+        "src/lib/api/purchases.ts",
+        "src/lib/api/sales.ts",
+        "src/lib/api/products.ts",
+        "src/app/(app)/purchases/page.tsx",
+        "src/app/(app)/sales/page.tsx",
+        "src/components/purchases/PurchaseForm.tsx",
+        "src/components/sales/SaleForm.tsx",
+        "tests/ui/purchases-sales.test.tsx"
+      ],
+      "extra": [],
+      "proof_debt": [],
+      "note": null
+    },
+    "acceptance_binding": {
+      "ok": true,
+      "bound_ids": [
+        "A08.1",
+        "A08.2",
+        "A08.3",
+        "A08.4",
+        "A08.5"
+      ],
+      "unbound": [],
+      "phantom": [],
+      "hollow": [],
+      "skipped": [],
+      "exempt": [],
+      "phrase_missing": [],
+      "files": [
+        "tests/ui/purchases-sales.test.tsx"
+      ],
+      "binding_hash": "215d7eb6aeb4b8a53907b112c72c5c2809ee1f1c4b72580a686677741c866e87"
+    }
+  },
+  "commands": [
+    {
+      "cmd": "npm run lint",
+      "exit": 0
+    },
+    {
+      "cmd": "npx tsc --noEmit",
+      "exit": 0
+    },
+    {
+      "cmd": "npm test",
+      "exit": 0
+    }
+  ],
+  "module": {
+    "ok": true,
+    "module": "none"
+  },
+  "app": {
+    "ok": true,
+    "ops_checked": [
+      "POST /api/purchases",
+      "POST /api/sales"
+    ],
+    "declared_ops": [
+      "GET /api/dashboard",
+      "GET /api/integrations/jobs",
+      "GET /api/inventory",
+      "GET /api/operations/{type}/{id}/details",
+      "GET /api/products",
+      "GET /api/purchases",
+      "GET /api/reports/marketplaces",
+      "GET /api/reports/products",
+      "GET /api/sales",
+      "POST /api/integrations/{marketplace}/sync",
+      "POST /api/purchases",
+      "POST /api/sales"
+    ],
+    "missing": [],
+    "note": null
+  },
+  "eco": {
+    "ok": true,
+    "eco_invariants": "",
+    "issues": []
+  },
+  "structural_ok": true,
+  "issues": [],
+  "deps": {
+    "ok": true,
+    "depends": [
+      "D04",
+      "D05",
+      "D07"
+    ],
+    "notDone": []
+  },
+  "structural": {
+    "acceptance_ok": true,
+    "issues": []
+  },
+  "trace": {
+    "required": false,
+    "ok": true,
+    "file": "evidence/D08a.trace.json",
+    "hash": null,
+    "entries": 0,
+    "issues": []
+  },
+  "review": {
+    "required": false,
+    "ok": true,
+    "issues": []
+  },
+  "tax_pass": true,
+  "timestamp": "2026-12-18T11:30:11.509Z",
+  "code_hash": {
+    "git_head": "97d6d0b1d871328a8ed4db01432ffca061a764d2",
+    "git_dirty": false,
+    "produces": [
+      "package-lock.json",
+      "package.json",
+      "src/app/(app)/layout.tsx",
+      "src/app/(app)/purchases/page.tsx",
+      "src/app/(app)/sales/page.tsx",
+      "src/components/providers/QueryProvider.tsx",
+      "src/components/purchases/PurchaseForm.tsx",
+      "src/components/sales/SaleForm.tsx",
+      "src/lib/api/client.ts",
+      "src/lib/api/products.ts",
+      "src/lib/api/purchases.ts",
+      "src/lib/api/sales.ts",
+      "tests/ui/purchases-sales.test.tsx"
+    ],
+    "git_tree": "d347a28afadd959ab3abcaa10e576676a81e8a9e",
+    "produces_digest": "61b5f1fba88d9a2ff7ccaa9d40b74bff4606abf3df1ded39ed5afdd7406dbcec"
+  },
+  "evidence_hash": "ad9f0f6660f182dafe9fb8e87d0b722cca651bf3399acb309150a579f81725b6"
+}
