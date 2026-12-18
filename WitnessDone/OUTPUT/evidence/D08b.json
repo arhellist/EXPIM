@@ -163,9 +163,9 @@
     "issues": []
   },
   "tax_pass": true,
-  "timestamp": "2026-12-18T11:33:47.277Z",
+  "timestamp": "2026-12-18T18:34:32.282Z",
   "code_hash": {
-    "git_head": "db449e2bef88ea5f992fd2241a89fdeed48054ad",
+    "git_head": "7e0b11c29672dddc038d9a755a330260be4bcd1b",
     "git_dirty": false,
     "produces": [
       "src/app/(app)/inventory/page.tsx",
@@ -173,8 +173,8 @@
       "src/lib/api/inventory.ts",
       "tests/ui/inventory.test.tsx"
     ],
-    "git_tree": "bc14c7f2250c3e1eabcd227f1aaa204a198fefb6",
+    "git_tree": "4e2aa2d0b501ad789ed8bcca3f92b55f737c4632",
     "produces_digest": "5104ad85e627cd345053cf01ecbddbdfdd764bd75965bb48ed1b02b80572ced9"
   },
-  "evidence_hash": "45e191c129d04f862e616c6edd7b7611416434ae5f2dc70cfc4e29768e0ccee9"
+  "evidence_hash": "669be6339706cb81fe6cc7b4ce28c76f72d3a2a0cd455e7e28bb6b77a8c46904"
 }
