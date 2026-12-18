@@ -5,7 +5,7 @@
 
 | D | Статус | Примечание |
 |---|--------|------------|
-| D01 | not_started | scaffold |
+| D01 | done | scaffold — evidence/D01.json |
 | D02 | not_started | prisma+seed |
 | D03 | not_started | domain FIFO |
 | D04 | not_started | purchases API |
