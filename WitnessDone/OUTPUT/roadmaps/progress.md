@@ -9,7 +9,7 @@
 | D02 | done | prisma+seed — evidence/D02.json (DEC-002 L2) |
 | D03 | done | domain FIFO — evidence/D03.json |
 | D04 | done | purchases API — evidence/D04.json |
-| D05 | in_progress | sales API |
+| D05 | done | sales API — evidence/D05.json |
 | D06 | not_started | dashboard/reports API |
 | D07 | not_started | UI shell |
 | D08 | not_started | UI purchases/sales/inventory (D08a,D08b) |

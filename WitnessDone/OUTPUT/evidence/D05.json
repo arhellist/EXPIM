@@ -146,10 +146,8 @@
     "eco_invariants": "",
     "issues": []
   },
-  "structural_ok": false,
-  "issues": [
-    "review: review отсутствует: evidence/D05.review.json"
-  ],
+  "structural_ok": true,
+  "issues": [],
   "deps": {
     "ok": true,
     "depends": [
@@ -160,9 +158,7 @@
   },
   "structural": {
     "acceptance_ok": true,
-    "issues": [
-      "review: review отсутствует: evidence/D05.review.json"
-    ]
+    "issues": []
   },
   "trace": {
     "required": false,
@@ -174,18 +170,16 @@
   },
   "review": {
     "required": true,
-    "ok": false,
-    "issues": [
-      "review отсутствует: evidence/D05.review.json"
-    ],
-    "verdict": null,
-    "reviewer": null,
+    "ok": true,
+    "issues": [],
+    "verdict": "supports",
+    "reviewer": "alex@expim.local",
     "file": "evidence/D05.review.json"
   },
-  "tax_pass": false,
-  "timestamp": "2026-12-18T11:11:00.196Z",
+  "tax_pass": true,
+  "timestamp": "2026-12-18T11:11:58.802Z",
   "code_hash": {
-    "git_head": "adbc714b92a04e66e597e07ddd8433674f37b27b",
+    "git_head": "b64a1276b119613aa0f3b747cff6377ee28c6560",
     "git_dirty": false,
     "produces": [
       "src/app/api/sales/route.ts",
@@ -194,8 +188,8 @@
       "src/lib/validation/sales.ts",
       "tests/api/sales.test.ts"
     ],
-    "git_tree": "c66ca0b642e22980f07aacc1bdc1300a4cbbd74a",
+    "git_tree": "fb583551bd6009d10a8e454e16c87fb14e440061",
     "produces_digest": "c7315efda68e7d620abce69abd1a5b555bcc7c54477cbdf0ee0ecf9f5eb16469"
   },
-  "evidence_hash": "04562c65261f299ea990867a382c422ee4b0c11e87621483ca8dd764aacc0ce0"
+  "evidence_hash": "1fbde0a50d185ee88c3a3038ffa3f998e0ee3167224ad482a117c65829d780e6"
 }
