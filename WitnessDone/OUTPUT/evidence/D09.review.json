@@ -1,0 +1,37 @@
+{
+  "d": "D09",
+  "verdict": "supports",
+  "reviewer": "alex@expim.local",
+  "notes": "",
+  "acceptance_ids": [
+    "A09.1",
+    "A09.2",
+    "A09.3",
+    "A09.4",
+    "A09.5",
+    "A09.6",
+    "A09.7"
+  ],
+  "code_hash": {
+    "git_head": "dc4e470ff7ab7155cab685c93cfb7b251922a5a2",
+    "git_dirty": false,
+    "produces": [
+      "package-lock.json",
+      "package.json",
+      "src/app/(app)/page.tsx",
+      "src/app/(app)/reports/page.tsx",
+      "src/components/dashboard/Charts.tsx",
+      "src/components/dashboard/KpiGrid.tsx",
+      "src/components/shared/DetailPanel.tsx",
+      "src/lib/api/dashboard.ts",
+      "src/lib/api/operations.ts",
+      "src/lib/api/reports.ts",
+      "tests/ui/dashboard-reports.test.tsx"
+    ],
+    "git_tree": "4c75b4da68367099cca2e0ef7cc7088e68cc863f",
+    "produces_digest": "c90dfc38be5f2d763ad4d2b7abbe9efcf35af1913a8dc6f8155bb242ef6ac132"
+  },
+  "evidence_ref": "evidence/D09.json",
+  "evidence_hash": "23e59787d133f8877ddf3d39298c55dcee8a87c4363feb6497236d8caa2af970",
+  "timestamp": "2026-12-18T14:58:21.802Z"
+}

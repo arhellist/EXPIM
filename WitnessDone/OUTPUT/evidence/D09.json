@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "d": "D09",
+  "level": "L2",
+  "gate": "pre_ci",
+  "producer": "arhellist@mail.ru",
+  "commands_skipped": false,
+  "scopes": {
+    "unit": true,
+    "module": true,
+    "app": true,
+    "eco": true
+  },
+  "fit": {
+    "ops_checked": [
+      "GET /api/dashboard",
+      "GET /api/reports/products",
+      "GET /api/reports/marketplaces",
+      "GET /api/operations/{type}/{id}/details"
+    ],
+    "acceptance_ids": [
+      "A09.1",
+      "A09.2",
+      "A09.3",
+      "A09.4",
+      "A09.5",
+      "A09.6",
+      "A09.7"
+    ],
+    "acceptance_source": "prompt",
+    "depends_done": [
+      "D06",
+      "D07"
+    ],
+    "conflicts_applied": [],
+    "out_of_produces": [
+      "WitnessDone/OUTPUT/evidence/D09.json",
+      "WitnessDone/OUTPUT/evidence/D09.review.json"
+    ],
+    "missing_produces": [],
+    "produces": [
+      "package.json",
+      "package-lock.json",
+      "src/lib/api/dashboard.ts",
+      "src/lib/api/reports.ts",
+      "src/lib/api/operations.ts",
+      "src/app/(app)/page.tsx",
+      "src/app/(app)/reports/page.tsx",
+      "src/components/dashboard/KpiGrid.tsx",
+      "src/components/dashboard/Charts.tsx",
+      "src/components/shared/DetailPanel.tsx",
+      "tests/ui/dashboard-reports.test.tsx"
+    ],
+    "conflicts_ref": "none (поле не указано)",
+    "acceptance_min": 6,
+    "acceptance_max": 12,
+    "conflicts_ref_file": "docs/07_conflicts.md",
+    "conflicts_blockers": [],
+    "invariants": {
+      "catalog": "/home/alex/Документы/Проекты/EXPIM/WitnessDone/OUTPUT/docs/project-invariants.md",
+      "catalog_exists": false,
+      "module": "",
+      "selected": [],
+      "referenced": [],
+      "waived": [],
+      "skip_reason": null,
+      "issues": []
+    },
+    "plan": {
+      "ok": true,
+      "base": "HEAD",
+      "declared": [
+        "package.json",
+        "package-lock.json",
+        "src/lib/api/dashboard.ts",
+        "src/lib/api/reports.ts",
+        "src/lib/api/operations.ts",
+        "src/app/(app)/page.tsx",
+        "src/app/(app)/reports/page.tsx",
+        "src/components/dashboard/KpiGrid.tsx",
+        "src/components/dashboard/Charts.tsx",
+        "src/components/shared/DetailPanel.tsx",
+        "tests/ui/dashboard-reports.test.tsx"
+      ],
+      "touched": [
+        "WitnessDone/OUTPUT/evidence/D09.json",
+        "WitnessDone/OUTPUT/evidence/D09.review.json"
+      ],
+      "missing": [
+        "package.json",
+        "package-lock.json",
+        "src/lib/api/dashboard.ts",
+        "src/lib/api/reports.ts",
+        "src/lib/api/operations.ts",
+        "src/app/(app)/page.tsx",
+        "src/app/(app)/reports/page.tsx",
+        "src/components/dashboard/KpiGrid.tsx",
+        "src/components/dashboard/Charts.tsx",
+        "src/components/shared/DetailPanel.tsx",
+        "tests/ui/dashboard-reports.test.tsx"
+      ],
+      "extra": [
+        "WitnessDone/OUTPUT/evidence/D09.json",
+        "WitnessDone/OUTPUT/evidence/D09.review.json"
+      ],
+      "proof_debt": [
+        "WitnessDone/OUTPUT/evidence/D09.json",
+        "WitnessDone/OUTPUT/evidence/D09.review.json"
+      ],
+      "note": null
+    },
+    "acceptance_binding": {
+      "ok": true,
+      "bound_ids": [
+        "A09.1",
+        "A09.2",
+        "A09.3",
+        "A09.4",
+        "A09.5",
+        "A09.6",
+        "A09.7"
+      ],
+      "unbound": [],
+      "phantom": [],
+      "hollow": [],
+      "skipped": [],
+      "exempt": [],
+      "phrase_missing": [],
+      "files": [
+        "tests/ui/dashboard-reports.test.tsx"
+      ],
+      "binding_hash": "179d0847c877a883714899bf51a1c52900b4b4daba7c978e712bfc309b20971b"
+    }
+  },
+  "commands": [
+    {
+      "cmd": "npm run lint",
+      "exit": 0
+    },
+    {
+      "cmd": "npx tsc --noEmit",
+      "exit": 0
+    },
+    {
+      "cmd": "npm test",
+      "exit": 0
+    }
+  ],
+  "module": {
+    "ok": true,
+    "module": "none"
+  },
+  "app": {
+    "ok": true,
+    "ops_checked": [
+      "GET /api/dashboard",
+      "GET /api/reports/products",
+      "GET /api/reports/marketplaces",
+      "GET /api/operations/{type}/{id}/details"
+    ],
+    "declared_ops": [
+      "GET /api/dashboard",
+      "GET /api/integrations/jobs",
+      "GET /api/inventory",
+      "GET /api/operations/{type}/{id}/details",
+      "GET /api/products",
+      "GET /api/purchases",
+      "GET /api/reports/marketplaces",
+      "GET /api/reports/products",
+      "GET /api/sales",
+      "POST /api/integrations/{marketplace}/sync",
+      "POST /api/purchases",
+      "POST /api/sales"
+    ],
+    "missing": [],
+    "note": null
+  },
+  "eco": {
+    "ok": true,
+    "eco_invariants": "",
+    "issues": []
+  },
+  "structural_ok": false,
+  "issues": [
+    "proof_debt: 2 файл(ов) тронуты, но не заявлены в PRODUCES — WitnessDone/OUTPUT/evidence/D09.json, WitnessDone/OUTPUT/evidence/D09.review.json"
+  ],
+  "deps": {
+    "ok": true,
+    "depends": [
+      "D06",
+      "D07"
+    ],
+    "notDone": []
+  },
+  "structural": {
+    "acceptance_ok": true,
+    "issues": [
+      "proof_debt: 2 файл(ов) тронуты, но не заявлены в PRODUCES — WitnessDone/OUTPUT/evidence/D09.json, WitnessDone/OUTPUT/evidence/D09.review.json"
+    ]
+  },
+  "trace": {
+    "required": false,
+    "ok": true,
+    "file": "evidence/D09.trace.json",
+    "hash": null,
+    "entries": 0,
+    "issues": []
+  },
+  "review": {
+    "required": true,
+    "ok": true,
+    "issues": [],
+    "verdict": "supports",
+    "reviewer": "alex@expim.local",
+    "file": "evidence/D09.review.json"
+  },
+  "tax_pass": false,
+  "timestamp": "2026-12-18T15:00:11.115Z",
+  "code_hash": {
+    "git_head": "ca820436f6eec2cb3f412d01e389a89ac848f95d",
+    "git_dirty": false,
+    "produces": [
+      "package-lock.json",
+      "package.json",
+      "src/app/(app)/page.tsx",
+      "src/app/(app)/reports/page.tsx",
+      "src/components/dashboard/Charts.tsx",
+      "src/components/dashboard/KpiGrid.tsx",
+      "src/components/shared/DetailPanel.tsx",
+      "src/lib/api/dashboard.ts",
+      "src/lib/api/operations.ts",
+      "src/lib/api/reports.ts",
+      "tests/ui/dashboard-reports.test.tsx"
+    ],
+    "git_tree": "22d4e4720e8b6e9b3c92a75c186478eafe92bac9",
+    "produces_digest": "c90dfc38be5f2d763ad4d2b7abbe9efcf35af1913a8dc6f8155bb242ef6ac132"
+  },
+  "evidence_hash": "c7d17f1d507525faf7dd13664e631db00b27fcdf471613a7a6e624bfdcd99fc9"
+}
