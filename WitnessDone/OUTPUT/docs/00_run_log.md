@@ -1,0 +1,12 @@
+# Журнал прогона
+
+> Witness Done v1.37.0
+
+| Шаг / волна | Дата | Заметка |
+|-------------|------|---------|
+| RESET | 2025-12-18 | Архив OUTPUT.archive-*; новый прогон с волны A |
+| Волна A 00–04 | 2025-12-18 | bootstrap→data/api (восстановление+проверка артефактов) |
+| Волна B 05–08 | 2025-12-18 | security, nfr, library, tooling полный пакет |
+| Волна C 09 | 2025-12-18 | D01–D11 полные промпты, packs, test-plans |
+| Волна C4 10 | 2025-12-18 | assembly READY_WITH_GAPS |
+| 10b | 2025-12-18 | d-prompt-quality ✓, self-audit ✓, product-smoke ✓, PASS |

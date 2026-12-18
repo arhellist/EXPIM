@@ -1,0 +1,29 @@
+{
+  "gate": "runtime-plan",
+  "plan": "runtime/runtime-plan.json",
+  "executed": false,
+  "stack": [
+    "node",
+    "typescript",
+    "nextjs",
+    "postgres",
+    "prisma"
+  ],
+  "planned": [],
+  "na": [
+    "A03.1",
+    "A06.1"
+  ],
+  "uncovered": [],
+  "issues": [],
+  "tax_pass": true,
+  "timestamp": "2026-12-18T10:00:40.404Z",
+  "evidence_name": "RELEASE-runtime-plan.json",
+  "code_hash": {
+    "git_head": null,
+    "git_dirty": null,
+    "produces": [],
+    "git_tree": null
+  },
+  "evidence_hash": "666d5d1071884f5d6db3ddff3977242be634fab11ec9aac14f48345d6d80c94f"
+}

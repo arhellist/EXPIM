@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "stack": ["node", "typescript", "nextjs", "postgres", "prisma"],
+  "up": [
+    {
+      "id": "db",
+      "cmd": "docker compose up -d db",
+      "ready": {
+        "type": "cmd",
+        "cmd": "docker compose exec -T db pg_isready -U postgres",
+        "timeout_s": 60
+      }
+    },
+    {
+      "id": "app",
+      "cmd": "npm run dev",
+      "ready": {
+        "type": "http",
+        "url": "http://localhost:3000/api/health",
+        "expect": 200,
+        "timeout_s": 120
+      }
+    }
+  ],
+  "seed": [{ "id": "expim-seed", "cmd": "npm run seed", "idempotent": true }],
+  "down": [{ "cmd": "docker compose down" }],
+  "verify": [
+    {
+      "acceptance": "A03.1",
+      "na": "после D03: vitest tests/fifo.test.ts",
+      "reason": "runtime gate до реализации кода продукта"
+    },
+    {
+      "acceptance": "A06.1",
+      "na": "после D06: GET /api/dashboard на seed",
+      "reason": "runtime gate до реализации API"
+    }
+  ]
+}

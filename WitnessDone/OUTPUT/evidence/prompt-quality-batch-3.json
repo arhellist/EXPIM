@@ -1,0 +1,69 @@
+{
+  "gate": "d-prompt-quality",
+  "batch": 3,
+  "batch_size": 3,
+  "batches_total": 3,
+  "prompts_total": 13,
+  "checked": [
+    "D10",
+    "D10",
+    "D11"
+  ],
+  "results": [
+    {
+      "d": "D10",
+      "file": "D10a_integrations_api.md",
+      "level": "L2",
+      "size_ok": true,
+      "acceptance_ids": [
+        "A10.1",
+        "A10.2",
+        "A10.3",
+        "A10.4",
+        "A10.5",
+        "A10.6",
+        "A10.7"
+      ],
+      "issues": []
+    },
+    {
+      "d": "D10",
+      "file": "D10b_ui_integrations.md",
+      "level": "L1",
+      "size_ok": true,
+      "acceptance_ids": [
+        "A10.8",
+        "A10.9",
+        "A10.10",
+        "A10.11"
+      ],
+      "issues": []
+    },
+    {
+      "d": "D11",
+      "file": "D11_sql_readme_ci.md",
+      "level": "L2",
+      "size_ok": true,
+      "acceptance_ids": [
+        "A11.1",
+        "A11.2",
+        "A11.3",
+        "A11.4",
+        "A11.5",
+        "A11.6",
+        "A11.7"
+      ],
+      "issues": []
+    }
+  ],
+  "tax_pass": true,
+  "timestamp": "2026-12-18T10:00:40.270Z",
+  "evidence_name": "prompt-quality-batch-3.json",
+  "code_hash": {
+    "git_head": null,
+    "git_dirty": null,
+    "produces": [],
+    "git_tree": null
+  },
+  "evidence_hash": "31f46de89e3aeca53d2a9b4ff4ea696f128b288ef840913af3e378e1510e724a"
+}

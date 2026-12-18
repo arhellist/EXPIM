@@ -1,0 +1,100 @@
+{
+  "gate": "d-prompt-quality",
+  "batch": 2,
+  "batch_size": 5,
+  "batches_total": 3,
+  "prompts_total": 13,
+  "checked": [
+    "D06",
+    "D07",
+    "D08",
+    "D08",
+    "D09"
+  ],
+  "results": [
+    {
+      "d": "D06",
+      "file": "D06_dashboard_reports_api.md",
+      "level": "L2",
+      "size_ok": true,
+      "acceptance_ids": [
+        "A06.1",
+        "A06.2",
+        "A06.3",
+        "A06.4",
+        "A06.5",
+        "A06.6",
+        "A06.7",
+        "A06.8"
+      ],
+      "issues": []
+    },
+    {
+      "d": "D07",
+      "file": "D07_ui_shell.md",
+      "level": "L1",
+      "size_ok": true,
+      "acceptance_ids": [
+        "A07.1",
+        "A07.2",
+        "A07.3",
+        "A07.4",
+        "A07.5"
+      ],
+      "issues": []
+    },
+    {
+      "d": "D08",
+      "file": "D08a_ui_purchases_sales.md",
+      "level": "L1",
+      "size_ok": true,
+      "acceptance_ids": [
+        "A08.1",
+        "A08.2",
+        "A08.3",
+        "A08.4",
+        "A08.5"
+      ],
+      "issues": []
+    },
+    {
+      "d": "D08",
+      "file": "D08b_ui_inventory.md",
+      "level": "L1",
+      "size_ok": true,
+      "acceptance_ids": [
+        "A08.6",
+        "A08.7",
+        "A08.8",
+        "A08.9"
+      ],
+      "issues": []
+    },
+    {
+      "d": "D09",
+      "file": "D09_ui_dashboard_reports.md",
+      "level": "L2",
+      "size_ok": true,
+      "acceptance_ids": [
+        "A09.1",
+        "A09.2",
+        "A09.3",
+        "A09.4",
+        "A09.5",
+        "A09.6",
+        "A09.7"
+      ],
+      "issues": []
+    }
+  ],
+  "tax_pass": true,
+  "timestamp": "2026-12-18T10:00:26.590Z",
+  "evidence_name": "prompt-quality-batch-2.json",
+  "code_hash": {
+    "git_head": null,
+    "git_dirty": null,
+    "produces": [],
+    "git_tree": null
+  },
+  "evidence_hash": "76a1720137616d79ebb52432c0fc37af2e1016714c780cf96571f6090084b5aa"
+}

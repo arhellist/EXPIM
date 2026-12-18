@@ -1,0 +1,857 @@
+{
+  "gate": "acceptance",
+  "checked": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D08",
+    "D09",
+    "D10",
+    "D10",
+    "D11"
+  ],
+  "results": [
+    {
+      "d": "D01",
+      "level": "L1",
+      "na": false,
+      "ok": false,
+      "phrases": [
+        {
+          "id": "A01.1",
+          "digest": "733f784d8513",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A01.2",
+          "digest": "cadf1d0ff8f4",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A01.3",
+          "digest": "5b99cce51d7c",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A01.4",
+          "digest": "d99899a6f29f",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A01.5",
+          "digest": "7673f0a455a4",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        }
+      ],
+      "binding_hash": "a5148923dbc58ed2d149d1b55056cefe7f77d1c97e5baccfc6bcc891ac2cc33b",
+      "test_plan": "tests/test-plan-D01.md",
+      "files": [],
+      "issues": [
+        "фраза A01.1 без теста: нет теста с объявлением «A01.1» в PRODUCES задания",
+        "фраза A01.2 без теста: нет теста с объявлением «A01.2» в PRODUCES задания",
+        "фраза A01.3 без теста: нет теста с объявлением «A01.3» в PRODUCES задания",
+        "фраза A01.4 без теста: нет теста с объявлением «A01.4» в PRODUCES задания",
+        "фраза A01.5 без теста: нет теста с объявлением «A01.5» в PRODUCES задания",
+        "в PRODUCES задания нет тестовых файлов: связь «фраза → тест» нечем подтвердить",
+        "нет tests/test-plan-D01.md"
+      ]
+    },
+    {
+      "d": "D02",
+      "level": "L3",
+      "na": false,
+      "ok": false,
+      "phrases": [
+        {
+          "id": "A02.1",
+          "digest": "bcc7b3079cc9",
+          "tests": [],
+          "exempt": true,
+          "satisfied": true
+        },
+        {
+          "id": "A02.2",
+          "digest": "1ea58ba0d16f",
+          "tests": [],
+          "exempt": true,
+          "satisfied": true
+        },
+        {
+          "id": "A02.3",
+          "digest": "6efe201ff531",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A02.4",
+          "digest": "39c977d7cd8f",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A02.5",
+          "digest": "bd449009cd29",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A02.6",
+          "digest": "eae996bae5fa",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A02.7",
+          "digest": "ea1170881e1b",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        }
+      ],
+      "binding_hash": "d4f652300205134898e3ae214d504dffceb0e6f50b32c7f873ee9c74467be295",
+      "test_plan": "tests/test-plan-D02.md",
+      "files": [],
+      "issues": [
+        "фраза A02.3 без теста: нет теста с объявлением «A02.3» в PRODUCES задания",
+        "фраза A02.4 без теста: нет теста с объявлением «A02.4» в PRODUCES задания",
+        "фраза A02.5 без теста: нет теста с объявлением «A02.5» в PRODUCES задания",
+        "фраза A02.6 без теста: нет теста с объявлением «A02.6» в PRODUCES задания",
+        "фраза A02.7 без теста: нет теста с объявлением «A02.7» в PRODUCES задания",
+        "acceptance_ops содержит A02.3 (SPOT-CHECK SQL НА HUMAN CONFIRM), которого нет в ACCEPTANCE задания",
+        "в PRODUCES задания нет тестовых файлов: связь «фраза → тест» нечем подтвердить",
+        "нет tests/test-plan-D02.md"
+      ]
+    },
+    {
+      "d": "D03",
+      "level": "L2",
+      "na": false,
+      "ok": false,
+      "phrases": [
+        {
+          "id": "A03.1",
+          "digest": "92ecb7e6be08",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A03.2",
+          "digest": "05cf508aa81e",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A03.3",
+          "digest": "6843083a525a",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A03.4",
+          "digest": "810a1cccba8e",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A03.5",
+          "digest": "96823bdc90bd",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A03.6",
+          "digest": "da1aaaa097d8",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A03.7",
+          "digest": "6a7e556cddf9",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        }
+      ],
+      "binding_hash": "51458691ab3805f97b22742b8ac6fe7e91d8eeb95aa6b68d5283305eb0c49804",
+      "test_plan": "tests/test-plan-D03.md",
+      "files": [],
+      "issues": [
+        "фраза A03.1 без теста: нет теста с объявлением «A03.1» в PRODUCES задания",
+        "фраза A03.2 без теста: нет теста с объявлением «A03.2» в PRODUCES задания",
+        "фраза A03.3 без теста: нет теста с объявлением «A03.3» в PRODUCES задания",
+        "фраза A03.4 без теста: нет теста с объявлением «A03.4» в PRODUCES задания",
+        "фраза A03.5 без теста: нет теста с объявлением «A03.5» в PRODUCES задания",
+        "фраза A03.6 без теста: нет теста с объявлением «A03.6» в PRODUCES задания",
+        "фраза A03.7 без теста: нет теста с объявлением «A03.7» в PRODUCES задания",
+        "в PRODUCES задания нет тестовых файлов: связь «фраза → тест» нечем подтвердить",
+        "нет tests/test-plan-D03.md"
+      ]
+    },
+    {
+      "d": "D04",
+      "level": "L2",
+      "na": false,
+      "ok": false,
+      "phrases": [
+        {
+          "id": "A04.1",
+          "digest": "dc49d947e9fe",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A04.2",
+          "digest": "af62b709bbf7",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A04.3",
+          "digest": "fce053a3312c",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A04.4",
+          "digest": "0deec15e5226",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A04.5",
+          "digest": "5d301447ba03",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A04.6",
+          "digest": "bcd2a546d3dc",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        }
+      ],
+      "binding_hash": "1b3efc9f298f471ae3e0d527c4cfaa9e7056e872eed92a0831b383d8752549f2",
+      "test_plan": "tests/test-plan-D04.md",
+      "files": [],
+      "issues": [
+        "фраза A04.1 без теста: нет теста с объявлением «A04.1» в PRODUCES задания",
+        "фраза A04.2 без теста: нет теста с объявлением «A04.2» в PRODUCES задания",
+        "фраза A04.3 без теста: нет теста с объявлением «A04.3» в PRODUCES задания",
+        "фраза A04.4 без теста: нет теста с объявлением «A04.4» в PRODUCES задания",
+        "фраза A04.5 без теста: нет теста с объявлением «A04.5» в PRODUCES задания",
+        "фраза A04.6 без теста: нет теста с объявлением «A04.6» в PRODUCES задания",
+        "в PRODUCES задания нет тестовых файлов: связь «фраза → тест» нечем подтвердить",
+        "нет tests/test-plan-D04.md"
+      ]
+    },
+    {
+      "d": "D05",
+      "level": "L2",
+      "na": false,
+      "ok": false,
+      "phrases": [
+        {
+          "id": "A05.1",
+          "digest": "66151b359ebe",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A05.2",
+          "digest": "2055919e1dc5",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A05.3",
+          "digest": "a8d9d3f14659",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A05.4",
+          "digest": "8f064387d13a",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A05.5",
+          "digest": "3fb6cc74603c",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A05.6",
+          "digest": "e6944a2fe810",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A05.7",
+          "digest": "811d86e0436d",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        }
+      ],
+      "binding_hash": "ade0f1d96207b66f79a68b89543267b6b4c692f62c9190eb4fca642f498a8faa",
+      "test_plan": "tests/test-plan-D05.md",
+      "files": [],
+      "issues": [
+        "фраза A05.1 без теста: нет теста с объявлением «A05.1» в PRODUCES задания",
+        "фраза A05.2 без теста: нет теста с объявлением «A05.2» в PRODUCES задания",
+        "фраза A05.3 без теста: нет теста с объявлением «A05.3» в PRODUCES задания",
+        "фраза A05.4 без теста: нет теста с объявлением «A05.4» в PRODUCES задания",
+        "фраза A05.5 без теста: нет теста с объявлением «A05.5» в PRODUCES задания",
+        "фраза A05.6 без теста: нет теста с объявлением «A05.6» в PRODUCES задания",
+        "фраза A05.7 без теста: нет теста с объявлением «A05.7» в PRODUCES задания",
+        "в PRODUCES задания нет тестовых файлов: связь «фраза → тест» нечем подтвердить",
+        "нет tests/test-plan-D05.md"
+      ]
+    },
+    {
+      "d": "D06",
+      "level": "L2",
+      "na": false,
+      "ok": false,
+      "phrases": [
+        {
+          "id": "A06.1",
+          "digest": "941e5727d439",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A06.2",
+          "digest": "f929e1157856",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A06.3",
+          "digest": "50efa9d3b8cc",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A06.4",
+          "digest": "1b10808fb49d",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A06.5",
+          "digest": "05a409558141",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A06.6",
+          "digest": "76eefbe8b7c7",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A06.7",
+          "digest": "31ceafabbbbc",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A06.8",
+          "digest": "08098dc7d2fa",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        }
+      ],
+      "binding_hash": "0febf3c60b8b28daa63716871db25847ef8762e13ca086bad4c3a799c9002512",
+      "test_plan": "tests/test-plan-D06.md",
+      "files": [],
+      "issues": [
+        "фраза A06.1 без теста: нет теста с объявлением «A06.1» в PRODUCES задания",
+        "фраза A06.2 без теста: нет теста с объявлением «A06.2» в PRODUCES задания",
+        "фраза A06.3 без теста: нет теста с объявлением «A06.3» в PRODUCES задания",
+        "фраза A06.4 без теста: нет теста с объявлением «A06.4» в PRODUCES задания",
+        "фраза A06.5 без теста: нет теста с объявлением «A06.5» в PRODUCES задания",
+        "фраза A06.6 без теста: нет теста с объявлением «A06.6» в PRODUCES задания",
+        "фраза A06.7 без теста: нет теста с объявлением «A06.7» в PRODUCES задания",
+        "фраза A06.8 без теста: нет теста с объявлением «A06.8» в PRODUCES задания",
+        "в PRODUCES задания нет тестовых файлов: связь «фраза → тест» нечем подтвердить",
+        "нет tests/test-plan-D06.md"
+      ]
+    },
+    {
+      "d": "D07",
+      "level": "L1",
+      "na": false,
+      "ok": false,
+      "phrases": [
+        {
+          "id": "A07.1",
+          "digest": "8122db47f0b6",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A07.2",
+          "digest": "f5bcb1c92900",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A07.3",
+          "digest": "e7ee9d611776",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A07.4",
+          "digest": "d09764dfa650",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A07.5",
+          "digest": "9213c0ac51e8",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        }
+      ],
+      "binding_hash": "44234e8765855a763280ac976f767a44d087eaef4f5435a6fb5cc7605d73e13a",
+      "test_plan": "tests/test-plan-D07.md",
+      "files": [],
+      "issues": [
+        "фраза A07.1 без теста: нет теста с объявлением «A07.1» в PRODUCES задания",
+        "фраза A07.2 без теста: нет теста с объявлением «A07.2» в PRODUCES задания",
+        "фраза A07.3 без теста: нет теста с объявлением «A07.3» в PRODUCES задания",
+        "фраза A07.4 без теста: нет теста с объявлением «A07.4» в PRODUCES задания",
+        "фраза A07.5 без теста: нет теста с объявлением «A07.5» в PRODUCES задания",
+        "в PRODUCES задания нет тестовых файлов: связь «фраза → тест» нечем подтвердить",
+        "нет tests/test-plan-D07.md"
+      ]
+    },
+    {
+      "d": "D08",
+      "level": "L1",
+      "na": false,
+      "ok": false,
+      "phrases": [
+        {
+          "id": "A08.1",
+          "digest": "2d6f9a9cf917",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A08.2",
+          "digest": "17550293e0ed",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A08.3",
+          "digest": "37b7423eda80",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A08.4",
+          "digest": "33a0ed557cec",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A08.5",
+          "digest": "187c08f43b9a",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        }
+      ],
+      "binding_hash": "7423def785177a0f4ad01103d72ef8ee464cd3149d6766b2926ee696f1ce01d9",
+      "test_plan": "tests/test-plan-D08.md",
+      "files": [],
+      "issues": [
+        "фраза A08.1 без теста: нет теста с объявлением «A08.1» в PRODUCES задания",
+        "фраза A08.2 без теста: нет теста с объявлением «A08.2» в PRODUCES задания",
+        "фраза A08.3 без теста: нет теста с объявлением «A08.3» в PRODUCES задания",
+        "фраза A08.4 без теста: нет теста с объявлением «A08.4» в PRODUCES задания",
+        "фраза A08.5 без теста: нет теста с объявлением «A08.5» в PRODUCES задания",
+        "в PRODUCES задания нет тестовых файлов: связь «фраза → тест» нечем подтвердить",
+        "нет tests/test-plan-D08.md"
+      ]
+    },
+    {
+      "d": "D08",
+      "level": "L1",
+      "na": false,
+      "ok": false,
+      "phrases": [
+        {
+          "id": "A08.6",
+          "digest": "dcf0b19f140c",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A08.7",
+          "digest": "1a774d7e2d49",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A08.8",
+          "digest": "9c41969781cd",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A08.9",
+          "digest": "542561d4d8c4",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        }
+      ],
+      "binding_hash": "42a8ee84764dd1ff129b1dd86006e456f2ad46fa249aa447bc9775c265c8c0f0",
+      "test_plan": "tests/test-plan-D08.md",
+      "files": [],
+      "issues": [
+        "фраза A08.6 без теста: нет теста с объявлением «A08.6» в PRODUCES задания",
+        "фраза A08.7 без теста: нет теста с объявлением «A08.7» в PRODUCES задания",
+        "фраза A08.8 без теста: нет теста с объявлением «A08.8» в PRODUCES задания",
+        "фраза A08.9 без теста: нет теста с объявлением «A08.9» в PRODUCES задания",
+        "в PRODUCES задания нет тестовых файлов: связь «фраза → тест» нечем подтвердить",
+        "нет tests/test-plan-D08.md"
+      ]
+    },
+    {
+      "d": "D09",
+      "level": "L2",
+      "na": false,
+      "ok": false,
+      "phrases": [
+        {
+          "id": "A09.1",
+          "digest": "13620ae81b9b",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A09.2",
+          "digest": "21295fa477bd",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A09.3",
+          "digest": "22547e5fa053",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A09.4",
+          "digest": "702e51db12ff",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A09.5",
+          "digest": "1fabcdf0e0c8",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A09.6",
+          "digest": "c44d397bb48e",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A09.7",
+          "digest": "1c33226927c9",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        }
+      ],
+      "binding_hash": "59b95555001262dd6c2b7c70c549c05ea49b050ea791e4dc3a84f9ae2c29d326",
+      "test_plan": "tests/test-plan-D09.md",
+      "files": [],
+      "issues": [
+        "фраза A09.1 без теста: нет теста с объявлением «A09.1» в PRODUCES задания",
+        "фраза A09.2 без теста: нет теста с объявлением «A09.2» в PRODUCES задания",
+        "фраза A09.3 без теста: нет теста с объявлением «A09.3» в PRODUCES задания",
+        "фраза A09.4 без теста: нет теста с объявлением «A09.4» в PRODUCES задания",
+        "фраза A09.5 без теста: нет теста с объявлением «A09.5» в PRODUCES задания",
+        "фраза A09.6 без теста: нет теста с объявлением «A09.6» в PRODUCES задания",
+        "фраза A09.7 без теста: нет теста с объявлением «A09.7» в PRODUCES задания",
+        "acceptance_ops содержит A09.5 (PERF P95 — OPS SMOKE OPTIONAL), которого нет в ACCEPTANCE задания",
+        "в PRODUCES задания нет тестовых файлов: связь «фраза → тест» нечем подтвердить",
+        "нет tests/test-plan-D09.md"
+      ]
+    },
+    {
+      "d": "D10",
+      "level": "L2",
+      "na": false,
+      "ok": false,
+      "phrases": [
+        {
+          "id": "A10.1",
+          "digest": "296c9f891456",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A10.2",
+          "digest": "6b6d1410201e",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A10.3",
+          "digest": "65b35274a3c2",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A10.4",
+          "digest": "8f064387d13a",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A10.5",
+          "digest": "085394dae080",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A10.6",
+          "digest": "91ff4c8d1c7b",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A10.7",
+          "digest": "ec06d7661680",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        }
+      ],
+      "binding_hash": "32bafafce864252ce311f7bb33a8692fd2bc23c3059174cfe4f7b25d4ff73fb3",
+      "test_plan": "tests/test-plan-D10.md",
+      "files": [],
+      "issues": [
+        "фраза A10.1 без теста: нет теста с объявлением «A10.1» в PRODUCES задания",
+        "фраза A10.2 без теста: нет теста с объявлением «A10.2» в PRODUCES задания",
+        "фраза A10.3 без теста: нет теста с объявлением «A10.3» в PRODUCES задания",
+        "фраза A10.4 без теста: нет теста с объявлением «A10.4» в PRODUCES задания",
+        "фраза A10.5 без теста: нет теста с объявлением «A10.5» в PRODUCES задания",
+        "фраза A10.6 без теста: нет теста с объявлением «A10.6» в PRODUCES задания",
+        "фраза A10.7 без теста: нет теста с объявлением «A10.7» в PRODUCES задания",
+        "в PRODUCES задания нет тестовых файлов: связь «фраза → тест» нечем подтвердить",
+        "нет tests/test-plan-D10.md"
+      ]
+    },
+    {
+      "d": "D10",
+      "level": "L1",
+      "na": false,
+      "ok": false,
+      "phrases": [
+        {
+          "id": "A10.8",
+          "digest": "1f7a8d783bbe",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A10.9",
+          "digest": "dd800694919d",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A10.10",
+          "digest": "16e3cd6855d3",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A10.11",
+          "digest": "d5856813c312",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        }
+      ],
+      "binding_hash": "2437a4f5261351bb72ba32b8c5a27f479117160818fdda4b9fb6c1710a6ec2f7",
+      "test_plan": "tests/test-plan-D10.md",
+      "files": [],
+      "issues": [
+        "фраза A10.8 без теста: нет теста с объявлением «A10.8» в PRODUCES задания",
+        "фраза A10.9 без теста: нет теста с объявлением «A10.9» в PRODUCES задания",
+        "фраза A10.10 без теста: нет теста с объявлением «A10.10» в PRODUCES задания",
+        "фраза A10.11 без теста: нет теста с объявлением «A10.11» в PRODUCES задания",
+        "в PRODUCES задания нет тестовых файлов: связь «фраза → тест» нечем подтвердить",
+        "нет tests/test-plan-D10.md"
+      ]
+    },
+    {
+      "d": "D11",
+      "level": "L2",
+      "na": false,
+      "ok": false,
+      "phrases": [
+        {
+          "id": "A11.1",
+          "digest": "99641b803349",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A11.2",
+          "digest": "38c8d5d00b94",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A11.3",
+          "digest": "61ece3a51c9e",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A11.4",
+          "digest": "ff68dd3acc8f",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A11.5",
+          "digest": "80e78c61d7c9",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A11.6",
+          "digest": "db96ca598e24",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        },
+        {
+          "id": "A11.7",
+          "digest": "f2f7d9da7b29",
+          "tests": [],
+          "exempt": false,
+          "satisfied": false
+        }
+      ],
+      "binding_hash": "9c7fec31c7379b85f65e8766a676f3aed9070a461517075879b60a3552804057",
+      "test_plan": "tests/test-plan-D11.md",
+      "files": [],
+      "issues": [
+        "фраза A11.1 без теста: нет теста с объявлением «A11.1» в PRODUCES задания",
+        "фраза A11.2 без теста: нет теста с объявлением «A11.2» в PRODUCES задания",
+        "фраза A11.3 без теста: нет теста с объявлением «A11.3» в PRODUCES задания",
+        "фраза A11.4 без теста: нет теста с объявлением «A11.4» в PRODUCES задания",
+        "фраза A11.5 без теста: нет теста с объявлением «A11.5» в PRODUCES задания",
+        "фраза A11.6 без теста: нет теста с объявлением «A11.6» в PRODUCES задания",
+        "фраза A11.7 без теста: нет теста с объявлением «A11.7» в PRODUCES задания",
+        "в PRODUCES задания нет тестовых файлов: связь «фраза → тест» нечем подтвердить",
+        "нет tests/test-plan-D11.md"
+      ]
+    }
+  ],
+  "tax_pass": false,
+  "timestamp": "2026-12-18T10:00:40.689Z",
+  "evidence_name": "ACCEPTANCE.json",
+  "code_hash": {
+    "git_head": null,
+    "git_dirty": null,
+    "produces": [],
+    "git_tree": null
+  },
+  "evidence_hash": "614e12c0fda37b866ecc336a198beeedbdcdcfb6e9b75c373e2ddc19f717966e"
+}

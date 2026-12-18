@@ -1,0 +1,13 @@
+{
+  "verdict": "PASS",
+  "assembly_verdict": "READY_WITH_GAPS",
+  "self_audit_tax_pass": true,
+  "acceptance_deferred": true,
+  "runtime_deferred": true,
+  "timestamp": "2026-12-18T10:01:45.158Z",
+  "evidence": {
+    "SELF_AUDIT": "OUTPUT/evidence/SELF_AUDIT.json",
+    "runtime_plan": "OUTPUT/evidence/RELEASE-runtime-plan.json",
+    "product_smoke": "OUTPUT/evidence/RELEASE-product-smoke.json"
+  }
+}

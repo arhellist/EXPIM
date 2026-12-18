@@ -1,0 +1,15 @@
+erDiagram
+  Product ||--o{ MarketplaceProductMapping : maps
+  Product ||--o{ PurchaseItem : has
+  Product ||--o{ SaleItem : has
+  Product ||--o{ InventoryLot : has
+  Product ||--o{ Expense : optional
+  PurchaseReceipt ||--o{ PurchaseItem : contains
+  PurchaseItem ||--|| InventoryLot : creates
+  Sale ||--o{ SaleItem : contains
+  SaleItem ||--o{ FifoConsumption : consumes
+  InventoryLot ||--o{ FifoConsumption : from
+  SaleItem ||--o{ Return : may_have
+  Sale ||--o{ Expense : may_have
+  Sale ||--o{ FinancialTransaction : generates
+  Expense ||--o{ FinancialTransaction : generates

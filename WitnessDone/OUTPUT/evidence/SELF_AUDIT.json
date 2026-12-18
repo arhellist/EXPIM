@@ -1,0 +1,15 @@
+{
+  "gate": "self-audit",
+  "mode": "full",
+  "issues": [],
+  "tax_pass": true,
+  "timestamp": "2026-12-18T10:01:45.158Z",
+  "evidence_name": "SELF_AUDIT.json",
+  "code_hash": {
+    "git_head": null,
+    "git_dirty": null,
+    "produces": [],
+    "git_tree": null
+  },
+  "evidence_hash": "402d1cedc5e92c7c0c24677e2af0e872ddb739e6cf29ad52c8c1c201faae6bc1"
+}

@@ -1,0 +1,18 @@
+# Progress — EXPIM
+
+> Канон статусов: `not_started` | `in_progress` | `needs_rework` | `blocked` | `done`  
+> Сплиты D08a/b и D10a/b отражены одной строкой D08 / D10 до отдельных id в progress-lib.
+
+| D | Статус | Примечание |
+|---|--------|------------|
+| D01 | not_started | scaffold |
+| D02 | not_started | prisma+seed |
+| D03 | not_started | domain FIFO |
+| D04 | not_started | purchases API |
+| D05 | not_started | sales API |
+| D06 | not_started | dashboard/reports API |
+| D07 | not_started | UI shell |
+| D08 | not_started | UI purchases/sales/inventory (D08a,D08b) |
+| D09 | not_started | dashboard UI |
+| D10 | not_started | integrations API+UI (D10a,D10b) |
+| D11 | not_started | SQL, README, CI |

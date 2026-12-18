@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXPIM — Управленческая аналитика</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-0: #06060b;
+    --bg-1: #0b0b14;
+    --bg-2: #11111c;
+    --card: rgba(20, 20, 34, 0.55);
+    --card-solid: #14141f;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+
+    --cyan: #00e5ff;
+    --magenta: #ff2bd6;
+    --lime: #c8ff00;
+    --purple: #8b5cf6;
+    --orange: #ff8a00;
+    --red: #ff3d5e;
+
+    --text-1: #ffffff;
+    --text-2: #b8b8cc;
+    --text-3: #6c6c85;
+
+    --radius: 18px;
+    --radius-sm: 12px;
+    --radius-lg: 26px;
+
+    --shadow-glow-cyan: 0 0 40px rgba(0, 229, 255, 0.25);
+    --shadow-glow-magenta: 0 0 40px rgba(255, 43, 214, 0.25);
+    --shadow-glow-lime: 0 0 40px rgba(200, 255, 0, 0.22);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    background: var(--bg-0);
+    color: var(--text-1);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ============ Ambient background ============ */
+  .bg-ambient {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .bg-ambient::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 30%, transparent 80%);
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.5;
+    animation: float 22s ease-in-out infinite;
+  }
+  .orb-1 { width: 520px; height: 520px; background: var(--cyan); top: -180px; left: -140px; animation-delay: 0s; }
+  .orb-2 { width: 480px; height: 480px; background: var(--magenta); bottom: -200px; right: -120px; animation-delay: -7s; }
+  .orb-3 { width: 380px; height: 380px; background: var(--purple); top: 40%; left: 45%; opacity: 0.3; animation-delay: -14s; }
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(40px, -30px) scale(1.08); }
+    66% { transform: translate(-30px, 40px) scale(0.95); }
+  }
+
+  /* ============ App layout ============ */
+  .app {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    height: 100vh;
+  }
+
+  /* ============ Sidebar ============ */
+  .sidebar {
+    background: linear-gradient(180deg, rgba(11,11,20,0.92), rgba(6,6,11,0.92));
+    backdrop-filter: blur(20px);
+    border-right: 1px solid var(--border);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 8px;
+  }
+  .brand-logo {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    background: conic-gradient(from 180deg, var(--cyan), var(--magenta), var(--lime), var(--cyan));
+    display: grid;
+    place-items: center;
+    position: relative;
+    box-shadow: var(--shadow-glow-cyan);
+  }
+  .brand-logo::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 9px;
+    background: var(--bg-0);
+  }
+  .brand-logo span {
+    position: relative;
+    z-index: 1;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 16px;
+    background: linear-gradient(135deg, var(--cyan), var(--magenta));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .brand-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+  }
+  .brand-sub {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--text-3);
+    margin-top: 1px;
+  }
+
+  .nav-group-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--text-3);
+    padding: 0 12px;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .nav { display: flex; flex-direction: column; gap: 4px; }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    border-radius: var(--radius-sm);
+    color: var(--text-2);
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+    font-weight: 500;
+    font-size: 13.5px;
+    position: relative;
+  }
+  .nav-item:hover {
+    color: var(--text-1);
+    background: rgba(255,255,255,0.04);
+  }
+  .nav-item.active {
+    color: var(--text-1);
+    background: linear-gradient(90deg, rgba(0,229,255,0.12), rgba(255,43,214,0.06));
+    border-color: rgba(0,229,255,0.35);
+    box-shadow: inset 0 0 0 1px rgba(0,229,255,0.08);
+  }
+  .nav-item.active::before {
+    content: '';
+    position: absolute;
+    left: -16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 22px;
+    background: var(--cyan);
+    border-radius: 0 3px 3px 0;
+    box-shadow: 0 0 12px var(--cyan);
+  }
+  .nav-icon {
+    width: 18px; height: 18px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .nav-icon svg { width: 18px; height: 18px; }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, rgba(0,229,255,0.06), rgba(139,92,246,0.06));
+    border: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-2);
+  }
+  .sidebar-footer strong { color: var(--text-1); display: block; margin-bottom: 2px; font-weight: 600; }
+  .status-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 8px var(--lime);
+    margin-right: 6px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* ============ Main ============ */
+  .main {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 32px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(6,6,11,0.6);
+    backdrop-filter: blur(20px);
+    gap: 20px;
+  }
+  .page-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .page-title .crumb {
+    color: var(--text-3);
+    font-weight: 400;
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0;
+  }
+  .topbar-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text-2);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(10px);
+  }
+  .pill:hover { border-color: var(--border-strong); color: var(--text-1); }
+  .pill.active {
+    color: var(--text-1);
+    border-color: rgba(0,229,255,0.5);
+    background: rgba(0,229,255,0.08);
+    box-shadow: 0 0 20px rgba(0,229,255,0.15);
+  }
+  .pill .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: currentColor;
+  }
+  .pill-cyan .dot { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+  .pill-magenta .dot { background: var(--magenta); box-shadow: 0 0 8px var(--magenta); }
+
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 28px 32px 48px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.1) transparent;
+  }
+  .content::-webkit-scrollbar { width: 8px; }
+  .content::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+
+  .page { display: none; animation: fadeIn 0.4s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ============ KPI cards ============ */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .kpi {
+    position: relative;
+    padding: 20px;
+    border-radius: var(--radius);
+    background: var(--card);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    cursor: pointer;
+  }
+  .kpi::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent, var(--cyan)), transparent);
+    opacity: 0.7;
+  }
+  .kpi::after {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: var(--accent, var(--cyan));
+    filter: blur(60px);
+    opacity: 0.12;
+    transition: opacity 0.3s;
+  }
+  .kpi:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-strong);
+  }
+  .kpi:hover::after { opacity: 0.25; }
+  .kpi-label {
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-3);
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .kpi-label .badge {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.05);
+    font-size: 9.5px;
+    color: var(--text-2);
+    letter-spacing: 0.05em;
+  }
+  .kpi-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 28px;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--text-1);
+  }
+  .kpi-value .unit {
+    font-size: 15px;
+    color: var(--text-2);
+    font-weight: 500;
+    margin-left: 2px;
+  }
+  .kpi-delta {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--text-2);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+  }
+  .delta-up { color: var(--lime); }
+  .delta-down { color: var(--red); }
+  .kpi-delta svg { width: 12px; height: 12px; }
+
+  /* Accent variants */
+  .kpi.cyan    { --accent: var(--cyan); }
+  .kpi.magenta { --accent: var(--magenta); }
+  .kpi.lime    { --accent: var(--lime); }
+  .kpi.purple  { --accent: var(--purple); }
+  .kpi.orange  { --accent: var(--orange); }
+  .kpi.red     { --accent: var(--red); }
+
+  /* ============ Cards & grids ============ */
+  .grid-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+  .grid-2-even { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    backdrop-filter: blur(20px);
+    position: relative;
+    overflow: hidden;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .card-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-title .dot-accent {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 10px var(--cyan);
+  }
+  .card-sub {
+    font-size: 11.5px;
+    color: var(--text-3);
+    margin-top: 3px;
+  }
+  .card-action {
+    font-size: 12px;
+    color: var(--text-2);
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+  .card-action:hover { color: var(--text-1); background: rgba(255,255,255,0.05); border-color: var(--border); }
+
+  /* ============ Tables ============ */
+  .table-wrap { overflow-x: auto; margin: 0 -22px; padding: 0 22px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th {
+    text-align: left;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-3);
+    font-weight: 600;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  thead th.num { text-align: right; }
+  tbody td {
+    padding: 13px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: var(--text-2);
+    white-space: nowrap;
+  }
+  tbody td.num {
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    color: var(--text-1);
+  }
+  tbody td.strong { color: var(--text-1); font-weight: 600; }
+  tbody tr { transition: background 0.15s; }
+  tbody tr:hover { background: rgba(255,255,255,0.025); }
+  tbody tr:last-child td { border-bottom: none; }
+
+  .badge-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid;
+  }
+  .tag-ozon {
+    color: var(--cyan);
+    border-color: rgba(0,229,255,0.35);
+    background: rgba(0,229,255,0.08);
+  }
+  .tag-wb {
+    color: var(--magenta);
+    border-color: rgba(255,43,214,0.35);
+    background: rgba(255,43,214,0.08);
+  }
+  .tag-lime {
+    color: var(--lime);
+    border-color: rgba(200,255,0,0.35);
+    background: rgba(200,255,0,0.08);
+  }
+  .tag-purple {
+    color: var(--purple);
+    border-color: rgba(139,92,246,0.4);
+    background: rgba(139,92,246,0.1);
+  }
+
+  .profit-pos { color: var(--lime); font-weight: 600; }
+  .profit-neg { color: var(--red); font-weight: 600; }
+
+  /* ============ Charts ============ */
+  .chart-svg { width: 100%; height: 220px; display: block; }
+
+  /* Donut */
+  .donut-wrap {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  .donut-legend { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--text-2);
+  }
+  .legend-swatch {
+    width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0;
+  }
+  .legend-item .val {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    color: var(--text-1);
+    font-size: 12px;
+  }
+
+  /* Progress bars */
+  .progress-row { margin-bottom: 16px; }
+  .progress-row:last-child { margin-bottom: 0; }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--text-2);
+    margin-bottom: 8px;
+  }
+  .progress-label .val {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-1);
+    font-weight: 600;
+  }
+  .progress-bar {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.06);
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--cyan), var(--magenta));
+    box-shadow: 0 0 12px rgba(0,229,255,0.4);
+    transition: width 0.8s ease;
+  }
+  .progress-fill.lime { background: linear-gradient(90deg, var(--lime), #7fff00); box-shadow: 0 0 12px rgba(200,255,0,0.4); }
+  .progress-fill.purple { background: linear-gradient(90deg, var(--purple), var(--magenta)); box-shadow: 0 0 12px rgba(139,92,246,0.4); }
+  .progress-fill.orange { background: linear-gradient(90deg, var(--orange), var(--red)); box-shadow: 0 0 12px rgba(255,138,0,0.4); }
+
+  /* ============ Forms ============ */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label {
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-3);
+    font-weight: 600;
+  }
+  .field input, .field select {
+    background: rgba(0,0,0,0.35);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 14px;
+    color: var(--text-1);
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    outline: none;
+    transition: all 0.2s;
+  }
+  .field input:focus, .field select:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(0,229,255,0.12);
+  }
+  .field input::placeholder { color: var(--text-3); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+    font-family: 'Inter', sans-serif;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--cyan), #00b8d4);
+    color: #06060b;
+    box-shadow: 0 0 24px rgba(0,229,255,0.35);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 32px rgba(0,229,255,0.55);
+  }
+  .btn-ghost {
+    background: rgba(255,255,255,0.04);
+    color: var(--text-1);
+    border-color: var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--border-strong); background: rgba(255,255,255,0.07); }
+
+  /* ============ Detail panel ============ */
+  .detail-panel {
+    border-left: 2px solid var(--cyan);
+    padding-left: 16px;
+    margin-top: 16px;
+    font-size: 12.5px;
+    color: var(--text-2);
+  }
+  .detail-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-bottom: 1px dashed rgba(255,255,255,0.06);
+  }
+  .detail-line:last-child { border-bottom: none; }
+  .detail-line .v { font-family: 'JetBrains Mono', monospace; color: var(--text-1); font-weight: 600; }
+
+  /* ============ Integrations ============ */
+  .integration-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    border-radius: var(--radius);
+    background: var(--card);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    transition: all 0.3s;
+  }
+  .integration-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+  }
+  .integration-logo {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .integration-logo.ozon {
+    background: linear-gradient(135deg, rgba(0,229,255,0.2), rgba(0,120,255,0.2));
+    color: var(--cyan);
+    border: 1px solid rgba(0,229,255,0.4);
+    box-shadow: 0 0 24px rgba(0,229,255,0.2);
+  }
+  .integration-logo.wb {
+    background: linear-gradient(135deg, rgba(255,43,214,0.2), rgba(139,92,246,0.2));
+    color: var(--magenta);
+    border: 1px solid rgba(255,43,214,0.4);
+    box-shadow: 0 0 24px rgba(255,43,214,0.2);
+  }
+  .integration-info { flex: 1; }
+  .integration-info h4 { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+  .integration-info p { font-size: 12px; color: var(--text-3); }
+
+  /* ============ Section headers ============ */
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .section-head h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .section-head p { font-size: 12.5px; color: var(--text-3); margin-top: 4px; }
+
+  /* ============ Responsive ============ */
+  @media (max-width: 1100px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .grid-2, .grid-2-even, .grid-3 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 800px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .content { padding: 20px; }
+    .topbar { padding: 14px 20px; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-ambient">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<div class="app">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo"><span>EX</span></div>
+      <div>
+        <div class="brand-name">EXPIM</div>
+        <div class="brand-sub">Analytics</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="nav-group-label">Обзор</div>
+      <nav class="nav">
+        <div class="nav-item active" data-page="dashboard">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+          </span>
+          Дашборд
+        </div>
+        <div class="nav-item" data-page="reports">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-5"/></svg>
+          </span>
+          Отчёты
+        </div>
+      </nav>
+    </div>
+
+    <div>
+      <div class="nav-group-label">Операции</div>
+      <nav class="nav">
+        <div class="nav-item" data-page="purchases">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/></svg>
+          </span>
+          Поступления
+        </div>
+        <div class="nav-item" data-page="sales">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          </span>
+          Продажи
+        </div>
+        <div class="nav-item" data-page="inventory">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+          </span>
+          Остатки
+        </div>
+      </nav>
+    </div>
+
+    <div>
+      <div class="nav-group-label">Система</div>
+      <nav class="nav">
+        <div class="nav-item" data-page="integrations">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg>
+          </span>
+          Интеграции
+        </div>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <strong><span class="status-dot"></span>Система активна</strong>
+      Синхронизация 2 мин назад
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+    <header class="topbar">
+      <div class="page-title">
+        <span id="page-title-text">Дашборд</span>
+        <span class="crumb" id="page-crumb">/ обзор показателей</span>
+      </div>
+      <div class="topbar-controls">
+        <div class="pill active">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          01.12 — 07.12
+        </div>
+        <div class="pill">Все площадки</div>
+        <div class="pill pill-cyan active"><span class="dot"></span>Ozon</div>
+        <div class="pill pill-magenta"><span class="dot"></span>WB</div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- ==================== DASHBOARD ==================== -->
+      <section class="page active" id="page-dashboard">
+        <div class="kpi-grid">
+          <div class="kpi cyan">
+            <div class="kpi-label">Выручка <span class="badge">7 дней</span></div>
+            <div class="kpi-value">6 900<span class="unit">₽</span></div>
+            <div class="kpi-delta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="delta-up"><path d="M7 17l10-10M17 7H9M17 7v8"/></svg><span class="delta-up">+12.4%</span> к прошлому периоду</div>
+          </div>
+          <div class="kpi magenta">
+            <div class="kpi-label">COGS (FIFO)</div>
+            <div class="kpi-value">4 000<span class="unit">₽</span></div>
+            <div class="kpi-delta">Себестоимость реализованного</div>
+          </div>
+          <div class="kpi orange">
+            <div class="kpi-label">Расходы</div>
+            <div class="kpi-value">1 290<span class="unit">₽</span></div>
+            <div class="kpi-delta">Комиссия · Логистика · Реклама</div>
+          </div>
+          <div class="kpi lime">
+            <div class="kpi-label">Чистая прибыль</div>
+            <div class="kpi-value">1 610<span class="unit">₽</span></div>
+            <div class="kpi-delta"><span class="delta-up">Маржинальность 23.33%</span></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Chart -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title"><span class="dot-accent"></span>Динамика выручки и прибыли</div>
+                <div class="card-sub">01.12 — 07.12 · 2025</div>
+              </div>
+              <div class="card-action">Экспорт →</div>
+            </div>
+            <svg class="chart-svg" viewBox="0 0 600 220" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="gRevenue" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="gProfit" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#c8ff00" stop-opacity="0.3"/>
+                  <stop offset="100%" stop-color="#c8ff00" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <!-- grid -->
+              <g stroke="rgba(255,255,255,0.05)" stroke-width="1">
+                <line x1="0" y1="40" x2="600" y2="40"/>
+                <line x1="0" y1="90" x2="600" y2="90"/>
+                <line x1="0" y1="140" x2="600" y2="140"/>
+                <line x1="0" y1="190" x2="600" y2="190"/>
+              </g>
+              <!-- revenue area -->
+              <path d="M 20 180 L 120 180 L 220 60 L 320 60 L 420 60 L 520 30 L 580 30 L 580 210 L 20 210 Z" fill="url(#gRevenue)"/>
+              <path d="M 20 180 L 120 180 L 220 60 L 320 60 L 420 60 L 520 30 L 580 30" fill="none" stroke="#00e5ff" stroke-width="2.5" stroke-linejoin="round"/>
+              <!-- profit area -->
+              <path d="M 20 200 L 120 200 L 220 160 L 320 150 L 420 130 L 520 90 L 580 90 L 580 210 L 20 210 Z" fill="url(#gProfit)"/>
+              <path d="M 20 200 L 120 200 L 220 160 L 320 150 L 420 130 L 520 90 L 580 90" fill="none" stroke="#c8ff00" stroke-width="2.5" stroke-linejoin="round"/>
+              <!-- points -->
+              <g fill="#00e5ff">
+                <circle cx="220" cy="60" r="4"/>
+                <circle cx="320" cy="60" r="4"/>
+                <circle cx="420" cy="60" r="4"/>
+                <circle cx="520" cy="30" r="4"/>
+              </g>
+              <g fill="#c8ff00">
+                <circle cx="220" cy="160" r="4"/>
+                <circle cx="420" cy="130" r="4"/>
+                <circle cx="520" cy="90" r="4"/>
+              </g>
+              <!-- x labels -->
+              <g fill="#6c6c85" font-size="10" font-family="Inter" text-anchor="middle">
+                <text x="20" y="215">01.12</text>
+                <text x="120" y="215">02.12</text>
+                <text x="220" y="215">03.12</text>
+                <text x="320" y="215">04.12</text>
+                <text x="420" y="215">05.12</text>
+                <text x="520" y="215">06.12</text>
+                <text x="580" y="215">07.12</text>
+              </g>
+            </svg>
+            <div style="display:flex; gap:20px; margin-top:14px; font-size:12px; color:var(--text-2);">
+              <span style="display:flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#00e5ff;box-shadow:0 0 8px #00e5ff;"></span>Выручка</span>
+              <span style="display:flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#c8ff00;box-shadow:0 0 8px #c8ff00;"></span>Прибыль</span>
+            </div>
+          </div>
+
+          <!-- Expense structure -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title"><span class="dot-accent" style="background:var(--orange); box-shadow:0 0 10px var(--orange);"></span>Структура расходов</div>
+                <div class="card-sub">1 290 ₽ всего</div>
+              </div>
+            </div>
+            <div class="donut-wrap">
+              <svg width="150" height="150" viewBox="0 0 150 150">
+                <circle cx="75" cy="75" r="55" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="18"/>
+                <!-- commission 690/1290 = 53.5% -->
+                <circle cx="75" cy="75" r="55" fill="none" stroke="#00e5ff" stroke-width="18"
+                  stroke-dasharray="185 345" stroke-dashoffset="0"
+                  transform="rotate(-90 75 75)" stroke-linecap="round"/>
+                <!-- logistics 270/1290 = 20.9% -->
+                <circle cx="75" cy="75" r="55" fill="none" stroke="#ff2bd6" stroke-width="18"
+                  stroke-dasharray="72 345" stroke-dashoffset="-185"
+                  transform="rotate(-90 75 75)" stroke-linecap="round"/>
+                <!-- advertising 330/1290 = 25.6% -->
+                <circle cx="75" cy="75" r="55" fill="none" stroke="#c8ff00" stroke-width="18"
+                  stroke-dasharray="88 345" stroke-dashoffset="-257"
+                  transform="rotate(-90 75 75)" stroke-linecap="round"/>
+                <text x="75" y="72" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-weight="700" font-size="22">1 290</text>
+                <text x="75" y="90" text-anchor="middle" fill="#6c6c85" font-family="Inter" font-size="11">₽ всего</text>
+              </svg>
+              <div class="donut-legend">
+                <div class="legend-item"><span class="legend-swatch" style="background:#00e5ff"></span>Комиссия<span class="val">690 ₽</span></div>
+                <div class="legend-item"><span class="legend-swatch" style="background:#ff2bd6"></span>Логистика<span class="val">270 ₽</span></div>
+                <div class="legend-item"><span class="legend-swatch" style="background:#c8ff00"></span>Реклама<span class="val">330 ₽</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <!-- Top products -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title"><span class="dot-accent" style="background:var(--lime); box-shadow:0 0 10px var(--lime);"></span>Топ товаров по прибыли</div>
+              </div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label"><span>Товар А</span><span class="val">870 ₽</span></div>
+              <div class="progress-bar"><div class="progress-fill lime" style="width:62%"></div></div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label"><span>Товар Б</span><span class="val">740 ₽</span></div>
+              <div class="progress-bar"><div class="progress-fill lime" style="width:53%"></div></div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label"><span>Прочие</span><span class="val">0 ₽</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+            </div>
+          </div>
+
+          <!-- Marketplaces -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title"><span class="dot-accent" style="background:var(--magenta); box-shadow:0 0 10px var(--magenta);"></span>По площадкам</div>
+              </div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label"><span>Ozon</span><span class="val">4 200 ₽</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:60.8%"></div></div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label"><span>Wildberries</span><span class="val">1 500 ₽</span></div>
+              <div class="progress-bar"><div class="progress-fill purple" style="width:21.7%"></div></div>
+            </div>
+            <div class="detail-panel">
+              <div class="detail-line"><span>Выручка Ozon</span><span class="v">5 400 ₽</span></div>
+              <div class="detail-line"><span>Выручка WB</span><span class="v">1 500 ₽</span></div>
+            </div>
+          </div>
+
+          <!-- Inventory value -->
+          <div class="card" style="background: linear-gradient(135deg, rgba(139,92,246,0.12), rgba(0,229,255,0.06)); border-color: rgba(139,92,246,0.3);">
+            <div class="card-header">
+              <div>
+                <div class="card-title"><span class="dot-accent" style="background:var(--purple); box-shadow:0 0 10px var(--purple);"></span>Стоимость остатков</div>
+                <div class="card-sub">По FIFO-партиям</div>
+              </div>
+            </div>
+            <div style="font-family:'JetBrains Mono',monospace; font-weight:700; font-size:34px; letter-spacing:-0.03em; margin:8px 0 4px; background:linear-gradient(135deg,#fff,#8b5cf6); -webkit-background-clip:text; background-clip:text; color:transparent;">2 800 ₽</div>
+            <div style="font-size:12px; color:var(--text-3); margin-bottom:14px;">в 2 товарах · 4 шт</div>
+            <div class="detail-line"><span style="color:var(--text-2);font-size:12.5px;">Товар А · 1 шт × 1 000 ₽</span><span class="v">1 000 ₽</span></div>
+            <div class="detail-line"><span style="color:var(--text-2);font-size:12.5px;">Товар Б · 3 шт × 600 ₽</span><span class="v">1 800 ₽</span></div>
+          </div>
+        </div>
+
+        <!-- Operations table -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title"><span class="dot-accent"></span>Последние операции</div>
+              <div class="card-sub">Детализация по каждой продаже</div>
+            </div>
+            <div class="card-action">Все операции →</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Дата</th>
+                  <th>Площадка</th>
+                  <th>Товар</th>
+                  <th class="num">Кол-во</th>
+                  <th class="num">Цена</th>
+                  <th class="num">COGS</th>
+                  <th class="num">Расходы</th>
+                  <th class="num">Прибыль</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>05.12.2025</td>
+                  <td><span class="badge-tag tag-ozon">Ozon</span></td>
+                  <td class="strong">Товар А</td>
+                  <td class="num">2</td>
+                  <td class="num">3 000 ₽</td>
+                  <td class="num">1 800 ₽</td>
+                  <td class="num">550 ₽</td>
+                  <td class="num profit-pos">+650 ₽</td>
+                </tr>
+                <tr>
+                  <td>06.12.2025</td>
+                  <td><span class="badge-tag tag-wb">WB</span></td>
+                  <td class="strong">Товар А</td>
+                  <td class="num">1</td>
+                  <td class="num">1 500 ₽</td>
+                  <td class="num">1 000 ₽</td>
+                  <td class="num">300 ₽</td>
+                  <td class="num profit-pos">+200 ₽</td>
+                </tr>
+                <tr>
+                  <td>07.12.2025</td>
+                  <td><span class="badge-tag tag-ozon">Ozon</span></td>
+                  <td class="strong">Товар Б</td>
+                  <td class="num">2</td>
+                  <td class="num">2 400 ₽</td>
+                  <td class="num">1 200 ₽</td>
+                  <td class="num">440 ₽</td>
+                  <td class="num profit-pos">+760 ₽</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PURCHASES ==================== -->
+      <section class="page" id="page-purchases">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title"><span class="dot-accent"></span>Поступления</div>
+                <div class="card-sub">3 документа · 9 шт · 7 600 ₽</div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Дата</th>
+                    <th>Товар</th>
+                    <th class="num">Кол-во</th>
+                    <th class="num">Цена закупки</th>
+                    <th class="num">Сумма</th>
+                    <th>Партия FIFO</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>01.12.2025</td>
+                    <td class="strong">Товар А</td>
+                    <td class="num">1</td>
+                    <td class="num">800 ₽</td>
+                    <td class="num">800 ₽</td>
+                    <td><span class="badge-tag tag-lime">Лот #1</span></td>
+                  </tr>
+                  <tr>
+                    <td>03.12.2025</td>
+                    <td class="strong">Товар А</td>
+                    <td class="num">3</td>
+                    <td class="num">1 000 ₽</td>
+                    <td class="num">3 000 ₽</td>
+                    <td><span class="badge-tag tag-lime">Лот #2</span></td>
+                  </tr>
+                  <tr>
+                    <td>04.12.2025</td>
+                    <td class="strong">Товар Б</td>
+                    <td class="num">5</td>
+                    <td class="num">600 ₽</td>
+                    <td class="num">3 000 ₽</td>
+                    <td><span class="badge-tag tag-lime">Лот #3</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title"><span class="dot-accent" style="background:var(--lime); box-shadow:0 0 10px var(--lime);"></span>Новое поступление</div>
+                <div class="card-sub">Автоматически создаст FIFO-партию</div>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label>Дата</label>
+                <input type="date" value="2025-12-08">
+              </div>
+              <div class="field">
+                <label>Товар</label>
+                <select>
+                  <option>Товар А</option>
+                  <option>Товар Б</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Количество</label>
+                <input type="number" placeholder="0" value="2">
+              </div>
+              <div class="field">
+                <label>Цена закупки, ₽</label>
+                <input type="number" placeholder="0" value="1100">
+              </div>
+              <div class="field full">
+                <label>Комментарий</label>
+                <input type="text" placeholder="Номер накладной, поставщик...">
+              </div>
+            </div>
+            <div style="display:flex; gap:10px; margin-top:18px;">
+              <button class="btn btn-primary">Добавить поступление</button>
+              <button class="btn btn-ghost">Отмена</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SALES ==================== -->
+      <section class="page" id="page-sales">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title"><span class="dot-accent" style="background:var(--magenta); box-shadow:0 0 10px var(--magenta);"></span>Продажи</div>
+                <div class="card-sub">3 продажи · 5 шт · 6 900 ₽</div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Дата</th>
+                    <th>Площадка</th>
+                    <th>Товар</th>
+                    <th class="num">Кол-во</th>
+                    <th class="num">Цена</th>
+                    <th class="num">COGS FIFO</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>05.12.2025</td>
+                    <td><span class="badge-tag tag-ozon">Ozon</span></td>
+                    <td class="strong">Товар А</td>
+                    <td class="num">2</td>
+                    <td class="num">1 500 ₽</td>
+                    <td class="num">1 800 ₽</td>
+                  </tr>
+                  <tr>
+                    <td>06.12.2025</td>
+                    <td><span class="badge-tag tag-wb">WB</span></td>
+                    <td class="strong">Товар А</td>
+                    <td class="num">1</td>
+                    <td class="num">1 500 ₽</td>
+                    <td class="num">1 000 ₽</td>
+                  </tr>
+                  <tr>
+                    <td>07.12.2025</td>
+                    <td><span class="badge-tag tag-ozon">Ozon</span></td>
+                    <td class="strong">Товар Б</td>
+                    <td class="num">2</td>
+                    <td class="num">1 200 ₽</td>
+                    <td class="num">1 200 ₽</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title"><span class="dot-accent" style="background:var(--magenta); box-shadow:0 0 10px var(--magenta);"></span>Новая продажа</div>
+                <div class="card-sub">FIFO-списание произойдёт автоматически</div>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label>Дата</label>
+                <input type="date" value="2025-12-08">
+              </div>
+              <div class="field">
+                <label>Площадка</label>
+                <select>
+                  <option>Ozon</option>
+                  <option>Wildberries</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Товар</label>
+                <select>
+                  <option>Товар А · остаток 1 шт</option>
+                  <option>Товар Б · остаток 3 шт</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Количество</label>
+                <input type="number" placeholder="0" value="1">
+              </div>
+              <div class="field full">
+                <label>Цена за единицу, ₽</label>
+                <input type="number" placeholder="0" value="1500">
+              </div>
+            </div>
+            <div class="detail-panel">
+              <div class="detail-line"><span>Ожидаемый COGS (FIFO)</span><span class="v">1 000 ₽</span></div>
+              <div class="detail-line"><span>Выручка</span><span class="v">1 500 ₽</span></div>
+              <div class="detail-line"><span>Валовая прибыль</span><span class="v" style="color:var(--lime);">+500 ₽</span></div>
+            </div>
+            <div style="display:flex; gap:10px; margin-top:18px;">
+              <button class="btn btn-primary">Добавить продажу</button>
+              <button class="btn btn-ghost">Отмена</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== INVENTORY ==================== -->
+      <section class="page" id="page-inventory">
+        <div class="kpi-grid">
+          <div class="kpi purple">
+            <div class="kpi-label">Стоимость остатков</div>
+            <div class="kpi-value">2 800<span class="unit">₽</span></div>
+            <div class="kpi-delta">По FIFO-партиям</div>
+          </div>
+          <div class="kpi cyan">
+            <div class="kpi-label">Всего единиц</div>
+            <div class="kpi-value">4<span class="unit">шт</span></div>
+            <div class="kpi-delta">2 товара</div>
+          </div>
+          <div class="kpi lime">
+            <div class="kpi-label">Средняя себестоимость</div>
+            <div class="kpi-value">700<span class="unit">₽</span></div>
+            <div class="kpi-delta">на единицу</div>
+          </div>
+          <div class="kpi orange">
+            <div class="kpi-label">Партий в обороте</div>
+            <div class="kpi-value">2</div>
+            <div class="kpi-delta">активных лотов</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title"><span class="dot-accent" style="background:var(--purple); box-shadow:0 0 10px var(--purple);"></span>Остатки по партиям</div>
+              <div class="card-sub">Детализация FIFO</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Товар</th>
+                  <th>Партия</th>
+                  <th>Дата поступления</th>
+                  <th class="num">Остаток</th>
+                  <th class="num">Цена партии</th>
+                  <th class="num">Стоимость</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="strong">Товар А</td>
+                  <td><span class="badge-tag tag-lime">Лот #2</span></td>
+                  <td>03.12.2025</td>
+                  <td class="num">1</td>
+                  <td class="num">1 000 ₽</td>
+                  <td class="num">1 000 ₽</td>
+                </tr>
+                <tr>
+                  <td class="strong">Товар Б</td>
+                  <td><span class="badge-tag tag-lime">Лот #3</span></td>
+                  <td>04.12.2025</td>
+                  <td class="num">3</td>
+                  <td class="num">600 ₽</td>
+                  <td class="num">1 800 ₽</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== REPORTS ==================== -->
+      <section class="page" id="page-reports">
+        <div class="grid-2-even">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title"><span class="dot-accent"></span>Отчёт по товарам</div>
+                <div class="card-sub">01.12 — 07.12</div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Товар</th>
+                    <th class="num">Выручка</th>
+                    <th class="num">COGS</th>
+                    <th class="num">Расходы</th>
+                    <th class="num">Прибыль</th>
+                    <th class="num">Маржа</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="strong">Товар А</td>
+                    <td class="num">4 500 ₽</td>
+                    <td class="num">2 800 ₽</td>
+                    <td class="num">850 ₽</td>
+                    <td class="num profit-pos">850 ₽</td>
+                    <td class="num">18.9%</td>
+                  </tr>
+                  <tr>
+                    <td class="strong">Товар Б</td>
+                    <td class="num">2 400 ₽</td>
+                    <td class="num">1 200 ₽</td>
+                    <td class="num">440 ₽</td>
+                    <td class="num profit-pos">760 ₽</td>
+                    <td class="num">31.7%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title"><span class="dot-accent" style="background:var(--magenta); box-shadow:0 0 10px var(--magenta);"></span>Отчёт по маркетплейсам</div>
+                <div class="card-sub">01.12 — 07.12</div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Площадка</th>
+                    <th class="num">Выручка</th>
+                    <th class="num">COGS</th>
+                    <th class="num">Расходы</th>
+                    <th class="num">Прибыль</th>
+                    <th class="num">Маржа</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="badge-tag tag-ozon">Ozon</span></td>
+                    <td class="num">5 400 ₽</td>
+                    <td class="num">3 000 ₽</td>
+                    <td class="num">990 ₽</td>
+                    <td class="num profit-pos">1 410 ₽</td>
+                    <td class="num">26.1%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge-tag tag-wb">WB</span></td>
+                    <td class="num">1 500 ₽</td>
+                    <td class="num">1 000 ₽</td>
+                    <td class="num">300 ₽</td>
+                    <td class="num profit-pos">200 ₽</td>
+                    <td class="num">13.3%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title"><span class="dot-accent" style="background:var(--lime); box-shadow:0 0 10px var(--lime);"></span>Детализация показателя: Товар А · прибыль</div>
+              <div class="card-sub">Drill-down до исходных операций</div>
+            </div>
+          </div>
+          <div class="grid-2-even">
+            <div>
+              <div class="detail-panel" style="border-left-color:var(--cyan);">
+                <div class="detail-line"><span>Выручка (2 продажи)</span><span class="v">4 500 ₽</span></div>
+                <div class="detail-line"><span>COGS FIFO</span><span class="v">−2 800 ₽</span></div>
+                <div class="detail-line"><span>Комиссия</span><span class="v">−450 ₽</span></div>
+                <div class="detail-line"><span>Логистика</span><span class="v">−150 ₽</span></div>
+                <div class="detail-line"><span>Реклама</span><span class="v">−250 ₽</span></div>
+                <div class="detail-line"><span style="color:var(--text-1);font-weight:600;">Чистая прибыль</span><span class="v" style="color:var(--lime);">850 ₽</span></div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:12px;color:var(--text-3);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.1em;font-weight:600;">FIFO-списания</div>
+              <div class="detail-line"><span>Лот #1 · 1 шт × 800 ₽</span><span class="v">800 ₽</span></div>
+              <div class="detail-line"><span>Лот #2 · 1 шт × 1 000 ₽</span><span class="v">1 000 ₽</span></div>
+              <div class="detail-line"><span>Лот #2 · 1 шт × 1 000 ₽</span><span class="v">1 000 ₽</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== INTEGRATIONS ==================== -->
+      <section class="page" id="page-integrations">
+        <div class="grid-2-even">
+          <div class="integration-card">
+            <div class="integration-logo ozon">OZ</div>
+            <div class="integration-info">
+              <h4>Ozon Seller API</h4>
+              <p>Имитация · последняя синхронизация 2 мин назад</p>
+            </div>
+            <button class="btn btn-ghost">Sync</button>
+          </div>
+          <div class="integration-card">
+            <div class="integration-logo wb">WB</div>
+            <div class="integration-info">
+              <h4>Wildberries API</h4>
+              <p>Имитация · последняя синхронизация 5 мин назад</p>
+            </div>
+            <button class="btn btn-ghost">Sync</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title"><span class="dot-accent"></span>Журнал синхронизаций</div>
+              <div class="card-sub">Идемпотентная обработка payload’ов</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Площадка</th>
+                  <th>Тип</th>
+                  <th>Статус</th>
+                  <th>Начало</th>
+                  <th class="num">Обработано</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="strong">#1042</td>
+                  <td><span class="badge-tag tag-ozon">Ozon</span></td>
+                  <td>sales</td>
+                  <td><span class="badge-tag tag-lime">success</span></td>
+                  <td>10:42:11</td>
+                  <td class="num">2 записи</td>
+                </tr>
+                <tr>
+                  <td class="strong">#1041</td>
+                  <td><span class="badge-tag tag-wb">WB</span></td>
+                  <td>sales</td>
+                  <td><span class="badge-tag tag-lime">success</span></td>
+                  <td>10:40:03</td>
+                  <td class="num">1 запись</td>
+                </tr>
+                <tr>
+                  <td class="strong">#1040</td>
+                  <td><span class="badge-tag tag-ozon">Ozon</span></td>
+                  <td>expenses</td>
+                  <td><span class="badge-tag tag-lime">success</span></td>
+                  <td>10:38:27</td>
+                  <td class="num">3 записи</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script>
+  const pages = {
+    dashboard:    { title: 'Дашборд',   crumb: '/ обзор показателей' },
+    purchases:    { title: 'Поступления', crumb: '/ товарный учёт' },
+    sales:        { title: 'Продажи',   crumb: '/ операции маркетплейсов' },
+    inventory:    { title: 'Остатки',   crumb: '/ FIFO-партии' },
+    reports:      { title: 'Отчёты',    crumb: '/ аналитика' },
+    integrations: { title: 'Интеграции', crumb: '/ Ozon · Wildberries' },
+  };
+
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const page = item.dataset.page;
+      document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + page).classList.add('active');
+      document.getElementById('page-title-text').textContent = pages[page].title;
+      document.getElementById('page-crumb').textContent = pages[page].crumb;
+      document.querySelector('.content').scrollTop = 0;
+    });
+  });
+
+  // subtle parallax for orbs
+  document.addEventListener('mousemove', (e) => {
+    const x = (e.clientX / window.innerWidth - 0.5) * 20;
+    const y = (e.clientY / window.innerHeight - 0.5) * 20;
+    document.querySelectorAll('.orb').forEach((orb, i) => {
+      const factor = (i + 1) * 0.4;
+      orb.style.transform = `translate(${x * factor}px, ${y * factor}px)`;
+    });
+  });
+</script>
+</body>
+</html>

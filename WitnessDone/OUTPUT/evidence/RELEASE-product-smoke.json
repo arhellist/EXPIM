@@ -1,0 +1,27 @@
+{
+  "gate": "product-smoke",
+  "runbook": "WitnessDone/OUTPUT/docs/runbooks/product-smoke.md",
+  "script": "scripts/smoke/product-smoke.sh",
+  "script_sha256": "a17abff0fa50cd8b85074f736c1e4f0874927f2611440f71a3ee317544b2c68c",
+  "commands_skipped": true,
+  "commands": [],
+  "runtime": {
+    "labels": [
+      "A06.1",
+      "A10.1",
+      "A10.2"
+    ],
+    "uncovered_acceptance": []
+  },
+  "issues": [],
+  "tax_pass": true,
+  "timestamp": "2026-12-18T10:00:57.101Z",
+  "evidence_name": "RELEASE-product-smoke.json",
+  "code_hash": {
+    "git_head": null,
+    "git_dirty": null,
+    "produces": [],
+    "git_tree": null
+  },
+  "evidence_hash": "8382f4e0da52313252ea420e3685d3067521c65683fa3fb11220a967fe7781bf"
+}
