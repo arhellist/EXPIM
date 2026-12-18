@@ -72,6 +72,9 @@ GATE: none
 
 ## PRODUCES
 
+- src/lib/validation/reports.ts
+- src/infrastructure/queries/reporting.ts
+- src/lib/api/errors.ts
 - src/app/api/dashboard/route.ts
 - src/app/api/reports/products/route.ts
 - src/app/api/reports/marketplaces/route.ts

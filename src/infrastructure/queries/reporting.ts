@@ -1,0 +1,374 @@
+import type { Marketplace, Prisma } from '@prisma/client';
+import Decimal from 'decimal.js';
+import { aggregatePeriodMetrics, money } from '@/domain/finance/aggregates';
+import type { PeriodQuery } from '@/lib/validation/reports';
+import { prisma } from '@/infrastructure/prisma/client';
+
+/** Границы периода inclusive по календарным дням Москвы. */
+export function periodBounds(fromYmd: string, toYmd: string): { from: Date; to: Date } {
+  return {
+    from: new Date(`${fromYmd}T00:00:00+03:00`),
+    to: new Date(`${toYmd}T23:59:59.999+03:00`),
+  };
+}
+
+const fmt = (d: Decimal) => d.toFixed(2);
+
+const mskDayKey = (d: Date) =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Moscow' }).format(d);
+
+function saleWhere(period: { from: Date; to: Date }, marketplace?: Marketplace): Prisma.SaleWhereInput {
+  return {
+    soldAt: { gte: period.from, lte: period.to },
+    ...(marketplace ? { marketplace } : {}),
+  };
+}
+
+async function loadSaleItemsForPeriod(period: { from: Date; to: Date }, marketplace?: Marketplace) {
+  return prisma.saleItem.findMany({
+    where: { sale: saleWhere(period, marketplace) },
+    select: {
+      productId: true,
+      quantity: true,
+      unitPrice: true,
+      product: { select: { sku: true, name: true } },
+      sale: { select: { marketplace: true, soldAt: true } },
+    },
+  });
+}
+
+async function loadCogsTotal(period: { from: Date; to: Date }, marketplace?: Marketplace): Promise<Decimal> {
+  const agg = await prisma.fifoConsumption.aggregate({
+    _sum: { amount: true },
+    where: {
+      saleItem: { sale: saleWhere(period, marketplace) },
+    },
+  });
+  return money(agg._sum.amount?.toString() ?? '0');
+}
+
+async function loadExpensesTotal(period: { from: Date; to: Date }, marketplace?: Marketplace): Promise<Decimal> {
+  const agg = await prisma.expense.aggregate({
+    _sum: { amount: true },
+    where: {
+      occurredAt: { gte: period.from, lte: period.to },
+      ...(marketplace ? { marketplace } : {}),
+    },
+  });
+  return money(agg._sum.amount?.toString() ?? '0');
+}
+
+async function loadInventoryValue(): Promise<Decimal> {
+  const lots = await prisma.inventoryLot.findMany({
+    select: { quantityRemaining: true, unitCost: true },
+  });
+  return lots.reduce(
+    (s, l) => s.plus(money(l.unitCost.toString()).mul(l.quantityRemaining)),
+    new Decimal(0),
+  );
+}
+
+export async function computePeriodKpi(query: PeriodQuery) {
+  const period = periodBounds(query.from, query.to);
+  const mp = query.marketplace;
+  const saleItems = await loadSaleItemsForPeriod(period, mp);
+  const cogsTotal = await loadCogsTotal(period, mp);
+  const expensesTotal = await loadExpensesTotal(period, mp);
+  const inventoryValue = await loadInventoryValue();
+
+  const metrics = aggregatePeriodMetrics({
+    sales: saleItems.map((si) => ({
+      quantity: si.quantity,
+      unitPrice: money(si.unitPrice.toString()),
+    })),
+    cogsTotal,
+    expensesTotal,
+    inventoryValue,
+  });
+
+  return {
+    revenue: fmt(metrics.revenue),
+    cogs: fmt(metrics.cogs),
+    expenses: fmt(metrics.expenses),
+    grossProfit: fmt(metrics.grossProfit),
+    netProfit: fmt(metrics.netProfit),
+    marginPercent: metrics.marginPercent.toFixed(2),
+    inventoryValue: fmt(metrics.inventoryValue),
+  };
+}
+
+export async function getDashboardPayload(query: PeriodQuery) {
+  const period = periodBounds(query.from, query.to);
+  const kpi = await computePeriodKpi(query);
+
+  const saleItems = await loadSaleItemsForPeriod(period, query.marketplace);
+  const byDay = new Map<string, Decimal>();
+  for (const si of saleItems) {
+    const day = mskDayKey(si.sale.soldAt);
+    const line = money(si.unitPrice.toString()).mul(si.quantity);
+    byDay.set(day, (byDay.get(day) ?? new Decimal(0)).plus(line));
+  }
+  const revenueByDay = Array.from(byDay.entries())
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([date, amount]) => ({ date, revenue: fmt(amount) }));
+
+  const byProduct = new Map<string, { sku: string; name: string; revenue: Decimal }>();
+  for (const si of saleItems) {
+    const cur = byProduct.get(si.productId) ?? {
+      sku: si.product.sku,
+      name: si.product.name,
+      revenue: new Decimal(0),
+    };
+    cur.revenue = cur.revenue.plus(money(si.unitPrice.toString()).mul(si.quantity));
+    byProduct.set(si.productId, cur);
+  }
+  const topProducts = Array.from(byProduct.values())
+    .sort((a, b) => b.revenue.comparedTo(a.revenue))
+    .map((p) => ({ sku: p.sku, name: p.name, revenue: fmt(p.revenue) }));
+
+  const expenseRows = await prisma.expense.groupBy({
+    by: ['type'],
+    _sum: { amount: true },
+    where: {
+      occurredAt: { gte: period.from, lte: period.to },
+      ...(query.marketplace ? { marketplace: query.marketplace } : {}),
+    },
+  });
+  const expenseStructure = expenseRows.map((r) => ({
+    type: r.type,
+    amount: fmt(money(r._sum.amount?.toString() ?? '0')),
+  }));
+
+  const mpRows = await getMarketplaceReportRows(query.from, query.to);
+
+  return {
+    kpi,
+    revenueByDay,
+    topProducts,
+    expenseStructure,
+    marketplaceBreakdown: mpRows,
+  };
+}
+
+export async function getProductReportRows(fromYmd: string, toYmd: string, marketplace?: Marketplace) {
+  const period = periodBounds(fromYmd, toYmd);
+  const products = await prisma.product.findMany({
+    where: { status: 'ACTIVE' },
+    select: { id: true, sku: true, name: true },
+    orderBy: { sku: 'asc' },
+  });
+
+  const rows = [];
+  for (const p of products) {
+    const saleItems = await prisma.saleItem.findMany({
+      where: {
+        productId: p.id,
+        sale: saleWhere(period, marketplace),
+      },
+      select: { quantity: true, unitPrice: true },
+    });
+    const revenue = saleItems.reduce(
+      (s, si) => s.plus(money(si.unitPrice.toString()).mul(si.quantity)),
+      new Decimal(0),
+    );
+    const cogsAgg = await prisma.fifoConsumption.aggregate({
+      _sum: { amount: true },
+      where: { saleItem: { productId: p.id, sale: saleWhere(period, marketplace) } },
+    });
+    const cogs = money(cogsAgg._sum.amount?.toString() ?? '0');
+    const expAgg = await prisma.expense.aggregate({
+      _sum: { amount: true },
+      where: {
+        productId: p.id,
+        occurredAt: { gte: period.from, lte: period.to },
+        ...(marketplace ? { marketplace } : {}),
+      },
+    });
+    const expenses = money(expAgg._sum.amount?.toString() ?? '0');
+    const netProfit = revenue.minus(cogs).minus(expenses);
+    rows.push({
+      productId: p.id,
+      sku: p.sku,
+      name: p.name,
+      revenue: fmt(revenue),
+      cogs: fmt(cogs),
+      expenses: fmt(expenses),
+      netProfit: fmt(netProfit),
+    });
+  }
+  return rows;
+}
+
+export async function getMarketplaceReportRows(fromYmd: string, toYmd: string) {
+  const markets: Marketplace[] = ['OZON', 'WB'];
+  const rows = [];
+  for (const marketplace of markets) {
+    const kpi = await computePeriodKpi({ from: fromYmd, to: toYmd, marketplace });
+    rows.push({
+      marketplace,
+      revenue: kpi.revenue,
+      cogs: kpi.cogs,
+      expenses: kpi.expenses,
+      netProfit: kpi.netProfit,
+    });
+  }
+  return rows;
+}
+
+export async function getInventoryPayload() {
+  const products = await prisma.product.findMany({
+    where: { status: 'ACTIVE' },
+    select: {
+      id: true,
+      sku: true,
+      name: true,
+      lots: {
+        select: {
+          id: true,
+          quantityRemaining: true,
+          unitCost: true,
+          receivedAt: true,
+        },
+        orderBy: [{ receivedAt: 'asc' }, { id: 'asc' }],
+      },
+    },
+    orderBy: { sku: 'asc' },
+  });
+
+  let totalValue = new Decimal(0);
+  const items = products.map((p) => {
+    const lots = p.lots.map((l) => {
+      const value = money(l.unitCost.toString()).mul(l.quantityRemaining);
+      totalValue = totalValue.plus(value);
+      return {
+        id: l.id,
+        quantityRemaining: l.quantityRemaining,
+        unitCost: l.unitCost.toFixed(2),
+        receivedAt: l.receivedAt.toISOString(),
+        value: fmt(value),
+      };
+    });
+    const qty = lots.reduce((s, l) => s + l.quantityRemaining, 0);
+    return {
+      productId: p.id,
+      sku: p.sku,
+      name: p.name,
+      quantityTotal: qty,
+      lots,
+    };
+  });
+
+  return { totalValue: fmt(totalValue), products: items };
+}
+
+export async function getProductsPayload() {
+  const products = await prisma.product.findMany({
+    where: { status: 'ACTIVE' },
+    include: { mappings: true },
+    orderBy: { sku: 'asc' },
+  });
+  return products.map((p) => ({
+    id: p.id,
+    sku: p.sku,
+    name: p.name,
+    unit: p.unit,
+    mappings: p.mappings.map((m) => ({
+      marketplace: m.marketplace,
+      externalProductId: m.externalProductId,
+    })),
+  }));
+}
+
+export async function getOperationDetails(type: 'sale' | 'purchase' | 'expense', id: string) {
+  if (type === 'sale') {
+    const sale = await prisma.sale.findUnique({
+      where: { id },
+      include: {
+        items: {
+          include: {
+            fifoConsumptions: { include: { lot: true } },
+            product: { select: { sku: true, name: true } },
+          },
+        },
+        expenses: true,
+        financialTransactions: true,
+      },
+    });
+    if (!sale) return null;
+    return {
+      type: 'sale',
+      id: sale.id,
+      marketplace: sale.marketplace,
+      soldAt: sale.soldAt.toISOString(),
+      items: sale.items.map((item) => ({
+        id: item.id,
+        sku: item.product.sku,
+        quantity: item.quantity,
+        unitPrice: item.unitPrice.toFixed(2),
+        revenue: item.unitPrice.mul(item.quantity).toFixed(2),
+        fifo: item.fifoConsumptions.map((c) => ({
+          lotId: c.lotId,
+          quantity: c.quantity,
+          unitCost: c.unitCost.toFixed(2),
+          amount: c.amount.toFixed(2),
+          receivedAt: c.lot.receivedAt.toISOString(),
+        })),
+        financialTransactions: sale.financialTransactions
+          .filter((ft) => ft.sourceId === item.id)
+          .map((ft) => ({ type: ft.type, amount: ft.amount.toFixed(2) })),
+      })),
+      expenses: sale.expenses.map((e) => ({
+        id: e.id,
+        type: e.type,
+        amount: e.amount.toFixed(2),
+        occurredAt: e.occurredAt.toISOString(),
+      })),
+    };
+  }
+
+  if (type === 'purchase') {
+    const receipt = await prisma.purchaseReceipt.findUnique({
+      where: { id },
+      include: {
+        items: {
+          include: { lot: true, product: { select: { sku: true } } },
+        },
+      },
+    });
+    if (!receipt) return null;
+    return {
+      type: 'purchase',
+      id: receipt.id,
+      receivedAt: receipt.receivedAt.toISOString(),
+      documentNumber: receipt.documentNumber,
+      items: receipt.items.map((i) => ({
+        sku: i.product.sku,
+        quantity: i.quantity,
+        unitCost: i.unitCost.toFixed(2),
+        lot: i.lot
+          ? {
+              id: i.lot.id,
+              quantityRemaining: i.lot.quantityRemaining,
+              receivedAt: i.lot.receivedAt.toISOString(),
+            }
+          : null,
+      })),
+    };
+  }
+
+  const expense = await prisma.expense.findUnique({
+    where: { id },
+    include: { product: { select: { sku: true } } },
+  });
+  if (!expense) return null;
+  return {
+    type: 'expense',
+    id: expense.id,
+    expenseType: expense.type,
+    amount: expense.amount.toFixed(2),
+    marketplace: expense.marketplace,
+    occurredAt: expense.occurredAt.toISOString(),
+    sku: expense.product?.sku ?? null,
+    saleId: expense.saleId,
+  };
+}

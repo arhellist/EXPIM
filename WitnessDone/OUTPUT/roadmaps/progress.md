@@ -10,7 +10,7 @@
 | D03 | done | domain FIFO — evidence/D03.json |
 | D04 | done | purchases API — evidence/D04.json |
 | D05 | done | sales API — evidence/D05.json |
-| D06 | not_started | dashboard/reports API |
+| D06 | in_progress | dashboard/reports API |
 | D07 | not_started | UI shell |
 | D08 | not_started | UI purchases/sales/inventory (D08a,D08b) |
 | D09 | not_started | dashboard UI |
