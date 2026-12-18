@@ -72,15 +72,23 @@ GATE: none
 
 ## PRODUCES
 
+- package.json
+- package-lock.json
+- vitest.config.ts
+- tailwind.config.ts
+- src/app/layout.tsx
 - src/app/globals.css
+- src/lib/format.ts
 - src/components/layout/AppSidebar.tsx
 - src/components/layout/AppTopbar.tsx
 - src/components/layout/FiltersProvider.tsx
 - src/app/(app)/layout.tsx
+- src/app/(app)/**/page.tsx
+- src/components/layout/StubSection.tsx
 
 Тесты:
 
-- tests/ui/shell.test.tsx — A07.3, A07.5 (Vitest + RTL)
+- tests/ui/shell.test.tsx — A07.1–A07.5 (Vitest + RTL)
 
 ## НЕ ТРОГАТЬ
 

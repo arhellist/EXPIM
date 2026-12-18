@@ -2,6 +2,75 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-bg-0: #06060b;
+  --color-bg-1: #0b0b14;
+  --color-card: rgba(20, 20, 34, 0.55);
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-accent-cyan: #00e5ff;
+  --color-accent-magenta: #ff2bd6;
+  --color-accent-lime: #c8ff00;
+  --color-accent-purple: #8b5cf6;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #b8b8cc;
+  --font-display: var(--font-display-family), system-ui, sans-serif;
+  --font-sans: var(--font-sans-family), system-ui, sans-serif;
+  --font-mono: var(--font-mono-family), monospace;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --sidebar-width: 260px;
+}
+
 body {
   margin: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-0);
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(0, 229, 255, 0.08), transparent 40%),
+    radial-gradient(circle at 90% 10%, rgba(255, 43, 214, 0.08), transparent 35%),
+    radial-gradient(circle at 50% 90%, rgba(139, 92, 246, 0.06), transparent 45%);
+}
+
+.app-shell {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: var(--sidebar-width) 1fr;
+}
+
+@media (max-width: 768px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+  .app-shell[data-mobile-open='true'] .app-sidebar {
+    transform: translateX(0);
+  }
+}
+
+.app-sidebar {
+  width: var(--sidebar-width);
+  transition: transform 0.2s ease;
+}
+
+@media (max-width: 768px) {
+  .app-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 40;
+    transform: translateX(-100%);
+  }
+}
+
+.pill {
+  @apply rounded-full border border-expim-border px-3 py-1.5 text-sm text-expim-text-secondary transition;
+}
+
+.pill:hover {
+  @apply border-white/20 text-white;
+}
+
+.pill-active {
+  @apply border-expim-cyan text-white;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.35);
 }
