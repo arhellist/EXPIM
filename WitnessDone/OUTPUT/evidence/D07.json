@@ -174,9 +174,9 @@
     "issues": []
   },
   "tax_pass": true,
-  "timestamp": "2026-12-18T11:22:52.548Z",
+  "timestamp": "2026-12-18T18:30:22.872Z",
   "code_hash": {
-    "git_head": "0ababdbd5981decf0a7bf10ea9744f7a584a9285",
+    "git_head": "997512fb4141180b3b96cf02a5abf6947ee693c8",
     "git_dirty": false,
     "produces": [
       "package-lock.json",
@@ -187,6 +187,7 @@
       "src/app/(app)/page.tsx",
       "src/app/(app)/purchases/page.tsx",
       "src/app/(app)/reports/page.tsx",
+      "src/app/(app)/returns/page.tsx",
       "src/app/(app)/sales/page.tsx",
       "src/app/globals.css",
       "src/app/layout.tsx",
@@ -199,8 +200,8 @@
       "tests/ui/shell.test.tsx",
       "vitest.config.ts"
     ],
-    "git_tree": "acfe46ab5894e998b8c80086c58bb60edae8dbad",
-    "produces_digest": "86238006d9568aa58580fc55d03830dc0f783fd2e435857776c5821564e03442"
+    "git_tree": "78e23e3d64abd3da0644026f93c01ca7e66325d5",
+    "produces_digest": "76f6593f449afa56e2011fa57d3327375fe6b308f1e36410105868d2988d65bf"
   },
-  "evidence_hash": "59cc45f5b56a108c5804746e1737d1e5c16278fd7a48e29ce151666f70e0ea94"
+  "evidence_hash": "eb3d3ea0eee948f8ee4917bec37dfc7268b2441e8936a3f74154171ce0b3f013"
 }
