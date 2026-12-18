@@ -1,10 +1,10 @@
 {
   "d": "D02",
-  "commit": "d4a32f38f2499e9895f46bb31a279eb8d80b8d4e",
+  "commit": "d51c3dc4a87900ec2629fe33dd6b4c3e1bff8c86",
   "code_hash": {
-    "produces_digest": "33beff242087c273701e822edc74c369227e4539873d95c1dd3ebab004ab9631"
+    "produces_digest": "a5c150787b31af9318ead5be965105df669edc1efb20d02ad086c4162aac38a0"
   },
-  "captured_at": "2026-12-18T10:44:06.549Z",
+  "captured_at": "2026-12-18T10:45:42.985Z",
   "source": "vitest seed-oracles DEC-001",
   "entries": [
     {
