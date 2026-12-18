@@ -199,9 +199,9 @@
     "file": "evidence/D09.review.json"
   },
   "tax_pass": true,
-  "timestamp": "2026-12-18T15:03:00.828Z",
+  "timestamp": "2026-12-18T18:38:40.266Z",
   "code_hash": {
-    "git_head": "8ed325ac8a1057b96ca3237d8fdeeaea0fc1beb0",
+    "git_head": "191c9bc8fe9fdf86c8aa03b26199651b6040f2ef",
     "git_dirty": false,
     "produces": [
       "package-lock.json",
@@ -216,8 +216,8 @@
       "src/lib/api/reports.ts",
       "tests/ui/dashboard-reports.test.tsx"
     ],
-    "git_tree": "b808b5188329c96b842bce7e717fdc6928c5210a",
-    "produces_digest": "c90dfc38be5f2d763ad4d2b7abbe9efcf35af1913a8dc6f8155bb242ef6ac132"
+    "git_tree": "abdee118b799e651a2788b2c741c29b926ac0de6",
+    "produces_digest": "eab79d670c39e6081bc5676bd1ba802af1a376a6116cf210b6680e57d052b236"
   },
-  "evidence_hash": "801083ac3b780830d766161476c15dbf6265d24b16c7f8bb09a14bcdc8867038"
+  "evidence_hash": "b647105fbc48b33118de199ced406abf95534951b91902c77b49df2e12b12bc7"
 }

@@ -2,7 +2,7 @@
   "d": "D09",
   "verdict": "supports",
   "reviewer": "alex@expim.local",
-  "notes": "",
+  "notes": "brownfield reseal",
   "acceptance_ids": [
     "A09.1",
     "A09.2",
@@ -13,7 +13,7 @@
     "A09.7"
   ],
   "code_hash": {
-    "git_head": "dc4e470ff7ab7155cab685c93cfb7b251922a5a2",
+    "git_head": "191c9bc8fe9fdf86c8aa03b26199651b6040f2ef",
     "git_dirty": false,
     "produces": [
       "package-lock.json",
@@ -28,10 +28,10 @@
       "src/lib/api/reports.ts",
       "tests/ui/dashboard-reports.test.tsx"
     ],
-    "git_tree": "4c75b4da68367099cca2e0ef7cc7088e68cc863f",
-    "produces_digest": "c90dfc38be5f2d763ad4d2b7abbe9efcf35af1913a8dc6f8155bb242ef6ac132"
+    "git_tree": "abdee118b799e651a2788b2c741c29b926ac0de6",
+    "produces_digest": "eab79d670c39e6081bc5676bd1ba802af1a376a6116cf210b6680e57d052b236"
   },
   "evidence_ref": "evidence/D09.json",
-  "evidence_hash": "23e59787d133f8877ddf3d39298c55dcee8a87c4363feb6497236d8caa2af970",
-  "timestamp": "2026-12-18T14:58:21.802Z"
+  "evidence_hash": "1feb26f5c713f155881b44adfc717be7d9ca7982419e73b9ed3929b55d5b52dd",
+  "timestamp": "2026-12-18T18:36:33.930Z"
 }
