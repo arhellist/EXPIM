@@ -1,18 +1,17 @@
-# DEC-007 — DEC-007: BOOKKEEPING += WitnessDone/OUTPUT/ для FACTORY_PATH в PROJECT_ROOT (…
+# DEC-007 — BOOKKEEPING += WitnessDone/OUTPUT/
 
 | Поле | Значение |
 |------|----------|
 | Дата | 2026-12-18 |
-| Intake | — |
+| Intake | 20261218-2200-prodolzhay |
 | Статус | принято |
 | ADR | — |
 | Заменяет | — |
 
-**Контекст.** Что вынудило выбирать и какие ограничения нельзя обойти.
+**Контекст.** При `FACTORY_PATH=WitnessDone/` в корне EXPIM перепечать evidence D01–D11 по `--base HEAD` давала `proof_debt` на каждый файл `WitnessDone/OUTPUT/evidence/*.json`: префикс bookkeeping знал только `OUTPUT/`, а акты лежат под `WitnessDone/OUTPUT/`.
 
-**Решение.** DEC-007: BOOKKEEPING += WitnessDone/OUTPUT/ для FACTORY_PATH в PROJECT_ROOT (DEC-006)
+**Решение.** В `evidence-lib.mjs` добавить `WitnessDone/OUTPUT/` в `BOOKKEEPING_PREFIXES` (DEC-006 уточнён).
 
-**Альтернативы.** Что отвергли и почему. Если альтернатив нет — так и написать.
+**Альтернативы.** Симлинк `OUTPUT` → `WitnessDone/OUTPUT` — отвергнуто (хрупко в CI). Перенос фабрики в корень — вне brownfield.
 
-**Чем подтверждено.** `Axx.k`, тест, артефакт, раздел спецификации. Решение без подтверждения
-не закрывает intake.
+**Чем подтверждено.** Успешный пакетный reseal D01–D09; `scripts/reseal-d-evidence.mjs` на HEAD после патча.
