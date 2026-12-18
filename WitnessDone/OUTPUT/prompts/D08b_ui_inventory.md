@@ -70,7 +70,7 @@ GATE: none
 
 Тесты:
 
-- tests/ui/inventory.test.tsx — A08.6, A08.7
+- tests/ui/inventory.test.tsx — A08.6–A08.9
 
 
 
