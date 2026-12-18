@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "d": "D10b",
+  "level": "L1",
+  "gate": "pre_ci",
+  "producer": "arhellist@mail.ru",
+  "commands_skipped": false,
+  "scopes": {
+    "unit": true,
+    "module": true,
+    "app": true,
+    "eco": true
+  },
+  "fit": {
+    "ops_checked": [
+      "POST /api/integrations/{marketplace}/sync",
+      "GET /api/integrations/jobs"
+    ],
+    "acceptance_ids": [
+      "A10.8",
+      "A10.9",
+      "A10.10",
+      "A10.11"
+    ],
+    "acceptance_source": "prompt",
+    "depends_done": [
+      "D10a",
+      "D07"
+    ],
+    "conflicts_applied": [],
+    "out_of_produces": [
+      "WitnessDone/OUTPUT/evidence/D10b.json"
+    ],
+    "missing_produces": [],
+    "produces": [
+      "src/app/(app)/integrations/page.tsx",
+      "src/components/integrations/SyncCards.tsx",
+      "src/components/integrations/JobsTable.tsx",
+      "tests/ui/integrations.test.tsx"
+    ],
+    "conflicts_ref": "none (поле не указано)",
+    "acceptance_min": 3,
+    "acceptance_max": null,
+    "conflicts_ref_file": "docs/07_conflicts.md",
+    "conflicts_blockers": [],
+    "invariants": {
+      "catalog": "/home/alex/Документы/Проекты/EXPIM/WitnessDone/OUTPUT/docs/project-invariants.md",
+      "catalog_exists": false,
+      "module": "",
+      "selected": [],
+      "referenced": [],
+      "waived": [],
+      "skip_reason": null,
+      "issues": []
+    },
+    "plan": {
+      "ok": true,
+      "base": "HEAD",
+      "declared": [
+        "src/app/(app)/integrations/page.tsx",
+        "src/components/integrations/SyncCards.tsx",
+        "src/components/integrations/JobsTable.tsx",
+        "tests/ui/integrations.test.tsx"
+      ],
+      "touched": [
+        "WitnessDone/OUTPUT/evidence/D10b.json"
+      ],
+      "missing": [
+        "src/app/(app)/integrations/page.tsx",
+        "src/components/integrations/SyncCards.tsx",
+        "src/components/integrations/JobsTable.tsx",
+        "tests/ui/integrations.test.tsx"
+      ],
+      "extra": [
+        "WitnessDone/OUTPUT/evidence/D10b.json"
+      ],
+      "proof_debt": [
+        "WitnessDone/OUTPUT/evidence/D10b.json"
+      ],
+      "note": null
+    },
+    "acceptance_binding": {
+      "ok": true,
+      "bound_ids": [
+        "A10.8",
+        "A10.9",
+        "A10.10",
+        "A10.11"
+      ],
+      "unbound": [],
+      "phantom": [],
+      "hollow": [],
+      "skipped": [],
+      "exempt": [],
+      "phrase_missing": [],
+      "files": [
+        "tests/ui/integrations.test.tsx"
+      ],
+      "binding_hash": "1af5260200f9a92fce0a4db2cbab09a3ab3189df8b26eee6ebcbe391cf6c56b5"
+    }
+  },
+  "commands": [
+    {
+      "cmd": "npm run lint",
+      "exit": 0
+    },
+    {
+      "cmd": "npx tsc --noEmit",
+      "exit": 0
+    },
+    {
+      "cmd": "npm test",
+      "exit": 0
+    }
+  ],
+  "module": {
+    "ok": true,
+    "module": "none"
+  },
+  "app": {
+    "ok": true,
+    "ops_checked": [
+      "POST /api/integrations/{marketplace}/sync",
+      "GET /api/integrations/jobs"
+    ],
+    "declared_ops": [
+      "GET /api/dashboard",
+      "GET /api/integrations/jobs",
+      "GET /api/inventory",
+      "GET /api/operations/{type}/{id}/details",
+      "GET /api/products",
+      "GET /api/purchases",
+      "GET /api/reports/marketplaces",
+      "GET /api/reports/products",
+      "GET /api/sales",
+      "POST /api/integrations/{marketplace}/sync",
+      "POST /api/purchases",
+      "POST /api/sales"
+    ],
+    "missing": [],
+    "note": null
+  },
+  "eco": {
+    "ok": true,
+    "eco_invariants": "",
+    "issues": []
+  },
+  "structural_ok": false,
+  "issues": [
+    "proof_debt: 1 файл(ов) тронуты, но не заявлены в PRODUCES — WitnessDone/OUTPUT/evidence/D10b.json"
+  ],
+  "deps": {
+    "ok": true,
+    "depends": [
+      "D10a",
+      "D07"
+    ],
+    "notDone": []
+  },
+  "structural": {
+    "acceptance_ok": true,
+    "issues": [
+      "proof_debt: 1 файл(ов) тронуты, но не заявлены в PRODUCES — WitnessDone/OUTPUT/evidence/D10b.json"
+    ]
+  },
+  "trace": {
+    "required": false,
+    "ok": true,
+    "file": "evidence/D10b.trace.json",
+    "hash": null,
+    "entries": 0,
+    "issues": []
+  },
+  "review": {
+    "required": false,
+    "ok": true,
+    "issues": []
+  },
+  "tax_pass": false,
+  "timestamp": "2026-12-18T15:20:44.040Z",
+  "code_hash": {
+    "git_head": "71d1bcfbc6e8f681dabc404d06e3fa55ba508b03",
+    "git_dirty": false,
+    "produces": [
+      "src/app/(app)/integrations/page.tsx",
+      "src/components/integrations/JobsTable.tsx",
+      "src/components/integrations/SyncCards.tsx",
+      "tests/ui/integrations.test.tsx"
+    ],
+    "git_tree": "16b6b2680f03ea851e5ce8684fea4d273da82ed8",
+    "produces_digest": "beb3f6b047a0de19eacf05977ba2c2556be136414e560a9a46da1091bd81a023"
+  },
+  "evidence_hash": "bfaae15aa07a7e1ab405935a9dd72e330c14cf739014f7f3cd9964a867b626a6"
+}
