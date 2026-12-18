@@ -12,7 +12,7 @@
 | D05 | done | sales API — evidence/D05.json |
 | D06 | done | dashboard/reports API — evidence/D06.json |
 | D07 | done | UI shell — evidence/D07.json |
-| D08 | in_progress | D08b inventory UI |
+| D08 | done | UI D08a+D08b — evidence/D08a.json, D08b.json |
 | D09 | not_started | dashboard UI |
 | D10 | not_started | integrations API+UI (D10a,D10b) |
 | D11 | not_started | SQL, README, CI |

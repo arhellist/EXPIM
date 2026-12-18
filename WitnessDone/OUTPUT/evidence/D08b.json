@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "d": "D08b",
+  "level": "L1",
+  "gate": "pre_ci",
+  "producer": "arhellist@mail.ru",
+  "commands_skipped": false,
+  "scopes": {
+    "unit": true,
+    "module": true,
+    "app": true,
+    "eco": true
+  },
+  "fit": {
+    "ops_checked": [
+      "GET /api/inventory"
+    ],
+    "acceptance_ids": [
+      "A08.6",
+      "A08.7",
+      "A08.8",
+      "A08.9"
+    ],
+    "acceptance_source": "prompt",
+    "depends_done": [
+      "D06",
+      "D07"
+    ],
+    "conflicts_applied": [],
+    "out_of_produces": [],
+    "missing_produces": [],
+    "produces": [
+      "src/app/(app)/inventory/page.tsx",
+      "src/components/inventory/InventoryTable.tsx",
+      "src/lib/api/inventory.ts",
+      "tests/ui/inventory.test.tsx"
+    ],
+    "conflicts_ref": "none (поле не указано)",
+    "acceptance_min": 3,
+    "acceptance_max": null,
+    "conflicts_ref_file": "docs/07_conflicts.md",
+    "conflicts_blockers": [],
+    "invariants": {
+      "catalog": "/home/alex/Документы/Проекты/EXPIM/WitnessDone/OUTPUT/docs/project-invariants.md",
+      "catalog_exists": false,
+      "module": "",
+      "selected": [],
+      "referenced": [],
+      "waived": [],
+      "skip_reason": null,
+      "issues": []
+    },
+    "plan": {
+      "ok": true,
+      "base": "HEAD",
+      "declared": [
+        "src/app/(app)/inventory/page.tsx",
+        "src/components/inventory/InventoryTable.tsx",
+        "src/lib/api/inventory.ts",
+        "tests/ui/inventory.test.tsx"
+      ],
+      "touched": [],
+      "missing": [
+        "src/app/(app)/inventory/page.tsx",
+        "src/components/inventory/InventoryTable.tsx",
+        "src/lib/api/inventory.ts",
+        "tests/ui/inventory.test.tsx"
+      ],
+      "extra": [],
+      "proof_debt": [],
+      "note": null
+    },
+    "acceptance_binding": {
+      "ok": true,
+      "bound_ids": [
+        "A08.6",
+        "A08.7",
+        "A08.8",
+        "A08.9"
+      ],
+      "unbound": [],
+      "phantom": [],
+      "hollow": [],
+      "skipped": [],
+      "exempt": [],
+      "phrase_missing": [],
+      "files": [
+        "tests/ui/inventory.test.tsx"
+      ],
+      "binding_hash": "cc447b1934c54735af9f4fb7a871505b326d7c006c324215a2a1f57801b28c7c"
+    }
+  },
+  "commands": [
+    {
+      "cmd": "npm run lint",
+      "exit": 0
+    },
+    {
+      "cmd": "npx tsc --noEmit",
+      "exit": 0
+    },
+    {
+      "cmd": "npm test",
+      "exit": 0
+    }
+  ],
+  "module": {
+    "ok": true,
+    "module": "none"
+  },
+  "app": {
+    "ok": true,
+    "ops_checked": [
+      "GET /api/inventory"
+    ],
+    "declared_ops": [
+      "GET /api/dashboard",
+      "GET /api/integrations/jobs",
+      "GET /api/inventory",
+      "GET /api/operations/{type}/{id}/details",
+      "GET /api/products",
+      "GET /api/purchases",
+      "GET /api/reports/marketplaces",
+      "GET /api/reports/products",
+      "GET /api/sales",
+      "POST /api/integrations/{marketplace}/sync",
+      "POST /api/purchases",
+      "POST /api/sales"
+    ],
+    "missing": [],
+    "note": null
+  },
+  "eco": {
+    "ok": true,
+    "eco_invariants": "",
+    "issues": []
+  },
+  "structural_ok": true,
+  "issues": [],
+  "deps": {
+    "ok": true,
+    "depends": [
+      "D06",
+      "D07"
+    ],
+    "notDone": []
+  },
+  "structural": {
+    "acceptance_ok": true,
+    "issues": []
+  },
+  "trace": {
+    "required": false,
+    "ok": true,
+    "file": "evidence/D08b.trace.json",
+    "hash": null,
+    "entries": 0,
+    "issues": []
+  },
+  "review": {
+    "required": false,
+    "ok": true,
+    "issues": []
+  },
+  "tax_pass": true,
+  "timestamp": "2026-12-18T11:33:47.277Z",
+  "code_hash": {
+    "git_head": "db449e2bef88ea5f992fd2241a89fdeed48054ad",
+    "git_dirty": false,
+    "produces": [
+      "src/app/(app)/inventory/page.tsx",
+      "src/components/inventory/InventoryTable.tsx",
+      "src/lib/api/inventory.ts",
+      "tests/ui/inventory.test.tsx"
+    ],
+    "git_tree": "bc14c7f2250c3e1eabcd227f1aaa204a198fefb6",
+    "produces_digest": "5104ad85e627cd345053cf01ecbddbdfdd764bd75965bb48ed1b02b80572ced9"
+  },
+  "evidence_hash": "45e191c129d04f862e616c6edd7b7611416434ae5f2dc70cfc4e29768e0ccee9"
+}
