@@ -200,9 +200,9 @@
     "file": "evidence/D06.review.json"
   },
   "tax_pass": true,
-  "timestamp": "2026-12-18T11:16:38.437Z",
+  "timestamp": "2026-12-18T18:26:01.849Z",
   "code_hash": {
-    "git_head": "cd65befad4782071a02201e0a368815c7c32faff",
+    "git_head": "d1a091ce851129f3489d7971e7c93b3cc3b021e8",
     "git_dirty": false,
     "produces": [
       "src/app/api/dashboard/route.ts",
@@ -216,8 +216,8 @@
       "src/lib/validation/reports.ts",
       "tests/api/dashboard-reports.test.ts"
     ],
-    "git_tree": "685accd3fa8d60d808337bcebae48a8bdb48707a",
-    "produces_digest": "ca52b9f73c3d4d37419d16f5598688b69774edabcc56237b7f09a0317dbae408"
+    "git_tree": "652e1381590ce614e838f01403e09b4f4574e4c2",
+    "produces_digest": "8af07fb9c4846380cfeea353c7242f8bf9d63ec55f88dba37e89a252d03adbb5"
   },
-  "evidence_hash": "c836b13cd46082fbf5638ea359898369b3ff5bd0f56131aca8912a2d3c2ef37f"
+  "evidence_hash": "87d80be3080e0c8f17acfbb036a9cf54aa2df53397d590d1b6ae39ba5f351f82"
 }
