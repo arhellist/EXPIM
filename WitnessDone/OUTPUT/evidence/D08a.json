@@ -196,9 +196,9 @@
     "issues": []
   },
   "tax_pass": true,
-  "timestamp": "2026-12-18T11:30:11.509Z",
+  "timestamp": "2026-12-18T18:32:31.664Z",
   "code_hash": {
-    "git_head": "97d6d0b1d871328a8ed4db01432ffca061a764d2",
+    "git_head": "cc4f1b3160b8f1353d510154d965977e0c062e81",
     "git_dirty": false,
     "produces": [
       "package-lock.json",
@@ -215,8 +215,8 @@
       "src/lib/api/sales.ts",
       "tests/ui/purchases-sales.test.tsx"
     ],
-    "git_tree": "d347a28afadd959ab3abcaa10e576676a81e8a9e",
-    "produces_digest": "61b5f1fba88d9a2ff7ccaa9d40b74bff4606abf3df1ded39ed5afdd7406dbcec"
+    "git_tree": "7eedf39f2db0c0ecabe1b186a5cbdf97776f5d20",
+    "produces_digest": "c088725c510e2cb2c05015fc8a948647fec3eb5f99f49fb57fa11ad1629d42a9"
   },
-  "evidence_hash": "ad9f0f6660f182dafe9fb8e87d0b722cca651bf3399acb309150a579f81725b6"
+  "evidence_hash": "305c49bba4548b7ca2694e2f4b7606f3f99c22ee1729906aa50bcf9938083ba9"
 }
