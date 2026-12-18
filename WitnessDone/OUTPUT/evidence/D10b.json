@@ -165,9 +165,9 @@
     "issues": []
   },
   "tax_pass": true,
-  "timestamp": "2026-12-18T15:22:17.675Z",
+  "timestamp": "2026-12-18T19:13:30.752Z",
   "code_hash": {
-    "git_head": "6039806600f0506278d9b063ab7b889ede88be4b",
+    "git_head": "c2b6dcb297c43dbfd266999e1f1fabd8278e7f97",
     "git_dirty": false,
     "produces": [
       "src/app/(app)/integrations/page.tsx",
@@ -175,8 +175,8 @@
       "src/components/integrations/SyncCards.tsx",
       "tests/ui/integrations.test.tsx"
     ],
-    "git_tree": "282c5bcfbf73a4ce41defb98c4f161e4d879e75c",
+    "git_tree": "798371b133ff24709cd0c5c6e372b68b88ccda91",
     "produces_digest": "beb3f6b047a0de19eacf05977ba2c2556be136414e560a9a46da1091bd81a023"
   },
-  "evidence_hash": "cb5ad664e62c410b64cdaa4c4f76ed05684410c141d32957d973bc06f84cbd23"
+  "evidence_hash": "0f7274bbe76e480023f9e00c1b3a2068b7deb4243bd1688fa79901b3499d8bc9"
 }

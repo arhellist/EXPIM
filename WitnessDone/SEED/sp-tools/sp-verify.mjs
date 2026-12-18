@@ -241,7 +241,16 @@ function checkDepsDone(outRoot, fitBlock) {
   const notDone = [];
   for (const d of depends) {
     const row = progress.split('\n').find((l) => l.includes(`| ${d} `) || l.includes(`| ${d}|`));
-    if (!row || !/\bdone\b/i.test(row)) notDone.push(d);
+    let ok = Boolean(row && /\bdone\b/i.test(row));
+    // Сплиты D08a/D10b: в progress одна строка D08/D10 (DEC-009, progress.md EXPIM).
+    if (!ok) {
+      const parent = d.match(/^(D\d+)[ab]$/i);
+      if (parent) {
+        const prow = progress.split('\n').find((l) => l.includes(`| ${parent[1]} `) || l.includes(`| ${parent[1]}|`));
+        ok = Boolean(prow && /\bdone\b/i.test(prow));
+      }
+    }
+    if (!ok) notDone.push(d);
   }
   return { ok: notDone.length === 0, depends, notDone };
 }

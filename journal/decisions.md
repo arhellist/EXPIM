@@ -18,3 +18,5 @@
 | DEC-005 | change id release-hygiene: progress.md, DEC-001/002, GET /api/health | 2026-12-18 | принято | 20261218-2004-prodolzhay |
 | DEC-006 | evidence-reseal-pre-release | 2026-12-18 | принято | 20261218-2008-prodolzhay |
 | DEC-007 | DEC-007: BOOKKEEPING += WitnessDone/OUTPUT/ для FACTORY_PATH в PROJECT_ROOT (… | 2026-12-18 | принято | — |
+| DEC-008 | DEC-008: BOOKKEEPING += WitnessDone/SEED/sp-tools/ при FACTORY_PATH в корне; … | 2026-12-18 | принято | — |
+| DEC-009 | DEC-009: checkDepsDone — сплит Dxxa/b удовлетворён, если в progress done роди… | 2026-12-18 | принято | — |
