@@ -26,6 +26,8 @@ function buildAggregate(d, splits) {
   const produces = [...new Set(parts.flatMap((p) => p.fit?.produces || []))].sort();
   const ops_checked = [...new Set(parts.flatMap((p) => p.fit?.ops_checked || p.app?.ops_checked || []))];
   const maxLevel = Math.max(...parts.map((p) => levelRank(p.level)));
+  const commands_skipped = parts.some((p) => p.commands_skipped === true);
+  const commands = parts.flatMap((p) => (Array.isArray(p.commands) ? p.commands : []));
 
   return {
     schema_version: 1,
@@ -34,7 +36,8 @@ function buildAggregate(d, splits) {
     gate: 'pre_ci',
     producer: parts[0].producer,
     aggregate_of: splits,
-    commands_skipped: true,
+    commands_skipped,
+    commands,
     note: 'Сводный акт сплит-шагов; детальные акты в aggregate_of',
     scopes: {
       unit: parts.every((p) => p.scopes?.unit !== false),

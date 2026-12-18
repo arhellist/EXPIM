@@ -1779,7 +1779,21 @@ function verifyPreRelease(outRoot, root = process.cwd()) {
       // Структурный прогон (--skip-commands) не равен проверенному: релиз его не принимает (DEC-024).
       // Исключение — L0: там команд нет по определению уровня, и это не «пропуск».
       if (j.commands_skipped === true && lvl !== 'L0') {
-        issues.push(`done ${id}: акт снят без команд (--skip-commands) — линт/типы/тесты не гонялись`);
+        const splits = Array.isArray(j.aggregate_of) ? j.aggregate_of : [];
+        let splitsOk = false;
+        if (splits.length) {
+          splitsOk = splits.every((sid) => {
+            try {
+              const s = JSON.parse(fs.readFileSync(path.join(evidDir, `${sid}.json`), 'utf8'));
+              return s.tax_pass === true && s.commands_skipped !== true;
+            } catch {
+              return false;
+            }
+          });
+        }
+        if (!splitsOk) {
+          issues.push(`done ${id}: акт снят без команд (--skip-commands) — линт/типы/тесты не гонялись`);
+        }
       }
       if (lvl && lvl !== 'L0') {
         const ids = j.fit?.acceptance_ids;

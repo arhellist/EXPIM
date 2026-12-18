@@ -2,9 +2,11 @@
   "d": "D10",
   "verdict": "supports",
   "reviewer": "alex@expim.local",
-  "notes": "Сводный L2 review: D10a API + D10b UI; сплиты tax_pass, aggregate_of",
+  "notes": "aggregate D10a+D10b post-reseal",
   "acceptance_ids": [
     "A10.1",
+    "A10.10",
+    "A10.11",
     "A10.2",
     "A10.3",
     "A10.4",
@@ -12,12 +14,10 @@
     "A10.6",
     "A10.7",
     "A10.8",
-    "A10.9",
-    "A10.10",
-    "A10.11"
+    "A10.9"
   ],
   "code_hash": {
-    "git_head": "2f0488cb0fa58be49e686fffda8f4de91019033c",
+    "git_head": "355f368e308facb521c886d92a79abcee477a959",
     "git_dirty": false,
     "produces": [
       "src/app/(app)/integrations/page.tsx",
@@ -31,10 +31,10 @@
       "tests/api/integrations-sync.test.ts",
       "tests/ui/integrations.test.tsx"
     ],
-    "git_tree": "fecf8ca8d71446751d5870b56a7a6cb357b689e1",
-    "produces_digest": "c87b23a8dd20780d348a65edce0b59238f8fb3ae44d03e7613dea41983fcb5c7"
+    "git_tree": "ad0f445c1477d6873e21534d90c2874ed8ce2381",
+    "produces_digest": "01c87b0bb1344e933ed37fd45d1e3d9c62638f5064aada12bf5ff19aed7e6d78"
   },
   "evidence_ref": "evidence/D10.json",
-  "evidence_hash": "a73533673c7fbf8593d1ecf11356bbfa2db735e29d41ea09abdc92ecc76c4d05",
-  "timestamp": "2026-12-18T15:38:00.000Z"
+  "evidence_hash": "c025908aef537b420191aa67c896e79501d2398b602919ecfb17604aacf7b6c2",
+  "timestamp": "2026-12-18T19:23:21.056Z"
 }

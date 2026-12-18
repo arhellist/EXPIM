@@ -8,7 +8,33 @@
     "D10a",
     "D10b"
   ],
-  "commands_skipped": true,
+  "commands_skipped": false,
+  "commands": [
+    {
+      "cmd": "npm run lint",
+      "exit": 0
+    },
+    {
+      "cmd": "npx tsc --noEmit",
+      "exit": 0
+    },
+    {
+      "cmd": "npm test",
+      "exit": 0
+    },
+    {
+      "cmd": "npm run lint",
+      "exit": 0
+    },
+    {
+      "cmd": "npx tsc --noEmit",
+      "exit": 0
+    },
+    {
+      "cmd": "npm test",
+      "exit": 0
+    }
+  ],
   "note": "Сводный акт сплит-шагов; детальные акты в aggregate_of",
   "scopes": {
     "unit": true,
@@ -84,9 +110,9 @@
     "issues": []
   },
   "tax_pass": true,
-  "timestamp": "2026-12-18T19:18:57.060Z",
+  "timestamp": "2026-12-18T19:23:20.595Z",
   "code_hash": {
-    "git_head": "c2b6dcb297c43dbfd266999e1f1fabd8278e7f97",
+    "git_head": "355f368e308facb521c886d92a79abcee477a959",
     "git_dirty": false,
     "produces": [
       "src/app/(app)/integrations/page.tsx",
@@ -100,8 +126,8 @@
       "tests/api/integrations-sync.test.ts",
       "tests/ui/integrations.test.tsx"
     ],
-    "git_tree": "798371b133ff24709cd0c5c6e372b68b88ccda91",
+    "git_tree": "ad0f445c1477d6873e21534d90c2874ed8ce2381",
     "produces_digest": "01c87b0bb1344e933ed37fd45d1e3d9c62638f5064aada12bf5ff19aed7e6d78"
   },
-  "evidence_hash": "531b31d3c4b2481541735e76eefea81fb6872d9f434a5ce88062bafa138a284e"
+  "evidence_hash": "c025908aef537b420191aa67c896e79501d2398b602919ecfb17604aacf7b6c2"
 }

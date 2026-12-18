@@ -8,7 +8,33 @@
     "D08a",
     "D08b"
   ],
-  "commands_skipped": true,
+  "commands_skipped": false,
+  "commands": [
+    {
+      "cmd": "npm run lint",
+      "exit": 0
+    },
+    {
+      "cmd": "npx tsc --noEmit",
+      "exit": 0
+    },
+    {
+      "cmd": "npm test",
+      "exit": 0
+    },
+    {
+      "cmd": "npm run lint",
+      "exit": 0
+    },
+    {
+      "cmd": "npx tsc --noEmit",
+      "exit": 0
+    },
+    {
+      "cmd": "npm test",
+      "exit": 0
+    }
+  ],
   "note": "Сводный акт сплит-шагов; детальные акты в aggregate_of",
   "scopes": {
     "unit": true,
@@ -89,9 +115,9 @@
     "issues": []
   },
   "tax_pass": true,
-  "timestamp": "2026-12-18T19:18:56.981Z",
+  "timestamp": "2026-12-18T19:23:20.519Z",
   "code_hash": {
-    "git_head": "c2b6dcb297c43dbfd266999e1f1fabd8278e7f97",
+    "git_head": "355f368e308facb521c886d92a79abcee477a959",
     "git_dirty": false,
     "produces": [
       "package-lock.json",
@@ -112,8 +138,8 @@
       "tests/ui/inventory.test.tsx",
       "tests/ui/purchases-sales.test.tsx"
     ],
-    "git_tree": "798371b133ff24709cd0c5c6e372b68b88ccda91",
+    "git_tree": "ad0f445c1477d6873e21534d90c2874ed8ce2381",
     "produces_digest": "0bc0512830470728b0c3833f52d7308298fb0a9a9befa769eca86554e8d06701"
   },
-  "evidence_hash": "10dfbe9f2c74a7f60c120935de38348384f5c21cc86b80078456a2b5c29a856c"
+  "evidence_hash": "6c8fa74296ea0684780578d14ab6bef776e7024958b49d5fe279a352833ca8b7"
 }
