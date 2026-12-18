@@ -8,7 +8,7 @@
 | D01 | done | scaffold — evidence/D01.json |
 | D02 | done | prisma+seed — evidence/D02.json (DEC-002 L2) |
 | D03 | done | domain FIFO — evidence/D03.json |
-| D04 | in_progress | purchases API |
+| D04 | done | purchases API — evidence/D04.json |
 | D05 | not_started | sales API |
 | D06 | not_started | dashboard/reports API |
 | D07 | not_started | UI shell |
