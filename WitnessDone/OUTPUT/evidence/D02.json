@@ -29,9 +29,7 @@
       "D01"
     ],
     "conflicts_applied": [],
-    "out_of_produces": [
-      "WitnessDone/OUTPUT/evidence/D01.json"
-    ],
+    "out_of_produces": [],
     "missing_produces": [],
     "produces": [
       "prisma/schema.prisma",
@@ -64,9 +62,7 @@
         "src/infrastructure/prisma/client.ts",
         "tests/db/seed-oracles.test.ts"
       ],
-      "touched": [
-        "WitnessDone/OUTPUT/evidence/D01.json"
-      ],
+      "touched": [],
       "missing": [
         "prisma/schema.prisma",
         "prisma/migrations/**",
@@ -74,12 +70,8 @@
         "src/infrastructure/prisma/client.ts",
         "tests/db/seed-oracles.test.ts"
       ],
-      "extra": [
-        "WitnessDone/OUTPUT/evidence/D01.json"
-      ],
-      "proof_debt": [
-        "WitnessDone/OUTPUT/evidence/D01.json"
-      ],
+      "extra": [],
+      "proof_debt": [],
       "note": null
     },
     "acceptance_binding": {
@@ -151,11 +143,8 @@
     "eco_invariants": "no-secrets",
     "issues": []
   },
-  "structural_ok": false,
-  "issues": [
-    "proof_debt: 1 файл(ов) тронуты, но не заявлены в PRODUCES — WitnessDone/OUTPUT/evidence/D01.json",
-    "review: review относится к другому коду: produces_digest не совпадает с актом"
-  ],
+  "structural_ok": true,
+  "issues": [],
   "deps": {
     "ok": true,
     "depends": [
@@ -165,10 +154,7 @@
   },
   "structural": {
     "acceptance_ok": true,
-    "issues": [
-      "proof_debt: 1 файл(ов) тронуты, но не заявлены в PRODUCES — WitnessDone/OUTPUT/evidence/D01.json",
-      "review: review относится к другому коду: produces_digest не совпадает с актом"
-    ]
+    "issues": []
   },
   "trace": {
     "required": false,
@@ -180,30 +166,27 @@
   },
   "review": {
     "required": true,
-    "ok": false,
-    "issues": [
-      "review относится к другому коду: produces_digest не совпадает с актом"
-    ],
+    "ok": true,
+    "issues": [],
     "verdict": "supports",
     "reviewer": "alex@expim.local",
     "file": "evidence/D02.review.json"
   },
-  "tax_pass": false,
-  "timestamp": "2026-12-18T16:15:52.242Z",
+  "tax_pass": true,
+  "timestamp": "2026-12-18T10:53:19.979Z",
   "code_hash": {
-    "git_head": "c216c9fa9b4ac0fbf91c6f4a55ac22fd167763a2",
+    "git_head": "d80e7a633394026bc0155dd47359007c24f8f9a8",
     "git_dirty": false,
     "produces": [
       "prisma/migrations/20261218104125_init/migration.sql",
-      "prisma/migrations/20261218165200_return_idempotency_key/migration.sql",
       "prisma/migrations/migration_lock.toml",
       "prisma/schema.prisma",
       "prisma/seed.ts",
       "src/infrastructure/prisma/client.ts",
       "tests/db/seed-oracles.test.ts"
     ],
-    "git_tree": "afb0968ae332b6a358b70ad6a079a7a977637c6e",
-    "produces_digest": "7db7bfbec67e2b158b6177d953357c0f435fbf1a183c137e7599e160fd640ca3"
+    "git_tree": "10ed5add6d0ce5f710e7cae9e16e3aed2e66bccd",
+    "produces_digest": "a5c150787b31af9318ead5be965105df669edc1efb20d02ad086c4162aac38a0"
   },
-  "evidence_hash": "0c0364b283c72cf116c9ac8d75f2fac5ad6e4d8d048c05c219cb1f6936bff900"
+  "evidence_hash": "bfa85116b1b2fbac5fd3b75d6bc76b7a59554001ac8d7ac7dc581003ca40f189"
 }

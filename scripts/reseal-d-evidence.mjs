@@ -44,7 +44,8 @@ const steps = ['D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08a', 'D08b', 
 const failed = [];
 for (const d of steps) {
   console.log(`\n=== ${d} pre_ci ===`);
-  let r = spawnSync('node', ['WitnessDone/SEED/sp-tools/sp-verify.mjs', '--d', d, '--gate', 'pre_ci', '--root', '.'], {
+  const verifyArgs = ['WitnessDone/SEED/sp-tools/sp-verify.mjs', '--d', d, '--gate', 'pre_ci', '--root', '.', '--base', 'HEAD'];
+  let r = spawnSync('node', verifyArgs, {
     cwd: root,
     env,
     stdio: 'inherit',
@@ -55,7 +56,7 @@ for (const d of steps) {
   if (!act.tax_pass && String(act.level || '').toUpperCase() >= 'L2') {
     const needsReview = (act.issues || []).some((i) => String(i).includes('review'));
     if (needsReview && refreshReview(d)) {
-      r = spawnSync('node', ['WitnessDone/SEED/sp-tools/sp-verify.mjs', '--d', d, '--gate', 'pre_ci', '--root', '.'], {
+      r = spawnSync('node', verifyArgs, {
         cwd: root,
         env,
         stdio: 'inherit',
