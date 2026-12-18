@@ -4,10 +4,12 @@
 
 ## Локальный запуск
 
-1. `docker compose up -d db`
-2. `cp .env.example .env` (после D02 — миграции и seed)
-3. `npm ci`
+1. `docker compose up -d db` (PostgreSQL на порту **5433** — см. `.env.example`)
+2. `cp .env.example .env`
+3. `npm ci` && `npx prisma migrate deploy` && `npm run seed`
 4. `npm run dev` → http://localhost:3000
+
+Даты seed и отчётов: **Europe/Moscow** (см. `prisma/seed.ts`).
 
 ## Проверки
 

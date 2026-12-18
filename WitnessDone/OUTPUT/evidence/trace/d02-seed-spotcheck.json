@@ -1,0 +1,9 @@
+{
+  "acceptance_ops": ["A02.1", "A02.2", "A02.3"],
+  "period": "2025-12-01..2025-12-07 Europe/Moscow",
+  "revenue": 6900,
+  "expenses": 1290,
+  "inventory_value": 2800,
+  "captured_by": "npm run seed + tests/db/seed-oracles.test.ts",
+  "dec_ref": "DEC-001"
+}

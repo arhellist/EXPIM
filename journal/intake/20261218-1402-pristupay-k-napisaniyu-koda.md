@@ -8,8 +8,8 @@
 | kind | task |
 | источник | chat |
 | создан | 2026-12-18T10:02:54.383Z |
-| статус | open |
-| связано | — |
+| статус | closed |
+| связано | D01 |
 
 ## Запрос (дословно)
 
@@ -31,7 +31,7 @@ greenfield без явного изменения контракта: работ
 
 ## Маршрут
 
-next: OUTPUT/prompts/Dxx_*.md по catalogs/agent-harness.md (назови Dxx в запросе)
+next: OUTPUT/prompts/D02_prisma_seed.md
 
 ## Заметки
 

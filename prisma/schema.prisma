@@ -1,0 +1,239 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Marketplace {
+  OZON
+  WB
+}
+
+enum ExpenseType {
+  COMMISSION
+  LOGISTICS
+  ADVERTISING
+  OTHER
+}
+
+enum FinancialTransactionType {
+  REVENUE
+  COGS
+  EXPENSE
+  RETURN_REVENUE
+  RETURN_COGS
+}
+
+enum ProductStatus {
+  ACTIVE
+  ARCHIVED
+}
+
+enum SaleStatus {
+  COMPLETED
+  CANCELLED
+}
+
+enum MarketplaceRawPayloadStatus {
+  RECEIVED
+  PROCESSED
+  FAILED
+}
+
+enum MarketplaceSyncJobStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+}
+
+model Product {
+  id        String        @id @default(cuid())
+  sku       String        @unique
+  name      String
+  unit      String        @default("шт")
+  status    ProductStatus @default(ACTIVE)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  mappings              MarketplaceProductMapping[]
+  purchaseItems         PurchaseItem[]
+  saleItems             SaleItem[]
+  lots                  InventoryLot[]
+  expenses              Expense[]
+  financialTransactions FinancialTransaction[]
+}
+
+model MarketplaceProductMapping {
+  id                String      @id @default(cuid())
+  productId         String
+  marketplace       Marketplace
+  externalProductId String
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([marketplace, externalProductId])
+  @@index([productId])
+}
+
+model PurchaseReceipt {
+  id             String   @id @default(cuid())
+  receivedAt     DateTime
+  documentNumber String?
+  comment        String?
+  createdAt      DateTime @default(now())
+
+  items PurchaseItem[]
+}
+
+model PurchaseItem {
+  id        String  @id @default(cuid())
+  receiptId String
+  productId String
+  quantity  Int
+  unitCost  Decimal @db.Decimal(14, 2)
+
+  receipt PurchaseReceipt @relation(fields: [receiptId], references: [id], onDelete: Cascade)
+  product Product         @relation(fields: [productId], references: [id])
+  lot     InventoryLot?
+}
+
+model InventoryLot {
+  id                String   @id @default(cuid())
+  productId         String
+  purchaseItemId    String?  @unique
+  quantityInitial   Int
+  quantityRemaining Int
+  unitCost          Decimal  @db.Decimal(14, 2)
+  receivedAt        DateTime
+
+  product          Product           @relation(fields: [productId], references: [id])
+  purchaseItem     PurchaseItem?     @relation(fields: [purchaseItemId], references: [id])
+  fifoConsumptions FifoConsumption[]
+
+  @@index([productId, receivedAt, id])
+}
+
+model Sale {
+  id             String      @id @default(cuid())
+  marketplace    Marketplace
+  soldAt         DateTime
+  externalSaleId String?
+  idempotencyKey String?     @unique
+  rawPayload     Json?
+  status         SaleStatus  @default(COMPLETED)
+  createdAt      DateTime    @default(now())
+
+  items                 SaleItem[]
+  expenses              Expense[]
+  financialTransactions FinancialTransaction[]
+
+  @@unique([marketplace, externalSaleId])
+  @@index([soldAt, marketplace])
+}
+
+model SaleItem {
+  id        String  @id @default(cuid())
+  saleId    String
+  productId String
+  quantity  Int
+  unitPrice Decimal @db.Decimal(14, 2)
+
+  sale              Sale              @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  product           Product           @relation(fields: [productId], references: [id])
+  fifoConsumptions  FifoConsumption[]
+  returns           Return[]
+}
+
+model Return {
+  id         String   @id @default(cuid())
+  saleItemId String
+  quantity   Int
+  amount     Decimal  @db.Decimal(14, 2)
+  returnedAt DateTime
+
+  saleItem SaleItem @relation(fields: [saleItemId], references: [id], onDelete: Cascade)
+}
+
+model Expense {
+  id          String      @id @default(cuid())
+  type        ExpenseType
+  amount      Decimal     @db.Decimal(14, 2)
+  occurredAt  DateTime
+  marketplace Marketplace
+  productId   String?
+  saleId      String?
+  description String?
+
+  product               Product?               @relation(fields: [productId], references: [id])
+  sale                  Sale?                  @relation(fields: [saleId], references: [id])
+  financialTransactions FinancialTransaction[]
+
+  @@index([occurredAt, marketplace, productId])
+}
+
+model FifoConsumption {
+  id         String  @id @default(cuid())
+  saleItemId String
+  lotId      String
+  quantity   Int
+  unitCost   Decimal @db.Decimal(14, 2)
+  amount     Decimal @db.Decimal(14, 2)
+
+  saleItem SaleItem     @relation(fields: [saleItemId], references: [id], onDelete: Cascade)
+  lot      InventoryLot @relation(fields: [lotId], references: [id])
+}
+
+model FinancialTransaction {
+  id          String                   @id @default(cuid())
+  type        FinancialTransactionType
+  amount      Decimal                  @db.Decimal(14, 2)
+  occurredAt  DateTime
+  productId   String?
+  marketplace Marketplace?
+  saleId      String?
+  expenseId   String?
+  sourceType  String
+  sourceId    String
+
+  product Product? @relation(fields: [productId], references: [id])
+  sale    Sale?    @relation(fields: [saleId], references: [id])
+  expense Expense? @relation(fields: [expenseId], references: [id])
+
+  @@index([occurredAt, type])
+  @@index([productId])
+  @@index([marketplace])
+}
+
+model MarketplaceRawPayload {
+  id          String                      @id @default(cuid())
+  marketplace Marketplace
+  payload     Json
+  status      MarketplaceRawPayloadStatus
+  receivedAt  DateTime                    @default(now())
+  processedAt DateTime?
+}
+
+model MarketplaceSyncJob {
+  id          String                   @id @default(cuid())
+  marketplace Marketplace
+  jobType     String
+  status      MarketplaceSyncJobStatus
+  stats       Json?
+  createdAt   DateTime                 @default(now())
+  finishedAt  DateTime?
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  entityType String
+  entityId   String
+  action     String
+  payload    Json?
+  createdAt  DateTime @default(now())
+
+  @@index([entityType, entityId])
+}

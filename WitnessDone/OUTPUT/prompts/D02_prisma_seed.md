@@ -114,7 +114,7 @@ GATE: human confirm before coding
 
 Тесты:
 
-- tests/db/seed-oracles.test.ts — A02.1–A02.4, A02.7
+- tests/db/seed-oracles.test.ts — A02.1–A02.7
 
 ## НЕ ТРОГАТЬ
 
