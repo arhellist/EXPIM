@@ -1,0 +1,32 @@
+{
+  "d": "D02",
+  "verdict": "supports",
+  "reviewer": "alex@expim.local",
+  "notes": "Seed oracles 6900/1290/2800; trace DEC-001",
+  "acceptance_ids": [
+    "A02.1",
+    "A02.2",
+    "A02.3",
+    "A02.4",
+    "A02.5",
+    "A02.6",
+    "A02.7"
+  ],
+  "code_hash": {
+    "git_head": "adb53de52ea4cf36c2f082cd5aa62947497939e7",
+    "git_dirty": false,
+    "produces": [
+      "prisma/migrations/20261218104125_init/migration.sql",
+      "prisma/migrations/migration_lock.toml",
+      "prisma/schema.prisma",
+      "prisma/seed.ts",
+      "src/infrastructure/prisma/client.ts",
+      "tests/db/seed-oracles.test.ts"
+    ],
+    "git_tree": "142d8e3e9fcf691f086b0264e930fd04cd816e3f",
+    "produces_digest": "a5c150787b31af9318ead5be965105df669edc1efb20d02ad086c4162aac38a0"
+  },
+  "evidence_ref": "evidence/D02.json",
+  "evidence_hash": "3d5369c1adacfd9d4b6151e4fd9dd93e422169a44039ec0a2430166d2ffbc8a2",
+  "timestamp": "2026-12-18T10:44:06.267Z"
+}

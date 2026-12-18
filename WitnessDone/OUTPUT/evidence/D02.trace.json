@@ -1,11 +1,11 @@
 {
   "d": "D02",
-  "commit": "adb53de52ea4cf36c2f082cd5aa62947497939e7",
+  "commit": "d4a32f38f2499e9895f46bb31a279eb8d80b8d4e",
   "code_hash": {
-    "produces_digest": "a5c150787b31af9318ead5be965105df669edc1efb20d02ad086c4162aac38a0"
+    "produces_digest": "33beff242087c273701e822edc74c369227e4539873d95c1dd3ebab004ab9631"
   },
-  "captured_at": "2026-12-18T10:42:00.000Z",
-  "source": "vitest tests/db/seed-oracles.test.ts + seed spot-check DEC-001",
+  "captured_at": "2026-12-18T10:44:06.549Z",
+  "source": "vitest seed-oracles DEC-001",
   "entries": [
     {
       "type": "api_response",
