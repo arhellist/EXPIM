@@ -170,10 +170,8 @@
     "eco_invariants": "",
     "issues": []
   },
-  "structural_ok": false,
-  "issues": [
-    "review: review отсутствует: evidence/D06.review.json"
-  ],
+  "structural_ok": true,
+  "issues": [],
   "deps": {
     "ok": true,
     "depends": [
@@ -183,9 +181,7 @@
   },
   "structural": {
     "acceptance_ok": true,
-    "issues": [
-      "review: review отсутствует: evidence/D06.review.json"
-    ]
+    "issues": []
   },
   "trace": {
     "required": false,
@@ -197,18 +193,16 @@
   },
   "review": {
     "required": true,
-    "ok": false,
-    "issues": [
-      "review отсутствует: evidence/D06.review.json"
-    ],
-    "verdict": null,
-    "reviewer": null,
+    "ok": true,
+    "issues": [],
+    "verdict": "supports",
+    "reviewer": "alex@expim.local",
     "file": "evidence/D06.review.json"
   },
-  "tax_pass": false,
-  "timestamp": "2026-12-18T11:15:33.622Z",
+  "tax_pass": true,
+  "timestamp": "2026-12-18T11:16:38.437Z",
   "code_hash": {
-    "git_head": "3842038ee20c05c9aa34651e6791427bb00589f1",
+    "git_head": "cd65befad4782071a02201e0a368815c7c32faff",
     "git_dirty": false,
     "produces": [
       "src/app/api/dashboard/route.ts",
@@ -222,8 +216,8 @@
       "src/lib/validation/reports.ts",
       "tests/api/dashboard-reports.test.ts"
     ],
-    "git_tree": "90a18388ec0ed959365ca90637168672fccb0f5d",
+    "git_tree": "685accd3fa8d60d808337bcebae48a8bdb48707a",
     "produces_digest": "ca52b9f73c3d4d37419d16f5598688b69774edabcc56237b7f09a0317dbae408"
   },
-  "evidence_hash": "56587ae10e2f2d6a7b9335461ed2eeb5769612e2e8cd3b21477b8ca821935dd6"
+  "evidence_hash": "c836b13cd46082fbf5638ea359898369b3ff5bd0f56131aca8912a2d3c2ef37f"
 }
