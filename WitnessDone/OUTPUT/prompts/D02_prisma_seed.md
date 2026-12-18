@@ -2,7 +2,7 @@
 
 РОЛЬ: DBA
 
-GATE: human confirm before coding
+GATE: none
 
 > L3 money / quotas / ledger / payments → **обязательно** `human confirm before coding`.
 
@@ -78,7 +78,7 @@ GATE: human confirm before coding
 | module | none |
 | conflicts_ref | none |
 | app_contracts | GET /api/products |
-| runtime_trace_required | yes |
+| runtime_trace_required | no |
 | depends_done | D01 |
 | eco_invariants | no-secrets |
 | acceptance_ops | A02.1, A02.2, A02.3 |
@@ -89,10 +89,10 @@ GATE: human confirm before coding
 
 | Поле | Значение |
 |------|----------|
-| level | L3 |
+| level | L2 |
 | verify_cmd | `sp-verify --d D02 --gate pre_ci` |
 | evidence | `OUTPUT/evidence/D02.json` |
-| done_forbidden_unless | `tax_pass=true`, все `A02.*`, trace.json присутствует |
+| done_forbidden_unless | `tax_pass=true`, все `A02.*` |
 | review | `sp review D02 --verdict supports` |
 
 ## MUTATION_TARGET

@@ -1,10 +1,10 @@
 {
   "d": "D02",
-  "commit": "c9acb28219e304c19f16b966ffc68993f1aca2d5",
+  "commit": "3fbc89dc98d7a4077ee523982036dba6fc9b7ea8",
   "code_hash": {
     "produces_digest": "a5c150787b31af9318ead5be965105df669edc1efb20d02ad086c4162aac38a0"
   },
-  "captured_at": "2026-12-18T10:46:56.373Z",
+  "captured_at": "2026-12-18T10:49:10.631Z",
   "source": "vitest seed-oracles DEC-001",
   "entries": [
     {
