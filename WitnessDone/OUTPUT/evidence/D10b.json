@@ -28,9 +28,7 @@
       "D07"
     ],
     "conflicts_applied": [],
-    "out_of_produces": [
-      "WitnessDone/OUTPUT/evidence/D10b.json"
-    ],
+    "out_of_produces": [],
     "missing_produces": [],
     "produces": [
       "src/app/(app)/integrations/page.tsx",
@@ -62,21 +60,15 @@
         "src/components/integrations/JobsTable.tsx",
         "tests/ui/integrations.test.tsx"
       ],
-      "touched": [
-        "WitnessDone/OUTPUT/evidence/D10b.json"
-      ],
+      "touched": [],
       "missing": [
         "src/app/(app)/integrations/page.tsx",
         "src/components/integrations/SyncCards.tsx",
         "src/components/integrations/JobsTable.tsx",
         "tests/ui/integrations.test.tsx"
       ],
-      "extra": [
-        "WitnessDone/OUTPUT/evidence/D10b.json"
-      ],
-      "proof_debt": [
-        "WitnessDone/OUTPUT/evidence/D10b.json"
-      ],
+      "extra": [],
+      "proof_debt": [],
       "note": null
     },
     "acceptance_binding": {
@@ -145,10 +137,8 @@
     "eco_invariants": "",
     "issues": []
   },
-  "structural_ok": false,
-  "issues": [
-    "proof_debt: 1 файл(ов) тронуты, но не заявлены в PRODUCES — WitnessDone/OUTPUT/evidence/D10b.json"
-  ],
+  "structural_ok": true,
+  "issues": [],
   "deps": {
     "ok": true,
     "depends": [
@@ -159,9 +149,7 @@
   },
   "structural": {
     "acceptance_ok": true,
-    "issues": [
-      "proof_debt: 1 файл(ов) тронуты, но не заявлены в PRODUCES — WitnessDone/OUTPUT/evidence/D10b.json"
-    ]
+    "issues": []
   },
   "trace": {
     "required": false,
@@ -176,10 +164,10 @@
     "ok": true,
     "issues": []
   },
-  "tax_pass": false,
-  "timestamp": "2026-12-18T15:20:44.040Z",
+  "tax_pass": true,
+  "timestamp": "2026-12-18T15:22:17.675Z",
   "code_hash": {
-    "git_head": "71d1bcfbc6e8f681dabc404d06e3fa55ba508b03",
+    "git_head": "6039806600f0506278d9b063ab7b889ede88be4b",
     "git_dirty": false,
     "produces": [
       "src/app/(app)/integrations/page.tsx",
@@ -187,8 +175,8 @@
       "src/components/integrations/SyncCards.tsx",
       "tests/ui/integrations.test.tsx"
     ],
-    "git_tree": "16b6b2680f03ea851e5ce8684fea4d273da82ed8",
+    "git_tree": "282c5bcfbf73a4ce41defb98c4f161e4d879e75c",
     "produces_digest": "beb3f6b047a0de19eacf05977ba2c2556be136414e560a9a46da1091bd81a023"
   },
-  "evidence_hash": "bfaae15aa07a7e1ab405935a9dd72e330c14cf739014f7f3cd9964a867b626a6"
+  "evidence_hash": "cb5ad664e62c410b64cdaa4c4f76ed05684410c141d32957d973bc06f84cbd23"
 }
