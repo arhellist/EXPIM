@@ -2,7 +2,7 @@
   "d": "D03",
   "verdict": "supports",
   "reviewer": "alex@expim.local",
-  "notes": "FIFO oracles A03 зелёные",
+  "notes": "brownfield reseal",
   "acceptance_ids": [
     "A03.1",
     "A03.2",
@@ -13,7 +13,7 @@
     "A03.7"
   ],
   "code_hash": {
-    "git_head": "4a3cd708956a3c4b382f1b940b9a1e229d8dc778",
+    "git_head": "7eea84eb94e9511c12cd659459ad54157ea83216",
     "git_dirty": false,
     "produces": [
       "package-lock.json",
@@ -28,10 +28,10 @@
       "tests/recalc.test.ts",
       "vitest.config.ts"
     ],
-    "git_tree": "755734abc6f2f4031fafc3584852495e31e04893",
-    "produces_digest": "4f02c3da6f15445241408ee32d657b4286a320953594c3b3b647c8d46cafa6b7"
+    "git_tree": "2d58c8ad0a1a9f6158b5a460e45d36f3bda9b3f0",
+    "produces_digest": "019f238ab386553fe58e74ea590a660c3a7e622c915a2f2e5168e40178b63ac7"
   },
   "evidence_ref": "evidence/D03.json",
-  "evidence_hash": "9f10c4d22aa70c9baac66d963371df4748ef0ad34c28d6c668e4e1ff7e368f2f",
-  "timestamp": "2026-12-18T11:00:16.820Z"
+  "evidence_hash": "72caf86d51eda39a70b4d4ed00a7124271591f2d8bd81762f24aff26da5d9728",
+  "timestamp": "2026-12-18T18:15:37.152Z"
 }

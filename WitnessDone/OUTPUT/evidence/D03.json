@@ -193,9 +193,9 @@
     "file": "evidence/D03.review.json"
   },
   "tax_pass": true,
-  "timestamp": "2026-12-18T11:01:05.133Z",
+  "timestamp": "2026-12-18T18:17:22.787Z",
   "code_hash": {
-    "git_head": "8375f3f2a1ed194e56c2754f257e8490cf925181",
+    "git_head": "7eea84eb94e9511c12cd659459ad54157ea83216",
     "git_dirty": false,
     "produces": [
       "package-lock.json",
@@ -210,8 +210,8 @@
       "tests/recalc.test.ts",
       "vitest.config.ts"
     ],
-    "git_tree": "7652b5babf6632366ca61f8658a89048d25df557",
-    "produces_digest": "4f02c3da6f15445241408ee32d657b4286a320953594c3b3b647c8d46cafa6b7"
+    "git_tree": "2d58c8ad0a1a9f6158b5a460e45d36f3bda9b3f0",
+    "produces_digest": "019f238ab386553fe58e74ea590a660c3a7e622c915a2f2e5168e40178b63ac7"
   },
-  "evidence_hash": "381916dbc4bb4fc39d1c03b808c80e3d354c07762e11e5b756dbf97d4b512242"
+  "evidence_hash": "6befbd37ebad000ff2e4ed684ad2faf5fa5a5028464c9f9e57e0de177a6d9582"
 }
