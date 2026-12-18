@@ -1446,8 +1446,24 @@ function reviewState(outRoot, d) {
   return { exists: true, file: p, review };
 }
 
+/** Id акта: D10a, не D10A — совпадает с именем evidence/D10a.json */
+function evidenceActId(outRoot, raw) {
+  const want = String(raw || '').trim();
+  if (!want) return '';
+  const direct = path.join(outRoot, 'evidence', `${want}.json`);
+  if (fs.existsSync(direct)) return want;
+  const upper = want.toUpperCase();
+  const split = upper.match(/^D(\d+)([A-Z])$/);
+  if (split) {
+    const mixed = `D${split[1]}${split[2].toLowerCase()}`;
+    if (fs.existsSync(path.join(outRoot, 'evidence', `${mixed}.json`))) return mixed;
+  }
+  if (fs.existsSync(path.join(outRoot, 'evidence', `${upper}.json`))) return upper;
+  return upper;
+}
+
 function cmdReview(args, outRoot) {
-  const d = (args.text[0] || '').trim().toUpperCase();
+  const d = evidenceActId(outRoot, args.text[0]);
   if (!d) {
     console.error('Нужен id задания: sp review D03 --verdict supports');
     return 1;

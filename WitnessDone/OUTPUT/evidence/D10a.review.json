@@ -2,7 +2,7 @@
   "d": "D10a",
   "verdict": "supports",
   "reviewer": "alex@expim.local",
-  "notes": "Mock sync idempotency and jobs API verified",
+  "notes": "reseal brownfield",
   "acceptance_ids": [
     "A10.1",
     "A10.2",
@@ -13,7 +13,7 @@
     "A10.7"
   ],
   "code_hash": {
-    "git_head": "38ed286e6de1d408887400f6d91a35ce270a9603",
+    "git_head": "5478fffd9f3b5377dbb76fae217c33d815e35884",
     "git_dirty": false,
     "produces": [
       "src/app/api/integrations/[marketplace]/sync/route.ts",
@@ -23,10 +23,10 @@
       "src/infrastructure/marketplace/types.ts",
       "tests/api/integrations-sync.test.ts"
     ],
-    "git_tree": "453825a4a10d3738299915593a404fe7dc8ddaa3",
-    "produces_digest": "dc47808fed6a6aea68881e8f532ff372cea12fafd75e6a39fdc6bdcd24993ae7"
+    "git_tree": "6a051e215a69e5b8c697ec3d0b9a8143f170b5f1",
+    "produces_digest": "a14cd54fd7920250bc2f7513d8353cfcdbdfc013a3b572a5f3821e190af41916"
   },
   "evidence_ref": "evidence/D10a.json",
-  "evidence_hash": "eb4ea96dc68361479bcc0ad7405e94b9e0c184396366bcf3a573693ddddccc5c",
-  "timestamp": "2026-12-18T15:12:00.000Z"
+  "evidence_hash": "aa618ab81cb0779bf4bd80400be605216dd16ee1e6a67a7279ec822ef3b9ca2a",
+  "timestamp": "2026-12-18T18:54:45.771Z"
 }
