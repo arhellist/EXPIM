@@ -4,13 +4,13 @@
   "acts": 11,
   "issues": [],
   "tax_pass": true,
-  "timestamp": "2026-12-18T19:19:02.483Z",
+  "timestamp": "2026-12-19T09:18:59.057Z",
   "evidence_name": "EVIDENCE_SYNC.json",
   "code_hash": {
-    "git_head": "8e05f16274ff03b9df57345dd669fe5b2bd7e268",
+    "git_head": "b1321e1aa6f65f856b4dcf3b0c9944750c8b0488",
     "git_dirty": null,
     "produces": [],
-    "git_tree": "53a5c514dad906b418a387a703fbb8974e729067"
+    "git_tree": "56a3511cbe535ff6e9170c302041b33d07c28d31"
   },
-  "evidence_hash": "1294b5655ad95c05429d713e348c95c059f3b67e360c761853e62ed4bc681db2"
+  "evidence_hash": "75206bf22796c182ba60f2200e8fd384ceec2fb5088c031241270e138ae95e7e"
 }

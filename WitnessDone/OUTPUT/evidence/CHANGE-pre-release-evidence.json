@@ -1,0 +1,38 @@
+{
+  "change_id": "pre-release-evidence",
+  "gate": "change",
+  "schema_version": 1,
+  "delta_valid": true,
+  "tasks_completed": true,
+  "commands_skipped": false,
+  "commands": [
+    {
+      "cmd": "npm run lint",
+      "exit": 0
+    },
+    {
+      "cmd": "npx tsc --noEmit",
+      "exit": 0
+    },
+    {
+      "cmd": "npm test",
+      "exit": 0
+    }
+  ],
+  "approval": {
+    "required": false,
+    "ok": true,
+    "issues": [],
+    "level": null
+  },
+  "issues": [],
+  "tax_pass": true,
+  "timestamp": "2026-12-19T09:18:53.890Z",
+  "code_hash": {
+    "git_head": "b1321e1aa6f65f856b4dcf3b0c9944750c8b0488",
+    "git_dirty": null,
+    "produces": [],
+    "git_tree": "56a3511cbe535ff6e9170c302041b33d07c28d31"
+  },
+  "evidence_hash": "5a7e13f890a0651511b62757c66792f214d91f05ffeb4334d99b0395ee65ef7b"
+}
