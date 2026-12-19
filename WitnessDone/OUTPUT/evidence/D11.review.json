@@ -2,7 +2,7 @@
   "d": "D11",
   "verdict": "supports",
   "reviewer": "alex@expim.local",
-  "notes": "brownfield reseal",
+  "notes": "post 126fdb2",
   "acceptance_ids": [
     "A11.1",
     "A11.2",
@@ -13,21 +13,23 @@
     "A11.7"
   ],
   "code_hash": {
-    "git_head": "5478fffd9f3b5377dbb76fae217c33d815e35884",
+    "git_head": "126fdb2a849f7e0dd2babd5d30d1179f89a9fb23",
     "git_dirty": false,
     "produces": [
       ".github/workflows/ci.yml",
       "README.md",
       "queries/reports.sql",
       "scripts/run-reports-sql.ts",
+      "scripts/runtime-down.sh",
+      "scripts/runtime-up-app.sh",
       "src/middleware.ts",
       "tests/platform/auth-middleware.test.ts",
       "tests/platform/reports-sql.test.ts"
     ],
-    "git_tree": "6a051e215a69e5b8c697ec3d0b9a8143f170b5f1",
-    "produces_digest": "7a788ecfe37e98314de1bb8b23f0cfc18cb528878d3d7d01ccf0ea2388a75336"
+    "git_tree": "371995b878a2300630a66191874c40509a196d40",
+    "produces_digest": "f1fbb089fbcfa8ec0c83add220138dc76fe84897129168dd42f2c23d10083ad1"
   },
   "evidence_ref": "evidence/D11.json",
-  "evidence_hash": "529a92d67a25954403419f77688e0b537cfe189ef59377c6271e73c9662eeb06",
-  "timestamp": "2026-12-18T18:45:16.390Z"
+  "evidence_hash": "19b4797c311c90e4f727dbb2cc388ae1269d5f8dcd3f56e7d9b1f449500a3c93",
+  "timestamp": "2026-12-19T09:10:28.671Z"
 }

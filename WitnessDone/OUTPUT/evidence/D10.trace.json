@@ -1,0 +1,37 @@
+{
+  "d": "D10",
+  "commit": "126fdb2a849f7e0dd2babd5d30d1179f89a9fb23",
+  "code_hash": {
+    "git_head": "126fdb2a849f7e0dd2babd5d30d1179f89a9fb23",
+    "git_dirty": false,
+    "produces": [
+      "src/app/(app)/integrations/page.tsx",
+      "src/app/api/integrations/[marketplace]/sync/route.ts",
+      "src/app/api/integrations/jobs/route.ts",
+      "src/components/integrations/JobsTable.tsx",
+      "src/components/integrations/SyncCards.tsx",
+      "src/infrastructure/marketplace/MockMarketplaceAdapters.ts",
+      "src/infrastructure/marketplace/syncMarketplace.ts",
+      "src/infrastructure/marketplace/types.ts",
+      "tests/api/integrations-sync.test.ts",
+      "tests/ui/integrations.test.tsx"
+    ],
+    "git_tree": "371995b878a2300630a66191874c40509a196d40",
+    "produces_digest": "01c87b0bb1344e933ed37fd45d1e3d9c62638f5064aada12bf5ff19aed7e6d78"
+  },
+  "captured_at": "2026-12-19T09:14:57.452Z",
+  "source": "sp-verify --gate runtime (план исполнен фабрикой)",
+  "produced_by": {
+    "tool": "sp-verify",
+    "gate": "runtime",
+    "plan_hash": "90a730f87586ae69a6721200b69c120bff815319021163a7f36d7778bbc56b93",
+    "acceptance": "A10.1"
+  },
+  "entries": [
+    {
+      "type": "console_log",
+      "ref": "evidence/trace/A10.1.log",
+      "sha256": "417d1cf6fd3205e1389a971c26f4bb0a644b16017c5f42a076359211a6596fac"
+    }
+  ]
+}

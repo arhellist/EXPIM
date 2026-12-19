@@ -1,0 +1,398 @@
+{
+  "gate": "runtime",
+  "plan": "runtime/runtime-plan.json",
+  "plan_hash": "90a730f87586ae69a6721200b69c120bff815319021163a7f36d7778bbc56b93",
+  "stack": [
+    "node",
+    "typescript",
+    "nextjs",
+    "postgres",
+    "prisma"
+  ],
+  "up": [
+    {
+      "id": "db",
+      "exit": 0,
+      "ready": true,
+      "detail": "ready cmd exit 0",
+      "log": "evidence/trace/db.log"
+    },
+    {
+      "id": "app",
+      "exit": 0,
+      "ready": true,
+      "detail": "HTTP 200",
+      "log": "evidence/trace/app.log"
+    }
+  ],
+  "seed": [
+    {
+      "id": "expim-migrate",
+      "exit": 0,
+      "log": "evidence/trace/expim-migrate.log"
+    },
+    {
+      "id": "expim-seed",
+      "exit": 0,
+      "log": "evidence/trace/expim-seed.log"
+    }
+  ],
+  "verify": [
+    {
+      "acceptance": "A03.1",
+      "exit": 0,
+      "expect_exit": 0,
+      "ok": true,
+      "log": "evidence/trace/A03.1.log",
+      "artifacts": []
+    },
+    {
+      "acceptance": "A06.1",
+      "exit": 0,
+      "expect_exit": 0,
+      "ok": true,
+      "log": "evidence/trace/A06.1.log",
+      "artifacts": []
+    },
+    {
+      "acceptance": "A10.1",
+      "exit": 0,
+      "expect_exit": 0,
+      "ok": true,
+      "log": "evidence/trace/A10.1.log",
+      "artifacts": []
+    }
+  ],
+  "na": [
+    {
+      "acceptance": "A01.1",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A01.2",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A01.3",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A01.4",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A01.5",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A02.1",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A02.2",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A02.3",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A02.4",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A02.5",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A02.6",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A02.7",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A03.2",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A03.3",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A03.4",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A03.5",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A03.6",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A03.7",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A04.1",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A04.2",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A04.3",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A04.4",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A04.5",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A04.6",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A05.1",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A05.2",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A05.3",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A05.4",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A05.5",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A05.6",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A05.7",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A06.2",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A06.3",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A06.4",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A06.5",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A06.6",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A06.7",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A06.8",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A07.1",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A07.2",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A07.3",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A07.4",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A07.5",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A08.1",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A08.2",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A08.3",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A08.4",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A08.5",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A08.6",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A08.7",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A08.8",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A08.9",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A09.1",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A09.2",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A09.3",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A09.4",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A09.5",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A09.6",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A09.7",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A10.2",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A10.3",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A10.4",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A10.5",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A10.6",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A10.7",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A10.8",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A10.9",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A10.10",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A10.11",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A11.1",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A11.2",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A11.3",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A11.4",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A11.5",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A11.6",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    },
+    {
+      "acceptance": "A11.7",
+      "reason": "pre_ci vitest/UI; runtime smoke — контур 3"
+    }
+  ],
+  "uncovered": [],
+  "down": [
+    {
+      "cmd": "bash scripts/runtime-down.sh",
+      "exit": 0,
+      "log": "evidence/trace/down-1.log"
+    }
+  ],
+  "traces": [
+    "evidence/D03.trace.json",
+    "evidence/D06.trace.json",
+    "evidence/D10.trace.json"
+  ],
+  "executed": true,
+  "duration_s": 21,
+  "issues": [],
+  "tax_pass": true,
+  "timestamp": "2026-12-19T09:14:57.452Z",
+  "evidence_name": "RELEASE-runtime-verify.json",
+  "code_hash": {
+    "git_head": "126fdb2a849f7e0dd2babd5d30d1179f89a9fb23",
+    "git_dirty": null,
+    "produces": [],
+    "git_tree": "371995b878a2300630a66191874c40509a196d40"
+  },
+  "evidence_hash": "017fa72a77817740cee8601b47781adc1c33e9e665c948acdbd771629360cec9"
+}

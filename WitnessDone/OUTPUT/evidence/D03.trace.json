@@ -1,0 +1,38 @@
+{
+  "d": "D03",
+  "commit": "126fdb2a849f7e0dd2babd5d30d1179f89a9fb23",
+  "code_hash": {
+    "git_head": "126fdb2a849f7e0dd2babd5d30d1179f89a9fb23",
+    "git_dirty": false,
+    "produces": [
+      "package-lock.json",
+      "package.json",
+      "src/domain/fifo/consume.ts",
+      "src/domain/fifo/errors.ts",
+      "src/domain/finance/aggregates.ts",
+      "src/domain/finance/types.ts",
+      "src/infrastructure/recalc/recalculateProductFromDate.ts",
+      "tests/fifo.test.ts",
+      "tests/finance-seed-oracles.test.ts",
+      "tests/recalc.test.ts",
+      "vitest.config.ts"
+    ],
+    "git_tree": "371995b878a2300630a66191874c40509a196d40",
+    "produces_digest": "019f238ab386553fe58e74ea590a660c3a7e622c915a2f2e5168e40178b63ac7"
+  },
+  "captured_at": "2026-12-19T09:14:57.366Z",
+  "source": "sp-verify --gate runtime (план исполнен фабрикой)",
+  "produced_by": {
+    "tool": "sp-verify",
+    "gate": "runtime",
+    "plan_hash": "90a730f87586ae69a6721200b69c120bff815319021163a7f36d7778bbc56b93",
+    "acceptance": "A03.1"
+  },
+  "entries": [
+    {
+      "type": "console_log",
+      "ref": "evidence/trace/A03.1.log",
+      "sha256": "5e0b15cf7943deec8b60aa3df1692f22d96cef7270c93653af2519fee86537b3"
+    }
+  ]
+}

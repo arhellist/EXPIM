@@ -1,0 +1,37 @@
+{
+  "d": "D06",
+  "commit": "126fdb2a849f7e0dd2babd5d30d1179f89a9fb23",
+  "code_hash": {
+    "git_head": "126fdb2a849f7e0dd2babd5d30d1179f89a9fb23",
+    "git_dirty": false,
+    "produces": [
+      "src/app/api/dashboard/route.ts",
+      "src/app/api/inventory/route.ts",
+      "src/app/api/operations/[type]/[id]/details/route.ts",
+      "src/app/api/products/route.ts",
+      "src/app/api/reports/marketplaces/route.ts",
+      "src/app/api/reports/products/route.ts",
+      "src/infrastructure/queries/reporting.ts",
+      "src/lib/api/errors.ts",
+      "src/lib/validation/reports.ts",
+      "tests/api/dashboard-reports.test.ts"
+    ],
+    "git_tree": "371995b878a2300630a66191874c40509a196d40",
+    "produces_digest": "8af07fb9c4846380cfeea353c7242f8bf9d63ec55f88dba37e89a252d03adbb5"
+  },
+  "captured_at": "2026-12-19T09:14:57.408Z",
+  "source": "sp-verify --gate runtime (план исполнен фабрикой)",
+  "produced_by": {
+    "tool": "sp-verify",
+    "gate": "runtime",
+    "plan_hash": "90a730f87586ae69a6721200b69c120bff815319021163a7f36d7778bbc56b93",
+    "acceptance": "A06.1"
+  },
+  "entries": [
+    {
+      "type": "console_log",
+      "ref": "evidence/trace/A06.1.log",
+      "sha256": "94c9b55644092e2f47e0c07c72f8782b5e7f6ad4d1fcd89df71b5928833058bf"
+    }
+  ]
+}

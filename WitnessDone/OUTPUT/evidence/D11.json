@@ -39,6 +39,8 @@
       "src/middleware.ts",
       ".github/workflows/ci.yml",
       "scripts/run-reports-sql.ts",
+      "scripts/runtime-up-app.sh",
+      "scripts/runtime-down.sh",
       "tests/platform/auth-middleware.test.ts",
       "tests/platform/reports-sql.test.ts"
     ],
@@ -66,6 +68,8 @@
         "src/middleware.ts",
         ".github/workflows/ci.yml",
         "scripts/run-reports-sql.ts",
+        "scripts/runtime-up-app.sh",
+        "scripts/runtime-down.sh",
         "tests/platform/auth-middleware.test.ts",
         "tests/platform/reports-sql.test.ts"
       ],
@@ -76,6 +80,8 @@
         "src/middleware.ts",
         ".github/workflows/ci.yml",
         "scripts/run-reports-sql.ts",
+        "scripts/runtime-up-app.sh",
+        "scripts/runtime-down.sh",
         "tests/platform/auth-middleware.test.ts",
         "tests/platform/reports-sql.test.ts"
       ],
@@ -184,21 +190,23 @@
     "file": "evidence/D11.review.json"
   },
   "tax_pass": true,
-  "timestamp": "2026-12-18T19:18:43.192Z",
+  "timestamp": "2026-12-19T09:12:28.250Z",
   "code_hash": {
-    "git_head": "c2b6dcb297c43dbfd266999e1f1fabd8278e7f97",
+    "git_head": "126fdb2a849f7e0dd2babd5d30d1179f89a9fb23",
     "git_dirty": false,
     "produces": [
       ".github/workflows/ci.yml",
       "README.md",
       "queries/reports.sql",
       "scripts/run-reports-sql.ts",
+      "scripts/runtime-down.sh",
+      "scripts/runtime-up-app.sh",
       "src/middleware.ts",
       "tests/platform/auth-middleware.test.ts",
       "tests/platform/reports-sql.test.ts"
     ],
-    "git_tree": "798371b133ff24709cd0c5c6e372b68b88ccda91",
-    "produces_digest": "7a788ecfe37e98314de1bb8b23f0cfc18cb528878d3d7d01ccf0ea2388a75336"
+    "git_tree": "371995b878a2300630a66191874c40509a196d40",
+    "produces_digest": "f1fbb089fbcfa8ec0c83add220138dc76fe84897129168dd42f2c23d10083ad1"
   },
-  "evidence_hash": "1fd2abe33937098dc9e927a3bed3fa8cb25482ae0c96e3f291aceed2ce752371"
+  "evidence_hash": "586f603dff6ed72b5b7412a74d021018a2de6664dd89c4a31f22ed2c7e4396b4"
 }
