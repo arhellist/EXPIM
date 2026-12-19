@@ -68,6 +68,8 @@ SKIP_API_AUTH=true npm run test:e2e
 
 Полный контур Witness Done: [`WitnessDone/OUTPUT/tooling/verify-commands.md`](WitnessDone/OUTPUT/tooling/verify-commands.md).
 
+Перед staging/promote: `NODE_ENV=test node WitnessDone/SEED/sp-tools/sp-verify.mjs --gate pre_release --root .` (акты в `WitnessDone/OUTPUT/evidence/`).
+
 ## CI
 
 GitHub Actions: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) — `lint`, `typecheck`, `test` (Postgres service + migrate + seed), `build`, Playwright product-smoke (`test:e2e`). Секреты в репозиторий не коммитятся; в CI используются заглушки `INTERNAL_API_TOKEN` и `SKIP_API_AUTH=true` для тестов и e2e.
