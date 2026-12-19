@@ -25,7 +25,18 @@
       "D01"
     ],
     "conflicts_applied": [],
-    "out_of_produces": [],
+    "out_of_produces": [
+      "README.md",
+      "prisma/seed.ts",
+      "src/components/integrations/SyncCards.tsx",
+      "tests/api/dashboard-reports.test.ts",
+      "tests/db/seed-oracles.test.ts",
+      "tests/ui/purchases-sales.test.tsx",
+      "about.txt",
+      "src/app/api/expenses/route.ts",
+      "src/infrastructure/queries/expenseRows.ts",
+      "src/lib/api/expenses.ts"
+    ],
     "missing_produces": [],
     "produces": [
       "package.json",
@@ -60,7 +71,7 @@
     },
     "plan": {
       "ok": true,
-      "base": "HEAD",
+      "base": "7986478b1abacbf534a3e4fb8cbe2cf1e1e5bbae",
       "declared": [
         "package.json",
         "package-lock.json",
@@ -77,7 +88,24 @@
         "src/components/layout/StubSection.tsx",
         "tests/ui/shell.test.tsx"
       ],
-      "touched": [],
+      "touched": [
+        "README.md",
+        "about.txt",
+        "prisma/seed.ts",
+        "src/app/(app)/expenses/page.tsx",
+        "src/app/(app)/integrations/page.tsx",
+        "src/app/(app)/purchases/page.tsx",
+        "src/app/(app)/sales/page.tsx",
+        "src/app/api/expenses/route.ts",
+        "src/components/integrations/SyncCards.tsx",
+        "src/components/layout/AppSidebar.tsx",
+        "src/infrastructure/queries/expenseRows.ts",
+        "src/lib/api/expenses.ts",
+        "src/lib/format.ts",
+        "tests/api/dashboard-reports.test.ts",
+        "tests/db/seed-oracles.test.ts",
+        "tests/ui/purchases-sales.test.tsx"
+      ],
       "missing": [
         "package.json",
         "package-lock.json",
@@ -85,12 +113,9 @@
         "tailwind.config.ts",
         "src/app/layout.tsx",
         "src/app/globals.css",
-        "src/lib/format.ts",
-        "src/components/layout/AppSidebar.tsx",
         "src/components/layout/AppTopbar.tsx",
         "src/components/layout/FiltersProvider.tsx",
         "src/app/(app)/layout.tsx",
-        "src/app/(app)/**/page.tsx",
         "src/components/layout/StubSection.tsx",
         "tests/ui/shell.test.tsx"
       ],
@@ -174,13 +199,14 @@
     "issues": []
   },
   "tax_pass": true,
-  "timestamp": "2026-12-18T18:30:22.872Z",
+  "timestamp": "2026-12-19T10:50:24.906Z",
   "code_hash": {
-    "git_head": "997512fb4141180b3b96cf02a5abf6947ee693c8",
-    "git_dirty": false,
+    "git_head": "7986478b1abacbf534a3e4fb8cbe2cf1e1e5bbae",
+    "git_dirty": true,
     "produces": [
       "package-lock.json",
       "package.json",
+      "src/app/(app)/expenses/page.tsx",
       "src/app/(app)/integrations/page.tsx",
       "src/app/(app)/inventory/page.tsx",
       "src/app/(app)/layout.tsx",
@@ -200,8 +226,8 @@
       "tests/ui/shell.test.tsx",
       "vitest.config.ts"
     ],
-    "git_tree": "78e23e3d64abd3da0644026f93c01ca7e66325d5",
-    "produces_digest": "76f6593f449afa56e2011fa57d3327375fe6b308f1e36410105868d2988d65bf"
+    "git_tree": "e0354f617b401ddfe1266d58918dc16bb32a7fb4",
+    "produces_digest": "f99c63fce4126652a657081e57ad2aaf17e0082252ee82cf427523840136c244"
   },
-  "evidence_hash": "eb3d3ea0eee948f8ee4917bec37dfc7268b2441e8936a3f74154171ce0b3f013"
+  "evidence_hash": "43cc56b3eedca4655a8b564b8f41069cf40c6b01ecd39832801595ac0e99d515"
 }

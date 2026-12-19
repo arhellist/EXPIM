@@ -45,10 +45,12 @@ function SyncCard({ marketplace, title, logoClass }: CardProps) {
         <div className="font-display text-lg text-white">{title}</div>
         <p className="mt-1 text-sm text-expim-text-secondary">Mock-синхронизация продаж и расходов</p>
         {toast ? <p className="mt-2 text-sm text-expim-cyan">{toast}</p> : null}
-        {mutation.data?.error ? (
-          <p className="mt-1 text-sm text-red-300">
-            {mutation.data.error.code}: {mutation.data.error.message}
+        {mutation.data?.error?.code === 'UNAUTHORIZED' ? (
+          <p className="mt-1 text-sm text-expim-text-secondary">
+            Для sync включите SKIP_API_AUTH=true в .env (локальная демо).
           </p>
+        ) : mutation.data?.error ? (
+          <p className="mt-1 text-sm text-red-300">{mutation.data.error.message}</p>
         ) : null}
       </div>
       <button

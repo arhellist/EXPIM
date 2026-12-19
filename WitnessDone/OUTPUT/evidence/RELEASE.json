@@ -2,8 +2,16 @@
   "d": null,
   "gate": "pre_release",
   "mode": "full",
-  "tax_pass": true,
-  "issues": [],
+  "tax_pass": false,
+  "issues": [
+    "done D01: акт изменён в рабочем дереве после коммита (WitnessDone/OUTPUT/evidence/D01.json) — верни коммит или пересоздай акт",
+    "done D02: акт изменён в рабочем дереве после коммита (WitnessDone/OUTPUT/evidence/D02.json) — верни коммит или пересоздай акт",
+    "done D06: акт изменён в рабочем дереве после коммита (WitnessDone/OUTPUT/evidence/D06.json) — верни коммит или пересоздай акт",
+    "done D07: акт изменён в рабочем дереве после коммита (WitnessDone/OUTPUT/evidence/D07.json) — верни коммит или пересоздай акт",
+    "done D08: code_hash.produces_digest не совпадает: PRODUCES изменены после приёмки",
+    "done D10: code_hash.produces_digest не совпадает: PRODUCES изменены после приёмки",
+    "done D11: акт изменён в рабочем дереве после коммита (WitnessDone/OUTPUT/evidence/D11.json) — верни коммит или пересоздай акт"
+  ],
   "smoke": {
     "required": true,
     "ok": true,
@@ -198,8 +206,8 @@
     "components": {
       "produces_with_act": {
         "share": 1,
-        "confirmed": 200,
-        "total": 200
+        "confirmed": 206,
+        "total": 206
       },
       "acceptance_with_tests": {
         "share": 1,
@@ -215,8 +223,8 @@
     "weights_applied": {
       "produces_with_act": {
         "share": 1,
-        "confirmed": 200,
-        "total": 200,
+        "confirmed": 206,
+        "total": 206,
         "weight": 0.63
       },
       "acceptance_with_tests": {
@@ -228,12 +236,12 @@
     },
     "note": "статистическая оценка, а не замена tax_pass: веса перераспределены по компонентам с непустым знаменателем"
   },
-  "timestamp": "2026-12-19T09:52:30.238Z",
+  "timestamp": "2026-12-19T10:55:57.153Z",
   "code_hash": {
-    "git_head": "bf16bd67ce71a16cd26dd311a6e72e8ad48a05b7",
+    "git_head": "7986478b1abacbf534a3e4fb8cbe2cf1e1e5bbae",
     "git_dirty": null,
     "produces": [],
-    "git_tree": "a60c63fa048a62cb1c88b9e7e624032d31d37210"
+    "git_tree": "e0354f617b401ddfe1266d58918dc16bb32a7fb4"
   },
-  "evidence_hash": "3ef84a6730c1968ad183b87e768806b9148aeab8d9c0c8b9aadf1324854aa3c8"
+  "evidence_hash": "956ee4a971911921e169f995f9b5b0256af3467efcd56651e91800ba815248e4"
 }

@@ -30,7 +30,21 @@
       "D07"
     ],
     "conflicts_applied": [],
-    "out_of_produces": [],
+    "out_of_produces": [
+      "README.md",
+      "prisma/seed.ts",
+      "src/app/(app)/integrations/page.tsx",
+      "src/components/integrations/SyncCards.tsx",
+      "src/components/layout/AppSidebar.tsx",
+      "src/lib/format.ts",
+      "tests/api/dashboard-reports.test.ts",
+      "tests/db/seed-oracles.test.ts",
+      "about.txt",
+      "src/app/(app)/expenses/page.tsx",
+      "src/app/api/expenses/route.ts",
+      "src/infrastructure/queries/expenseRows.ts",
+      "src/lib/api/expenses.ts"
+    ],
     "missing_produces": [],
     "produces": [
       "package.json",
@@ -64,7 +78,7 @@
     },
     "plan": {
       "ok": true,
-      "base": "HEAD",
+      "base": "7986478b1abacbf534a3e4fb8cbe2cf1e1e5bbae",
       "declared": [
         "package.json",
         "package-lock.json",
@@ -80,7 +94,24 @@
         "src/components/sales/SaleForm.tsx",
         "tests/ui/purchases-sales.test.tsx"
       ],
-      "touched": [],
+      "touched": [
+        "README.md",
+        "about.txt",
+        "prisma/seed.ts",
+        "src/app/(app)/expenses/page.tsx",
+        "src/app/(app)/integrations/page.tsx",
+        "src/app/(app)/purchases/page.tsx",
+        "src/app/(app)/sales/page.tsx",
+        "src/app/api/expenses/route.ts",
+        "src/components/integrations/SyncCards.tsx",
+        "src/components/layout/AppSidebar.tsx",
+        "src/infrastructure/queries/expenseRows.ts",
+        "src/lib/api/expenses.ts",
+        "src/lib/format.ts",
+        "tests/api/dashboard-reports.test.ts",
+        "tests/db/seed-oracles.test.ts",
+        "tests/ui/purchases-sales.test.tsx"
+      ],
       "missing": [
         "package.json",
         "package-lock.json",
@@ -90,11 +121,8 @@
         "src/lib/api/purchases.ts",
         "src/lib/api/sales.ts",
         "src/lib/api/products.ts",
-        "src/app/(app)/purchases/page.tsx",
-        "src/app/(app)/sales/page.tsx",
         "src/components/purchases/PurchaseForm.tsx",
-        "src/components/sales/SaleForm.tsx",
-        "tests/ui/purchases-sales.test.tsx"
+        "src/components/sales/SaleForm.tsx"
       ],
       "extra": [],
       "proof_debt": [],
@@ -196,10 +224,10 @@
     "issues": []
   },
   "tax_pass": true,
-  "timestamp": "2026-12-18T18:32:31.664Z",
+  "timestamp": "2026-12-19T10:52:16.029Z",
   "code_hash": {
-    "git_head": "cc4f1b3160b8f1353d510154d965977e0c062e81",
-    "git_dirty": false,
+    "git_head": "7986478b1abacbf534a3e4fb8cbe2cf1e1e5bbae",
+    "git_dirty": true,
     "produces": [
       "package-lock.json",
       "package.json",
@@ -215,8 +243,8 @@
       "src/lib/api/sales.ts",
       "tests/ui/purchases-sales.test.tsx"
     ],
-    "git_tree": "7eedf39f2db0c0ecabe1b186a5cbdf97776f5d20",
-    "produces_digest": "c088725c510e2cb2c05015fc8a948647fec3eb5f99f49fb57fa11ad1629d42a9"
+    "git_tree": "e0354f617b401ddfe1266d58918dc16bb32a7fb4",
+    "produces_digest": "772e0a2dc3da4269b92b09856b322ad8af0fbe6bbd70d9f1d075e2c0f3d10eb3"
   },
-  "evidence_hash": "305c49bba4548b7ca2694e2f4b7606f3f99c22ee1729906aa50bcf9938083ba9"
+  "evidence_hash": "1ea297ab7b73fe5c1515c7b6ec9a7ac770e9eadacc80de99235f24aa70eea65d"
 }

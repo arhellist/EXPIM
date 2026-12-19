@@ -87,7 +87,7 @@ describe('D02 seed oracles', () => {
     // @acceptance A02.7
     execSync('npm run seed', { cwd: root, stdio: 'pipe' });
     const count = await prisma.product.count();
-    expect(count).toBe(2);
+    expect(count).toBe(5);
     const mappings = await prisma.marketplaceProductMapping.count();
     expect(mappings).toBe(3);
   });

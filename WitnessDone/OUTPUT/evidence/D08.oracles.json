@@ -1,0 +1,11 @@
+{
+  "d": "D08",
+  "oracles": [
+    {
+      "id": "default",
+      "kind": "trace"
+    }
+  ],
+  "sealed_at": "2026-12-19T10:55:54.047Z",
+  "hash": "07cf52baf1212e95e55d7141c720c99e2854f7852462da9d2a0119bdb6f9bb69"
+}

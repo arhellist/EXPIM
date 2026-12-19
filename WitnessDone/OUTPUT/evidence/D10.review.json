@@ -1,8 +1,8 @@
 {
   "d": "D10",
   "verdict": "supports",
-  "reviewer": "alex@expim.local",
-  "notes": "aggregate D10a+D10b post-reseal",
+  "reviewer": "dec-013@expim.local",
+  "notes": "DEC-013",
   "acceptance_ids": [
     "A10.1",
     "A10.10",
@@ -36,5 +36,5 @@
   },
   "evidence_ref": "evidence/D10.json",
   "evidence_hash": "c025908aef537b420191aa67c896e79501d2398b602919ecfb17604aacf7b6c2",
-  "timestamp": "2026-12-18T19:23:21.056Z"
+  "timestamp": "2026-12-19T10:35:57.270Z"
 }

@@ -1,8 +1,8 @@
 {
   "d": "D06",
   "verdict": "supports",
-  "reviewer": "alex@expim.local",
-  "notes": "brownfield reseal",
+  "reviewer": "dec-013@expim.local",
+  "notes": "DEC-013",
   "acceptance_ids": [
     "A06.1",
     "A06.2",
@@ -14,8 +14,8 @@
     "A06.8"
   ],
   "code_hash": {
-    "git_head": "d1a091ce851129f3489d7971e7c93b3cc3b021e8",
-    "git_dirty": false,
+    "git_head": "7986478b1abacbf534a3e4fb8cbe2cf1e1e5bbae",
+    "git_dirty": true,
     "produces": [
       "src/app/api/dashboard/route.ts",
       "src/app/api/inventory/route.ts",
@@ -28,10 +28,10 @@
       "src/lib/validation/reports.ts",
       "tests/api/dashboard-reports.test.ts"
     ],
-    "git_tree": "652e1381590ce614e838f01403e09b4f4574e4c2",
-    "produces_digest": "8af07fb9c4846380cfeea353c7242f8bf9d63ec55f88dba37e89a252d03adbb5"
+    "git_tree": "e0354f617b401ddfe1266d58918dc16bb32a7fb4",
+    "produces_digest": "cbb51a80f386efda64d7d8947b6704b83038ee1907fff92c78055ae928d9ea3f"
   },
   "evidence_ref": "evidence/D06.json",
-  "evidence_hash": "79086ac9d91b0e35e222a14d7d7770c1997092544c94642f28582b432af03662",
-  "timestamp": "2026-12-18T18:24:17.731Z"
+  "evidence_hash": "01d600aee76b7e42bf2063edc2e0df363b713bb70a3107593ef105de14aca490",
+  "timestamp": "2026-12-19T10:37:48.322Z"
 }

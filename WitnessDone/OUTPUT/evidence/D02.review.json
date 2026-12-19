@@ -1,8 +1,8 @@
 {
   "d": "D02",
   "verdict": "supports",
-  "reviewer": "alex@expim.local",
-  "notes": "reseal brownfield",
+  "reviewer": "dec-013@expim.local",
+  "notes": "DEC-013",
   "acceptance_ids": [
     "A02.1",
     "A02.2",
@@ -13,8 +13,8 @@
     "A02.7"
   ],
   "code_hash": {
-    "git_head": "76765f8906d3ae2bea6b618d62e43ca10aba6749",
-    "git_dirty": false,
+    "git_head": "7986478b1abacbf534a3e4fb8cbe2cf1e1e5bbae",
+    "git_dirty": true,
     "produces": [
       "prisma/migrations/20261218104125_init/migration.sql",
       "prisma/migrations/20261218165200_return_idempotency_key/migration.sql",
@@ -24,10 +24,10 @@
       "src/infrastructure/prisma/client.ts",
       "tests/db/seed-oracles.test.ts"
     ],
-    "git_tree": "e0456220dedaeaf7d64a7f81e704c122b34f5fc6",
-    "produces_digest": "7db7bfbec67e2b158b6177d953357c0f435fbf1a183c137e7599e160fd640ca3"
+    "git_tree": "e0354f617b401ddfe1266d58918dc16bb32a7fb4",
+    "produces_digest": "6ee17161787f6505d45dc6a1f2ba684766cb629f3b01f588dfe06b14309df277"
   },
   "evidence_ref": "evidence/D02.json",
-  "evidence_hash": "739cf5077de2da31714f8ce651b68114a2e15e7541c5e76d83f7704821e1ad20",
-  "timestamp": "2026-12-18T18:05:13.592Z"
+  "evidence_hash": "84144c51feefa8689cc7bf62fa268460143ab5c3ea8169816cf5ac5a3a8ea674",
+  "timestamp": "2026-12-19T10:33:54.206Z"
 }

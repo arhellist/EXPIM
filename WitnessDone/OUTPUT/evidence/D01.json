@@ -23,7 +23,13 @@
     "acceptance_source": "prompt",
     "depends_done": [],
     "conflicts_applied": [],
-    "out_of_produces": [],
+    "out_of_produces": [
+      "prisma/seed.ts",
+      "tests/api/dashboard-reports.test.ts",
+      "tests/db/seed-oracles.test.ts",
+      "tests/ui/purchases-sales.test.tsx",
+      "about.txt"
+    ],
     "missing_produces": [],
     "produces": [
       "package.json",
@@ -59,7 +65,7 @@
     },
     "plan": {
       "ok": true,
-      "base": "HEAD",
+      "base": "7986478b1abacbf534a3e4fb8cbe2cf1e1e5bbae",
       "declared": [
         "package.json",
         "package-lock.json",
@@ -78,19 +84,34 @@
         "eslint-plugin-local-rules/**",
         "tests/smoke/scaffold.test.ts"
       ],
-      "touched": [],
+      "touched": [
+        "README.md",
+        "about.txt",
+        "prisma/seed.ts",
+        "src/app/(app)/expenses/page.tsx",
+        "src/app/(app)/integrations/page.tsx",
+        "src/app/(app)/purchases/page.tsx",
+        "src/app/(app)/sales/page.tsx",
+        "src/app/api/expenses/route.ts",
+        "src/components/integrations/SyncCards.tsx",
+        "src/components/layout/AppSidebar.tsx",
+        "src/infrastructure/queries/expenseRows.ts",
+        "src/lib/api/expenses.ts",
+        "src/lib/format.ts",
+        "tests/api/dashboard-reports.test.ts",
+        "tests/db/seed-oracles.test.ts",
+        "tests/ui/purchases-sales.test.tsx"
+      ],
       "missing": [
         "package.json",
         "package-lock.json",
         "tsconfig.json",
         "docker-compose.yml",
         ".env.example",
-        "README.md",
         ".gitignore",
         "next-env.d.ts",
         "*.config.mjs",
         "*.config.ts",
-        "src/**",
         "mocks/**",
         "queries/**",
         ".eslintrc.js",
@@ -175,10 +196,10 @@
     "issues": []
   },
   "tax_pass": true,
-  "timestamp": "2026-12-19T09:50:13.787Z",
+  "timestamp": "2026-12-19T10:46:47.167Z",
   "code_hash": {
-    "git_head": "0fd234e14d676a240aa52e7a3bbb920bcef7cfa5",
-    "git_dirty": false,
+    "git_head": "7986478b1abacbf534a3e4fb8cbe2cf1e1e5bbae",
+    "git_dirty": true,
     "produces": [
       ".env.example",
       ".eslintrc.js",
@@ -200,6 +221,7 @@
       "postcss.config.mjs",
       "queries/.gitkeep",
       "queries/reports.sql",
+      "src/app/(app)/expenses/page.tsx",
       "src/app/(app)/integrations/page.tsx",
       "src/app/(app)/inventory/page.tsx",
       "src/app/(app)/layout.tsx",
@@ -209,6 +231,7 @@
       "src/app/(app)/returns/page.tsx",
       "src/app/(app)/sales/page.tsx",
       "src/app/api/dashboard/route.ts",
+      "src/app/api/expenses/route.ts",
       "src/app/api/health/route.ts",
       "src/app/api/integrations/[marketplace]/sync/route.ts",
       "src/app/api/integrations/jobs/route.ts",
@@ -247,6 +270,7 @@
       "src/infrastructure/marketplace/syncMarketplace.ts",
       "src/infrastructure/marketplace/types.ts",
       "src/infrastructure/prisma/client.ts",
+      "src/infrastructure/queries/expenseRows.ts",
       "src/infrastructure/queries/reporting.ts",
       "src/infrastructure/recalc/recalculateProductFromDate.ts",
       "src/infrastructure/repositories/purchaseRepository.ts",
@@ -257,6 +281,7 @@
       "src/lib/api/client.ts",
       "src/lib/api/dashboard.ts",
       "src/lib/api/errors.ts",
+      "src/lib/api/expenses.ts",
       "src/lib/api/inventory.ts",
       "src/lib/api/operations.ts",
       "src/lib/api/products.ts",
@@ -274,8 +299,8 @@
       "tsconfig.json",
       "vitest.config.ts"
     ],
-    "git_tree": "f63e638a82ddf275121a7074ee931ab504b0c662",
-    "produces_digest": "4df088d4e5932632590fb49cbeba016b284d5a726177a91749de8ec7dbacd298"
+    "git_tree": "e0354f617b401ddfe1266d58918dc16bb32a7fb4",
+    "produces_digest": "d7d4c6cd18e3e6aaca90cb9ae5e4785f3df73ecde423eec8ee3d57fee2b21c45"
   },
-  "evidence_hash": "242cb3a366a43f3d42ca728e8ae8ccae9c3ae65bf82830b1bdfc5ed0de7646be"
+  "evidence_hash": "380b7df2fdcd2b561325b5784d1f22bcaf95882202b5f516c7ba9d879f73fd90"
 }

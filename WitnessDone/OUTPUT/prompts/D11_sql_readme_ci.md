@@ -77,6 +77,7 @@ GATE: none
 
 - queries/reports.sql
 - README.md — финальная версия
+- about.txt — формулировка тестового задания (демо)
 - src/middleware.ts
 - .github/workflows/ci.yml
 - scripts/run-reports-sql.ts — dev helper execute SQL

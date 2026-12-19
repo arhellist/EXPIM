@@ -35,7 +35,23 @@
       "D05"
     ],
     "conflicts_applied": [],
-    "out_of_produces": [],
+    "out_of_produces": [
+      "README.md",
+      "prisma/seed.ts",
+      "src/app/(app)/integrations/page.tsx",
+      "src/app/(app)/purchases/page.tsx",
+      "src/app/(app)/sales/page.tsx",
+      "src/components/integrations/SyncCards.tsx",
+      "src/components/layout/AppSidebar.tsx",
+      "src/lib/format.ts",
+      "tests/db/seed-oracles.test.ts",
+      "tests/ui/purchases-sales.test.tsx",
+      "about.txt",
+      "src/app/(app)/expenses/page.tsx",
+      "src/app/api/expenses/route.ts",
+      "src/infrastructure/queries/expenseRows.ts",
+      "src/lib/api/expenses.ts"
+    ],
     "missing_produces": [],
     "produces": [
       "src/lib/validation/reports.ts",
@@ -66,7 +82,7 @@
     },
     "plan": {
       "ok": true,
-      "base": "HEAD",
+      "base": "7986478b1abacbf534a3e4fb8cbe2cf1e1e5bbae",
       "declared": [
         "src/lib/validation/reports.ts",
         "src/infrastructure/queries/reporting.ts",
@@ -79,7 +95,24 @@
         "src/app/api/operations/[type]/[id]/details/route.ts",
         "tests/api/dashboard-reports.test.ts"
       ],
-      "touched": [],
+      "touched": [
+        "README.md",
+        "about.txt",
+        "prisma/seed.ts",
+        "src/app/(app)/expenses/page.tsx",
+        "src/app/(app)/integrations/page.tsx",
+        "src/app/(app)/purchases/page.tsx",
+        "src/app/(app)/sales/page.tsx",
+        "src/app/api/expenses/route.ts",
+        "src/components/integrations/SyncCards.tsx",
+        "src/components/layout/AppSidebar.tsx",
+        "src/infrastructure/queries/expenseRows.ts",
+        "src/lib/api/expenses.ts",
+        "src/lib/format.ts",
+        "tests/api/dashboard-reports.test.ts",
+        "tests/db/seed-oracles.test.ts",
+        "tests/ui/purchases-sales.test.tsx"
+      ],
       "missing": [
         "src/lib/validation/reports.ts",
         "src/infrastructure/queries/reporting.ts",
@@ -89,8 +122,7 @@
         "src/app/api/reports/marketplaces/route.ts",
         "src/app/api/inventory/route.ts",
         "src/app/api/products/route.ts",
-        "src/app/api/operations/[type]/[id]/details/route.ts",
-        "tests/api/dashboard-reports.test.ts"
+        "src/app/api/operations/[type]/[id]/details/route.ts"
       ],
       "extra": [],
       "proof_debt": [],
@@ -196,14 +228,14 @@
     "ok": true,
     "issues": [],
     "verdict": "supports",
-    "reviewer": "alex@expim.local",
+    "reviewer": "dec-013@expim.local",
     "file": "evidence/D06.review.json"
   },
   "tax_pass": true,
-  "timestamp": "2026-12-18T18:26:01.849Z",
+  "timestamp": "2026-12-19T10:48:35.959Z",
   "code_hash": {
-    "git_head": "d1a091ce851129f3489d7971e7c93b3cc3b021e8",
-    "git_dirty": false,
+    "git_head": "7986478b1abacbf534a3e4fb8cbe2cf1e1e5bbae",
+    "git_dirty": true,
     "produces": [
       "src/app/api/dashboard/route.ts",
       "src/app/api/inventory/route.ts",
@@ -216,8 +248,8 @@
       "src/lib/validation/reports.ts",
       "tests/api/dashboard-reports.test.ts"
     ],
-    "git_tree": "652e1381590ce614e838f01403e09b4f4574e4c2",
-    "produces_digest": "8af07fb9c4846380cfeea353c7242f8bf9d63ec55f88dba37e89a252d03adbb5"
+    "git_tree": "e0354f617b401ddfe1266d58918dc16bb32a7fb4",
+    "produces_digest": "cbb51a80f386efda64d7d8947b6704b83038ee1907fff92c78055ae928d9ea3f"
   },
-  "evidence_hash": "87d80be3080e0c8f17acfbb036a9cf54aa2df53397d590d1b6ae39ba5f351f82"
+  "evidence_hash": "cb6d94eb9949cd1f39fdbe3bad88d63be9ec9c9e8fbbe5557eadbe6f53c49550"
 }

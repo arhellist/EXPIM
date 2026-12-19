@@ -29,7 +29,22 @@
       "D01"
     ],
     "conflicts_applied": [],
-    "out_of_produces": [],
+    "out_of_produces": [
+      "README.md",
+      "src/app/(app)/integrations/page.tsx",
+      "src/app/(app)/purchases/page.tsx",
+      "src/app/(app)/sales/page.tsx",
+      "src/components/integrations/SyncCards.tsx",
+      "src/components/layout/AppSidebar.tsx",
+      "src/lib/format.ts",
+      "tests/api/dashboard-reports.test.ts",
+      "tests/ui/purchases-sales.test.tsx",
+      "about.txt",
+      "src/app/(app)/expenses/page.tsx",
+      "src/app/api/expenses/route.ts",
+      "src/infrastructure/queries/expenseRows.ts",
+      "src/lib/api/expenses.ts"
+    ],
     "missing_produces": [],
     "produces": [
       "prisma/schema.prisma",
@@ -54,7 +69,7 @@
     },
     "plan": {
       "ok": true,
-      "base": "HEAD",
+      "base": "7986478b1abacbf534a3e4fb8cbe2cf1e1e5bbae",
       "declared": [
         "prisma/schema.prisma",
         "prisma/migrations/**",
@@ -62,13 +77,28 @@
         "src/infrastructure/prisma/client.ts",
         "tests/db/seed-oracles.test.ts"
       ],
-      "touched": [],
+      "touched": [
+        "README.md",
+        "about.txt",
+        "prisma/seed.ts",
+        "src/app/(app)/expenses/page.tsx",
+        "src/app/(app)/integrations/page.tsx",
+        "src/app/(app)/purchases/page.tsx",
+        "src/app/(app)/sales/page.tsx",
+        "src/app/api/expenses/route.ts",
+        "src/components/integrations/SyncCards.tsx",
+        "src/components/layout/AppSidebar.tsx",
+        "src/infrastructure/queries/expenseRows.ts",
+        "src/lib/api/expenses.ts",
+        "src/lib/format.ts",
+        "tests/api/dashboard-reports.test.ts",
+        "tests/db/seed-oracles.test.ts",
+        "tests/ui/purchases-sales.test.tsx"
+      ],
       "missing": [
         "prisma/schema.prisma",
         "prisma/migrations/**",
-        "prisma/seed.ts",
-        "src/infrastructure/prisma/client.ts",
-        "tests/db/seed-oracles.test.ts"
+        "src/infrastructure/prisma/client.ts"
       ],
       "extra": [],
       "proof_debt": [],
@@ -169,14 +199,14 @@
     "ok": true,
     "issues": [],
     "verdict": "supports",
-    "reviewer": "alex@expim.local",
+    "reviewer": "dec-013@expim.local",
     "file": "evidence/D02.review.json"
   },
   "tax_pass": true,
-  "timestamp": "2026-12-18T18:10:58.104Z",
+  "timestamp": "2026-12-19T10:44:44.750Z",
   "code_hash": {
-    "git_head": "42d67eb5b83fa02f059539b5ff0a2a3dceece518",
-    "git_dirty": false,
+    "git_head": "7986478b1abacbf534a3e4fb8cbe2cf1e1e5bbae",
+    "git_dirty": true,
     "produces": [
       "prisma/migrations/20261218104125_init/migration.sql",
       "prisma/migrations/20261218165200_return_idempotency_key/migration.sql",
@@ -186,8 +216,8 @@
       "src/infrastructure/prisma/client.ts",
       "tests/db/seed-oracles.test.ts"
     ],
-    "git_tree": "4c92353729ceee81046fdda65c32d38e84bac1b9",
-    "produces_digest": "7db7bfbec67e2b158b6177d953357c0f435fbf1a183c137e7599e160fd640ca3"
+    "git_tree": "e0354f617b401ddfe1266d58918dc16bb32a7fb4",
+    "produces_digest": "6ee17161787f6505d45dc6a1f2ba684766cb629f3b01f588dfe06b14309df277"
   },
-  "evidence_hash": "1dd177f572dfb95a1dcb1b0060c73cfcf37f0e2e0008368bfeac476429508cb2"
+  "evidence_hash": "5f1f66c52099026a91ffc7ecb7d080443d3036ba5fb111312263f541b2c1d562"
 }

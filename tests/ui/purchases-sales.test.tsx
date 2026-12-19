@@ -57,7 +57,7 @@ describe('purchases & sales UI', () => {
         }),
     );
     render(wrapper(<PurchasesPage />, true));
-    await waitFor(() => expect(screen.getByTestId('purchases-table')).toHaveTextContent('PR-A-01'));
+    await waitFor(() => expect(screen.getByTestId('purchases-table')).toHaveTextContent('Товар А'));
   });
 
   it('A08.2 — submit purchase вызывает POST', async () => {
@@ -142,7 +142,7 @@ describe('purchases & sales UI', () => {
         }),
     );
     render(wrapper(<SalesPage />, true));
-    await waitFor(() => expect(screen.getByTestId('sales-table')).toHaveTextContent('seed-sale'));
+    await waitFor(() => expect(screen.getByTestId('sales-table')).toHaveTextContent('Ozon'));
   });
 
   it('A08.5 — quantity 0 блокирует submit purchase', () => {

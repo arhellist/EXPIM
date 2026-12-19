@@ -117,8 +117,8 @@
   "tax_pass": true,
   "timestamp": "2026-12-18T19:23:20.519Z",
   "code_hash": {
-    "git_head": "355f368e308facb521c886d92a79abcee477a959",
-    "git_dirty": false,
+    "git_head": "7986478b1abacbf534a3e4fb8cbe2cf1e1e5bbae",
+    "git_dirty": true,
     "produces": [
       "package-lock.json",
       "package.json",
@@ -138,8 +138,8 @@
       "tests/ui/inventory.test.tsx",
       "tests/ui/purchases-sales.test.tsx"
     ],
-    "git_tree": "ad0f445c1477d6873e21534d90c2874ed8ce2381",
-    "produces_digest": "0bc0512830470728b0c3833f52d7308298fb0a9a9befa769eca86554e8d06701"
+    "git_tree": "e0354f617b401ddfe1266d58918dc16bb32a7fb4",
+    "produces_digest": "8287c8535f4582215a98ecbc92d28bace4fd01b5dfd27026241240af94d103a9"
   },
-  "evidence_hash": "6c8fa74296ea0684780578d14ab6bef776e7024958b49d5fe279a352833ca8b7"
+  "evidence_hash": "61fb149f85839362571d5d87f9194b72c22cd2f77920c0274ce39d449b6490a8"
 }

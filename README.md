@@ -24,7 +24,60 @@ Seed-оракулы на период **2025-12-01 … 2025-12-07** (все МП
 | Инфраструктура | `src/infrastructure/` | Prisma, сервисы, интеграции |
 | Данные | `prisma/` | схема, миграции, seed |
 
-Стек: Node.js **20+**, TypeScript strict, PostgreSQL **15+**, Prisma, TanStack Query, Recharts, Tailwind. Локально БД поднимается через **Docker Compose**; приложение — процесс Node (`dev` / `start`), отдельного контейнера приложения в v1 нет.
+### Схема архитектуры (задание №1)
+
+```mermaid
+flowchart TB
+  subgraph client [Браузер]
+    UI[Страницы React / TanStack Query]
+  end
+  subgraph app [Next.js модульный монолит]
+    API[Route Handlers /api/*]
+    DOM[domain — FIFO чистая логика]
+    INF[infrastructure — Prisma сервисы отчёты mock МП]
+  end
+  DB[(PostgreSQL)]
+  MOCK[Файлы mocks/ozon mock sync]
+  UI --> API
+  API --> DOM
+  API --> INF
+  INF --> DOM
+  INF --> DB
+  INF -.-> MOCK
+```
+
+### Схема данных (связи таблиц)
+
+Ключевые сущности: **Product**, **PurchaseReceipt** → **PurchaseItem** → **InventoryLot**, **Sale** → **SaleItem** → **FifoConsumption**, **Expense** (комиссия / логистика / реклама), **FinancialTransaction**, **Return**. Связи маркетплейса — **MarketplaceProductMapping**, импорт — **MarketplaceRawPayload** / **MarketplaceSyncJob**.
+
+```mermaid
+erDiagram
+  Product ||--o{ PurchaseItem : ""
+  Product ||--o{ SaleItem : ""
+  Product ||--o{ Expense : ""
+  Product ||--o{ InventoryLot : ""
+  PurchaseReceipt ||--o{ PurchaseItem : ""
+  PurchaseItem |o--|| InventoryLot : ""
+  Sale ||--o{ SaleItem : ""
+  Sale ||--o{ Expense : ""
+  SaleItem ||--o{ FifoConsumption : ""
+  InventoryLot ||--o{ FifoConsumption : ""
+```
+
+Полная схема: [`prisma/schema.prisma`](prisma/schema.prisma). Демо-данные из тестового задания (`about.txt`): **Товар А/Б** + операции декабря; дополнительно в каталоге **Товар В, Г, Д** без движений (`npm run seed`).
+
+### Обоснование технических решений
+
+| Решение | Зачем |
+|---------|--------|
+| **Модульный монолит** (UI+API+домен в одном репо) | Быстрый прототип, единые типы и деплой; границы пакетов `domain` / `infrastructure` позволяют вынести сервисы позже без переписывания FIFO. |
+| **PostgreSQL + Prisma** | OLTP, миграции, `Decimal` для денег; seed воспроизводит оракулы ТЗ. |
+| **FIFO в `domain`** | Себестоимость независима от UI и ORM; тестируется Vitest без БД. |
+| **Expense по типам** | Комиссия / логистика / реклама — отдельные строки, в UI сводятся как в задании. |
+| **Mock Ozon/WB** | Нет вызовов реальных кабинетов; sync читает JSON, идемпотентность по ключам. |
+| **X-Internal-Token + SKIP в dev** | Минимальная защита API; локально UI без токена при `SKIP_API_AUTH=true`. |
+
+Стек: Node.js **20+**, TypeScript strict, PostgreSQL **15+**, Prisma, TanStack Query, Recharts, Tailwind. Локально БД — **Docker Compose**; приложение — `npm run dev` / `npm run start`.
 
 ## Требования
 

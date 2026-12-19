@@ -22,7 +22,12 @@ export default function IntegrationsPage() {
       <h1 className="font-display text-2xl text-white">Интеграции</h1>
       <SyncCards />
       {jobsQ.isError ? (
-        <p className="text-sm text-red-300">Не удалось загрузить журнал синхронизаций</p>
+        <p className="text-sm text-expim-text-secondary">
+          Журнал синхронизаций недоступен в этом режиме. Для локальной демо задайте в `.env`:{' '}
+          <code className="text-expim-cyan">SKIP_API_AUTH=true</code> и перезапустите{' '}
+          <code className="text-expim-cyan">npm run dev</code>. Реальные API маркетплейсов не используются — только
+          mock по кнопке ниже.
+        </p>
       ) : (
         <JobsTable jobs={jobsQ.data?.jobs ?? []} payloads={jobsQ.data?.payloads ?? []} />
       )}

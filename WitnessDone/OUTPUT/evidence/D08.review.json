@@ -1,0 +1,45 @@
+{
+  "d": "D08",
+  "verdict": "supports",
+  "reviewer": "dec-013@expim.local",
+  "notes": "DEC-013",
+  "acceptance_ids": [
+    "A08.1",
+    "A08.2",
+    "A08.3",
+    "A08.4",
+    "A08.5",
+    "A08.6",
+    "A08.7",
+    "A08.8",
+    "A08.9"
+  ],
+  "code_hash": {
+    "git_head": "355f368e308facb521c886d92a79abcee477a959",
+    "git_dirty": false,
+    "produces": [
+      "package-lock.json",
+      "package.json",
+      "src/app/(app)/inventory/page.tsx",
+      "src/app/(app)/layout.tsx",
+      "src/app/(app)/purchases/page.tsx",
+      "src/app/(app)/sales/page.tsx",
+      "src/components/inventory/InventoryTable.tsx",
+      "src/components/providers/QueryProvider.tsx",
+      "src/components/purchases/PurchaseForm.tsx",
+      "src/components/sales/SaleForm.tsx",
+      "src/lib/api/client.ts",
+      "src/lib/api/inventory.ts",
+      "src/lib/api/products.ts",
+      "src/lib/api/purchases.ts",
+      "src/lib/api/sales.ts",
+      "tests/ui/inventory.test.tsx",
+      "tests/ui/purchases-sales.test.tsx"
+    ],
+    "git_tree": "ad0f445c1477d6873e21534d90c2874ed8ce2381",
+    "produces_digest": "0bc0512830470728b0c3833f52d7308298fb0a9a9befa769eca86554e8d06701"
+  },
+  "evidence_ref": "evidence/D08.json",
+  "evidence_hash": "6c8fa74296ea0684780578d14ab6bef776e7024958b49d5fe279a352833ca8b7",
+  "timestamp": "2026-12-19T10:35:56.956Z"
+}

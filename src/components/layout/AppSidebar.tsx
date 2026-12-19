@@ -8,6 +8,7 @@ const NAV = [
   { href: '/reports', label: 'Отчёты' },
   { href: '/purchases', label: 'Поступления' },
   { href: '/sales', label: 'Продажи' },
+  { href: '/expenses', label: 'Расходы' },
   { href: '/returns', label: 'Возвраты' },
   { href: '/inventory', label: 'Остатки' },
   { href: '/integrations', label: 'Интеграции' },
@@ -42,10 +43,10 @@ export function AppSidebar({ mobileOpen = false, onNavigate }: Props) {
               key={item.href}
               href={item.href}
               onClick={onNavigate}
-              className={`rounded-expim-sm px-3 py-2.5 text-sm transition ${
+              className={`box-border rounded-expim-sm border px-3 py-2.5 text-sm transition ${
                 active
-                  ? 'bg-white/5 font-medium text-white shadow-[inset_3px_0_0_0_var(--color-accent-cyan)]'
-                  : 'text-expim-text-secondary hover:bg-white/5 hover:text-white'
+                  ? 'border-expim-cyan/50 bg-white/5 font-medium text-white'
+                  : 'border-transparent text-expim-text-secondary hover:border-expim-border hover:bg-white/5 hover:text-white'
               }`}
             >
               {item.label}

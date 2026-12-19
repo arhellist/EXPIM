@@ -1,8 +1,8 @@
 {
   "d": "D11",
   "verdict": "supports",
-  "reviewer": "alex@expim.local",
-  "notes": "README deploy docs HEAD",
+  "reviewer": "dec-013@expim.local",
+  "notes": "DEC-013 brownfield",
   "acceptance_ids": [
     "A11.1",
     "A11.2",
@@ -13,11 +13,12 @@
     "A11.7"
   ],
   "code_hash": {
-    "git_head": "0fd234e14d676a240aa52e7a3bbb920bcef7cfa5",
-    "git_dirty": false,
+    "git_head": "7986478b1abacbf534a3e4fb8cbe2cf1e1e5bbae",
+    "git_dirty": true,
     "produces": [
       ".github/workflows/ci.yml",
       "README.md",
+      "about.txt",
       "queries/reports.sql",
       "scripts/run-reports-sql.ts",
       "scripts/runtime-down.sh",
@@ -26,10 +27,10 @@
       "tests/platform/auth-middleware.test.ts",
       "tests/platform/reports-sql.test.ts"
     ],
-    "git_tree": "f63e638a82ddf275121a7074ee931ab504b0c662",
-    "produces_digest": "0d61127fc3b55a0449d470ea93582714a297d6d12670d0a268585fcc4bf2bc8e"
+    "git_tree": "e0354f617b401ddfe1266d58918dc16bb32a7fb4",
+    "produces_digest": "cf968d9a93c66da993cbcde2dd29bb627f7b11691e2a8753368355c14c729bba"
   },
   "evidence_ref": "evidence/D11.json",
-  "evidence_hash": "b65a420b1903d86a1f64693d12bd7fb89bc7e7c8c981b37c8d58521e1bc61026",
-  "timestamp": "2026-12-19T09:45:44.054Z"
+  "evidence_hash": "ad66a12d30bf39f8736e327f639e4ecafa44c7295286fb484b94eb2915ce85f6",
+  "timestamp": "2026-12-19T10:27:31.005Z"
 }

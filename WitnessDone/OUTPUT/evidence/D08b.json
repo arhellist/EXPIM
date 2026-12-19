@@ -27,7 +27,24 @@
       "D07"
     ],
     "conflicts_applied": [],
-    "out_of_produces": [],
+    "out_of_produces": [
+      "README.md",
+      "prisma/seed.ts",
+      "src/app/(app)/integrations/page.tsx",
+      "src/app/(app)/purchases/page.tsx",
+      "src/app/(app)/sales/page.tsx",
+      "src/components/integrations/SyncCards.tsx",
+      "src/components/layout/AppSidebar.tsx",
+      "src/lib/format.ts",
+      "tests/api/dashboard-reports.test.ts",
+      "tests/db/seed-oracles.test.ts",
+      "tests/ui/purchases-sales.test.tsx",
+      "about.txt",
+      "src/app/(app)/expenses/page.tsx",
+      "src/app/api/expenses/route.ts",
+      "src/infrastructure/queries/expenseRows.ts",
+      "src/lib/api/expenses.ts"
+    ],
     "missing_produces": [],
     "produces": [
       "src/app/(app)/inventory/page.tsx",
@@ -52,14 +69,31 @@
     },
     "plan": {
       "ok": true,
-      "base": "HEAD",
+      "base": "7986478b1abacbf534a3e4fb8cbe2cf1e1e5bbae",
       "declared": [
         "src/app/(app)/inventory/page.tsx",
         "src/components/inventory/InventoryTable.tsx",
         "src/lib/api/inventory.ts",
         "tests/ui/inventory.test.tsx"
       ],
-      "touched": [],
+      "touched": [
+        "README.md",
+        "about.txt",
+        "prisma/seed.ts",
+        "src/app/(app)/expenses/page.tsx",
+        "src/app/(app)/integrations/page.tsx",
+        "src/app/(app)/purchases/page.tsx",
+        "src/app/(app)/sales/page.tsx",
+        "src/app/api/expenses/route.ts",
+        "src/components/integrations/SyncCards.tsx",
+        "src/components/layout/AppSidebar.tsx",
+        "src/infrastructure/queries/expenseRows.ts",
+        "src/lib/api/expenses.ts",
+        "src/lib/format.ts",
+        "tests/api/dashboard-reports.test.ts",
+        "tests/db/seed-oracles.test.ts",
+        "tests/ui/purchases-sales.test.tsx"
+      ],
       "missing": [
         "src/app/(app)/inventory/page.tsx",
         "src/components/inventory/InventoryTable.tsx",
@@ -163,9 +197,9 @@
     "issues": []
   },
   "tax_pass": true,
-  "timestamp": "2026-12-18T18:34:32.282Z",
+  "timestamp": "2026-12-19T10:54:05.575Z",
   "code_hash": {
-    "git_head": "7e0b11c29672dddc038d9a755a330260be4bcd1b",
+    "git_head": "7986478b1abacbf534a3e4fb8cbe2cf1e1e5bbae",
     "git_dirty": false,
     "produces": [
       "src/app/(app)/inventory/page.tsx",
@@ -173,8 +207,8 @@
       "src/lib/api/inventory.ts",
       "tests/ui/inventory.test.tsx"
     ],
-    "git_tree": "4e2aa2d0b501ad789ed8bcca3f92b55f737c4632",
+    "git_tree": "e0354f617b401ddfe1266d58918dc16bb32a7fb4",
     "produces_digest": "5104ad85e627cd345053cf01ecbddbdfdd764bd75965bb48ed1b02b80572ced9"
   },
-  "evidence_hash": "669be6339706cb81fe6cc7b4ce28c76f72d3a2a0cd455e7e28bb6b77a8c46904"
+  "evidence_hash": "f33ca31306433f2e136c5932816b022de463ce037e59e2ce12ec5982092644c0"
 }

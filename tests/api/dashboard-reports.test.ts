@@ -7,6 +7,7 @@ import { GET as getProducts } from '@/app/api/products/route';
 import { GET as getOpDetails } from '@/app/api/operations/[type]/[id]/details/route';
 import { GET as getMpReport } from '@/app/api/reports/marketplaces/route';
 import { GET as getProductReport } from '@/app/api/reports/products/route';
+import { GET as getExpenses } from '@/app/api/expenses/route';
 import { prisma } from '@/infrastructure/prisma/client';
 import { recalculateAllProductsFromEpoch } from '@/infrastructure/recalc/recalculateProductFromDate';
 
@@ -121,5 +122,13 @@ describe('dashboard & reports API', () => {
     };
     const ids = body.products.flatMap((p) => p.mappings.map((m) => m.externalProductId));
     expect(ids).toContain('OZON-A-001');
+  });
+
+  it('GET /api/expenses — строки расходов как в about.txt', async () => {
+    const res = await getExpenses();
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { items: Array<{ productName: string; commission: string }> };
+    expect(body.items.some((r) => r.productName === 'Товар А' && Number(r.commission) === 300)).toBe(true);
+    expect(body.items.length).toBeGreaterThanOrEqual(3);
   });
 });

@@ -35,6 +35,14 @@ export async function seedExpim(): Promise<void> {
   const productB = await prisma.product.create({
     data: { sku: 'SKU-B', name: 'Товар Б', unit: 'шт', status: 'ACTIVE' },
   });
+  // Доп. номенклатура для демо форм (без операций — не ломает оракулы §12)
+  await prisma.product.createMany({
+    data: [
+      { sku: 'SKU-C', name: 'Товар В', unit: 'шт', status: 'ACTIVE' },
+      { sku: 'SKU-D', name: 'Товар Г', unit: 'шт', status: 'ACTIVE' },
+      { sku: 'SKU-E', name: 'Товар Д', unit: 'шт', status: 'ACTIVE' },
+    ],
+  });
 
   await prisma.marketplaceProductMapping.createMany({
     data: [

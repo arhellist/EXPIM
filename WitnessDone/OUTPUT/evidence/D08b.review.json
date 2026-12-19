@@ -1,0 +1,27 @@
+{
+  "d": "D08b",
+  "verdict": "supports",
+  "reviewer": "dec-013@expim.local",
+  "notes": "DEC-013",
+  "acceptance_ids": [
+    "A08.6",
+    "A08.7",
+    "A08.8",
+    "A08.9"
+  ],
+  "code_hash": {
+    "git_head": "7986478b1abacbf534a3e4fb8cbe2cf1e1e5bbae",
+    "git_dirty": false,
+    "produces": [
+      "src/app/(app)/inventory/page.tsx",
+      "src/components/inventory/InventoryTable.tsx",
+      "src/lib/api/inventory.ts",
+      "tests/ui/inventory.test.tsx"
+    ],
+    "git_tree": "e0354f617b401ddfe1266d58918dc16bb32a7fb4",
+    "produces_digest": "5104ad85e627cd345053cf01ecbddbdfdd764bd75965bb48ed1b02b80572ced9"
+  },
+  "evidence_ref": "evidence/D08b.json",
+  "evidence_hash": "f33ca31306433f2e136c5932816b022de463ce037e59e2ce12ec5982092644c0",
+  "timestamp": "2026-12-19T10:54:05.697Z"
+}

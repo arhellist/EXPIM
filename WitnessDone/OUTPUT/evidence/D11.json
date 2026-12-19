@@ -31,11 +31,27 @@
       "D01"
     ],
     "conflicts_applied": [],
-    "out_of_produces": [],
+    "out_of_produces": [
+      "prisma/seed.ts",
+      "src/app/(app)/integrations/page.tsx",
+      "src/app/(app)/purchases/page.tsx",
+      "src/app/(app)/sales/page.tsx",
+      "src/components/integrations/SyncCards.tsx",
+      "src/components/layout/AppSidebar.tsx",
+      "src/lib/format.ts",
+      "tests/api/dashboard-reports.test.ts",
+      "tests/db/seed-oracles.test.ts",
+      "tests/ui/purchases-sales.test.tsx",
+      "src/app/(app)/expenses/page.tsx",
+      "src/app/api/expenses/route.ts",
+      "src/infrastructure/queries/expenseRows.ts",
+      "src/lib/api/expenses.ts"
+    ],
     "missing_produces": [],
     "produces": [
       "queries/reports.sql",
       "README.md",
+      "about.txt",
       "src/middleware.ts",
       ".github/workflows/ci.yml",
       "scripts/run-reports-sql.ts",
@@ -61,10 +77,11 @@
     },
     "plan": {
       "ok": true,
-      "base": "HEAD",
+      "base": "7986478b1abacbf534a3e4fb8cbe2cf1e1e5bbae",
       "declared": [
         "queries/reports.sql",
         "README.md",
+        "about.txt",
         "src/middleware.ts",
         ".github/workflows/ci.yml",
         "scripts/run-reports-sql.ts",
@@ -73,10 +90,26 @@
         "tests/platform/auth-middleware.test.ts",
         "tests/platform/reports-sql.test.ts"
       ],
-      "touched": [],
+      "touched": [
+        "README.md",
+        "about.txt",
+        "prisma/seed.ts",
+        "src/app/(app)/expenses/page.tsx",
+        "src/app/(app)/integrations/page.tsx",
+        "src/app/(app)/purchases/page.tsx",
+        "src/app/(app)/sales/page.tsx",
+        "src/app/api/expenses/route.ts",
+        "src/components/integrations/SyncCards.tsx",
+        "src/components/layout/AppSidebar.tsx",
+        "src/infrastructure/queries/expenseRows.ts",
+        "src/lib/api/expenses.ts",
+        "src/lib/format.ts",
+        "tests/api/dashboard-reports.test.ts",
+        "tests/db/seed-oracles.test.ts",
+        "tests/ui/purchases-sales.test.tsx"
+      ],
       "missing": [
         "queries/reports.sql",
-        "README.md",
         "src/middleware.ts",
         ".github/workflows/ci.yml",
         "scripts/run-reports-sql.ts",
@@ -186,17 +219,18 @@
     "ok": true,
     "issues": [],
     "verdict": "supports",
-    "reviewer": "alex@expim.local",
+    "reviewer": "dec-013@expim.local",
     "file": "evidence/D11.review.json"
   },
   "tax_pass": true,
-  "timestamp": "2026-12-19T09:48:05.883Z",
+  "timestamp": "2026-12-19T10:31:44.823Z",
   "code_hash": {
-    "git_head": "0fd234e14d676a240aa52e7a3bbb920bcef7cfa5",
-    "git_dirty": false,
+    "git_head": "7986478b1abacbf534a3e4fb8cbe2cf1e1e5bbae",
+    "git_dirty": true,
     "produces": [
       ".github/workflows/ci.yml",
       "README.md",
+      "about.txt",
       "queries/reports.sql",
       "scripts/run-reports-sql.ts",
       "scripts/runtime-down.sh",
@@ -205,8 +239,8 @@
       "tests/platform/auth-middleware.test.ts",
       "tests/platform/reports-sql.test.ts"
     ],
-    "git_tree": "f63e638a82ddf275121a7074ee931ab504b0c662",
-    "produces_digest": "0d61127fc3b55a0449d470ea93582714a297d6d12670d0a268585fcc4bf2bc8e"
+    "git_tree": "e0354f617b401ddfe1266d58918dc16bb32a7fb4",
+    "produces_digest": "cf968d9a93c66da993cbcde2dd29bb627f7b11691e2a8753368355c14c729bba"
   },
-  "evidence_hash": "a839626c8a97fd42f679442e4529f6159267838c1e0f1aee99d3a73eb91a42ef"
+  "evidence_hash": "4e15ff8db63713083daa9d542bc91e1615b586be22b0140335d56106d754b6d8"
 }

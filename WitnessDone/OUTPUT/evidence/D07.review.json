@@ -1,0 +1,45 @@
+{
+  "d": "D07",
+  "verdict": "supports",
+  "reviewer": "dec-013@expim.local",
+  "notes": "DEC-013",
+  "acceptance_ids": [
+    "A07.1",
+    "A07.2",
+    "A07.3",
+    "A07.4",
+    "A07.5"
+  ],
+  "code_hash": {
+    "git_head": "7986478b1abacbf534a3e4fb8cbe2cf1e1e5bbae",
+    "git_dirty": true,
+    "produces": [
+      "package-lock.json",
+      "package.json",
+      "src/app/(app)/expenses/page.tsx",
+      "src/app/(app)/integrations/page.tsx",
+      "src/app/(app)/inventory/page.tsx",
+      "src/app/(app)/layout.tsx",
+      "src/app/(app)/page.tsx",
+      "src/app/(app)/purchases/page.tsx",
+      "src/app/(app)/reports/page.tsx",
+      "src/app/(app)/returns/page.tsx",
+      "src/app/(app)/sales/page.tsx",
+      "src/app/globals.css",
+      "src/app/layout.tsx",
+      "src/components/layout/AppSidebar.tsx",
+      "src/components/layout/AppTopbar.tsx",
+      "src/components/layout/FiltersProvider.tsx",
+      "src/components/layout/StubSection.tsx",
+      "src/lib/format.ts",
+      "tailwind.config.ts",
+      "tests/ui/shell.test.tsx",
+      "vitest.config.ts"
+    ],
+    "git_tree": "e0354f617b401ddfe1266d58918dc16bb32a7fb4",
+    "produces_digest": "f99c63fce4126652a657081e57ad2aaf17e0082252ee82cf427523840136c244"
+  },
+  "evidence_ref": "evidence/D07.json",
+  "evidence_hash": "5ecf6defb482c5c633ab68c437c4b503e9dd399850b18bb818af8d1a1a9faf64",
+  "timestamp": "2026-12-19T10:35:56.493Z"
+}
