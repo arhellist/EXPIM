@@ -190,9 +190,9 @@
     "file": "evidence/D11.review.json"
   },
   "tax_pass": true,
-  "timestamp": "2026-12-19T09:24:24.717Z",
+  "timestamp": "2026-12-19T09:48:05.883Z",
   "code_hash": {
-    "git_head": "ed685eeb516ede2a4620765387065b09d2466180",
+    "git_head": "0fd234e14d676a240aa52e7a3bbb920bcef7cfa5",
     "git_dirty": false,
     "produces": [
       ".github/workflows/ci.yml",
@@ -205,8 +205,8 @@
       "tests/platform/auth-middleware.test.ts",
       "tests/platform/reports-sql.test.ts"
     ],
-    "git_tree": "472f2fc5e89a9c7101313a217ea474428f889b34",
-    "produces_digest": "49124627ba87aeb6518cf4c12a0c79738e6fd495a3d499ffbfe3289e9ac4a3e0"
+    "git_tree": "f63e638a82ddf275121a7074ee931ab504b0c662",
+    "produces_digest": "0d61127fc3b55a0449d470ea93582714a297d6d12670d0a268585fcc4bf2bc8e"
   },
-  "evidence_hash": "b1f7461c76ae3d2111c6a8e95f134894f2ed77225e70f18c82834dfa9dbe7bd1"
+  "evidence_hash": "a839626c8a97fd42f679442e4529f6159267838c1e0f1aee99d3a73eb91a42ef"
 }

@@ -2,7 +2,7 @@
   "d": "D11",
   "verdict": "supports",
   "reviewer": "alex@expim.local",
-  "notes": "",
+  "notes": "README deploy docs HEAD",
   "acceptance_ids": [
     "A11.1",
     "A11.2",
@@ -13,7 +13,7 @@
     "A11.7"
   ],
   "code_hash": {
-    "git_head": "ed685eeb516ede2a4620765387065b09d2466180",
+    "git_head": "0fd234e14d676a240aa52e7a3bbb920bcef7cfa5",
     "git_dirty": false,
     "produces": [
       ".github/workflows/ci.yml",
@@ -26,10 +26,10 @@
       "tests/platform/auth-middleware.test.ts",
       "tests/platform/reports-sql.test.ts"
     ],
-    "git_tree": "472f2fc5e89a9c7101313a217ea474428f889b34",
-    "produces_digest": "49124627ba87aeb6518cf4c12a0c79738e6fd495a3d499ffbfe3289e9ac4a3e0"
+    "git_tree": "f63e638a82ddf275121a7074ee931ab504b0c662",
+    "produces_digest": "0d61127fc3b55a0449d470ea93582714a297d6d12670d0a268585fcc4bf2bc8e"
   },
   "evidence_ref": "evidence/D11.json",
-  "evidence_hash": "ddec779585dc1e7174adefd627b3ca67d6c857b91cdc1fee04f849f2b0f2e4ac",
-  "timestamp": "2026-12-19T09:22:12.231Z"
+  "evidence_hash": "b65a420b1903d86a1f64693d12bd7fb89bc7e7c8c981b37c8d58521e1bc61026",
+  "timestamp": "2026-12-19T09:45:44.054Z"
 }
