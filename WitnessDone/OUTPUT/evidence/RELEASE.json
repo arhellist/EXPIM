@@ -2,16 +2,8 @@
   "d": null,
   "gate": "pre_release",
   "mode": "full",
-  "tax_pass": false,
-  "issues": [
-    "done D01: акт изменён в рабочем дереве после коммита (WitnessDone/OUTPUT/evidence/D01.json) — верни коммит или пересоздай акт",
-    "done D02: акт изменён в рабочем дереве после коммита (WitnessDone/OUTPUT/evidence/D02.json) — верни коммит или пересоздай акт",
-    "done D06: акт изменён в рабочем дереве после коммита (WitnessDone/OUTPUT/evidence/D06.json) — верни коммит или пересоздай акт",
-    "done D07: акт изменён в рабочем дереве после коммита (WitnessDone/OUTPUT/evidence/D07.json) — верни коммит или пересоздай акт",
-    "done D08: code_hash.produces_digest не совпадает: PRODUCES изменены после приёмки",
-    "done D10: code_hash.produces_digest не совпадает: PRODUCES изменены после приёмки",
-    "done D11: акт изменён в рабочем дереве после коммита (WitnessDone/OUTPUT/evidence/D11.json) — верни коммит или пересоздай акт"
-  ],
+  "tax_pass": true,
+  "issues": [],
   "smoke": {
     "required": true,
     "ok": true,
@@ -236,12 +228,12 @@
     },
     "note": "статистическая оценка, а не замена tax_pass: веса перераспределены по компонентам с непустым знаменателем"
   },
-  "timestamp": "2026-12-19T10:55:57.153Z",
+  "timestamp": "2026-12-19T12:39:22.841Z",
   "code_hash": {
-    "git_head": "7986478b1abacbf534a3e4fb8cbe2cf1e1e5bbae",
+    "git_head": "1186089fbddb1871e463a65619f3acca9003c326",
     "git_dirty": null,
     "produces": [],
-    "git_tree": "e0354f617b401ddfe1266d58918dc16bb32a7fb4"
+    "git_tree": "cb1a9370d393f027c382cb0273f1636df6c6dd6b"
   },
-  "evidence_hash": "956ee4a971911921e169f995f9b5b0256af3467efcd56651e91800ba815248e4"
+  "evidence_hash": "8ed96e8c443316142b462c9ce2198fe11f483133f1c35b6f18f0631808533a42"
 }

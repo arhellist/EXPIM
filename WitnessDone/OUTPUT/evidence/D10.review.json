@@ -17,8 +17,8 @@
     "A10.9"
   ],
   "code_hash": {
-    "git_head": "355f368e308facb521c886d92a79abcee477a959",
-    "git_dirty": false,
+    "git_head": "7986478b1abacbf534a3e4fb8cbe2cf1e1e5bbae",
+    "git_dirty": true,
     "produces": [
       "src/app/(app)/integrations/page.tsx",
       "src/app/api/integrations/[marketplace]/sync/route.ts",
@@ -31,10 +31,10 @@
       "tests/api/integrations-sync.test.ts",
       "tests/ui/integrations.test.tsx"
     ],
-    "git_tree": "ad0f445c1477d6873e21534d90c2874ed8ce2381",
-    "produces_digest": "01c87b0bb1344e933ed37fd45d1e3d9c62638f5064aada12bf5ff19aed7e6d78"
+    "git_tree": "e0354f617b401ddfe1266d58918dc16bb32a7fb4",
+    "produces_digest": "6ab5c7ec6a99ac6ee9c772d9f06cb6453897db06d8609b6023b45966cce5683d"
   },
   "evidence_ref": "evidence/D10.json",
-  "evidence_hash": "c025908aef537b420191aa67c896e79501d2398b602919ecfb17604aacf7b6c2",
-  "timestamp": "2026-12-19T10:35:57.270Z"
+  "evidence_hash": "86fc48d9d62b7213692d5adf500ede6a178d2acfecd9b3ddba2c405febf7f35a",
+  "timestamp": "2026-12-19T12:39:22.058Z"
 }
