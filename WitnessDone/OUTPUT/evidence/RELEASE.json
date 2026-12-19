@@ -2,8 +2,11 @@
   "d": null,
   "gate": "pre_release",
   "mode": "full",
-  "tax_pass": true,
-  "issues": [],
+  "tax_pass": false,
+  "issues": [
+    "done D01: акт изменён в рабочем дереве после коммита (WitnessDone/OUTPUT/evidence/D01.json) — верни коммит или пересоздай акт",
+    "done D11: акт изменён в рабочем дереве после коммита (WitnessDone/OUTPUT/evidence/D11.json) — верни коммит или пересоздай акт"
+  ],
   "smoke": {
     "required": true,
     "ok": true,
@@ -228,12 +231,12 @@
     },
     "note": "статистическая оценка, а не замена tax_pass: веса перераспределены по компонентам с непустым знаменателем"
   },
-  "timestamp": "2026-12-19T09:18:57.216Z",
+  "timestamp": "2026-12-19T09:29:06.695Z",
   "code_hash": {
-    "git_head": "b1321e1aa6f65f856b4dcf3b0c9944750c8b0488",
+    "git_head": "ed685eeb516ede2a4620765387065b09d2466180",
     "git_dirty": null,
     "produces": [],
-    "git_tree": "56a3511cbe535ff6e9170c302041b33d07c28d31"
+    "git_tree": "472f2fc5e89a9c7101313a217ea474428f889b34"
   },
-  "evidence_hash": "c3590ef7ee738aa598b1a3ed0789619f4011bb46f1a5d9077e969ba7667e057a"
+  "evidence_hash": "722041b48da9c6df6ce7448b753cbc92192c6af1b66b1098f8dc1a6d9cbdec01"
 }

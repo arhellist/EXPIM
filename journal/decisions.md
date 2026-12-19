@@ -21,5 +21,4 @@
 | DEC-008 | BOOKKEEPING sp-tools; sp review для сплит-id | 2026-12-18 | принято | 20261218-2200-prodolzhay |
 | DEC-009 | depends_done для сплитов Dxxa/b | 2026-12-18 | принято | 20261218-2200-prodolzhay |
 | DEC-010 | Сводные акты и pre_release | 2026-12-18 | принято | 20261218-2320-prodolzhay |
-| DEC-011 | Веха brownfield: релизный контур закрыт | 2026-12-19 | принято | 20261219-1319-prodolzhay |
-| DEC-012 | DEC-011: веха brownfield — 11/11 D, pre_release/evidence-sync/baseline зелёны… | 2026-12-19 | принято | — |
+| DEC-012 | Веха brownfield: релизный контур закрыт | 2026-12-19 | принято | 20261219-1319-prodolzhay |
