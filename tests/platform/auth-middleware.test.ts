@@ -7,6 +7,15 @@ function req(url: string, headers?: Record<string, string>) {
 }
 
 describe('API auth middleware', () => {
+  it('health — без токена в production', () => {
+    const decision = evaluateApiAuth(req('http://localhost/api/health'), {
+      NODE_ENV: 'production',
+      INTERNAL_API_TOKEN: 'secret',
+      SKIP_API_AUTH: 'false',
+    });
+    expect(decision.ok).toBe(true);
+  });
+
   it('A11.2 — без токена в prod-like → 401', () => {
     // @acceptance A11.2
     const decision = evaluateApiAuth(req('http://localhost/api/dashboard'), {

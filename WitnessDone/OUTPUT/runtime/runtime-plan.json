@@ -1,6 +1,12 @@
 {
   "version": 1,
-  "stack": ["node", "typescript", "nextjs", "postgres", "prisma"],
+  "stack": [
+    "node",
+    "typescript",
+    "nextjs",
+    "postgres",
+    "prisma"
+  ],
   "up": [
     {
       "id": "db",
@@ -13,27 +19,427 @@
     },
     {
       "id": "app",
-      "cmd": "npm run dev",
+      "cmd": "bash scripts/runtime-up-app.sh",
       "ready": {
         "type": "http",
-        "url": "http://localhost:3000/api/health",
+        "url": "http://localhost:3010/api/health",
         "expect": 200,
         "timeout_s": 120
       }
     }
   ],
-  "seed": [{ "id": "expim-seed", "cmd": "npm run seed", "idempotent": true }],
-  "down": [{ "cmd": "docker compose down" }],
+  "seed": [
+    {
+      "id": "expim-migrate",
+      "cmd": "npm run db:migrate",
+      "idempotent": true
+    },
+    {
+      "id": "expim-seed",
+      "cmd": "npm run seed",
+      "idempotent": true
+    }
+  ],
+  "down": [
+    {
+      "cmd": "bash scripts/runtime-down.sh"
+    }
+  ],
   "verify": [
     {
+      "acceptance": "A01.1",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A01.2",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A01.3",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A01.4",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A01.5",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A02.1",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A02.2",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A02.3",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A02.4",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A02.5",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A02.6",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A02.7",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
       "acceptance": "A03.1",
-      "na": "после D03: vitest tests/fifo.test.ts",
-      "reason": "runtime gate до реализации кода продукта"
+      "cmd": "NODE_ENV=test npm test -- tests/fifo.test.ts -t \"A03.1\"",
+      "expect_exit": 0
+    },
+    {
+      "acceptance": "A03.2",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A03.3",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A03.4",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A03.5",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A03.6",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A03.7",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A04.1",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A04.2",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A04.3",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A04.4",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A04.5",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A04.6",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A05.1",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A05.2",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A05.3",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A05.4",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A05.5",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A05.6",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A05.7",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
     },
     {
       "acceptance": "A06.1",
-      "na": "после D06: GET /api/dashboard на seed",
-      "reason": "runtime gate до реализации API"
+      "cmd": "curl -sf 'http://127.0.0.1:3010/api/dashboard?from=2025-12-01&to=2025-12-07' | node -e \"JSON.parse(require('fs').readFileSync(0,'utf8'));\"",
+      "expect_exit": 0
+    },
+    {
+      "acceptance": "A06.2",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A06.3",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A06.4",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A06.5",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A06.6",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A06.7",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A06.8",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A07.1",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A07.2",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A07.3",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A07.4",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A07.5",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A08.1",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A08.2",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A08.3",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A08.4",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A08.5",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A08.6",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A08.7",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A08.8",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A08.9",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A09.1",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A09.2",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A09.3",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A09.4",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A09.5",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A09.6",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A09.7",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A10.1",
+      "cmd": "curl -sf -X POST 'http://127.0.0.1:3010/api/integrations/ozon/sync' -H 'Content-Type: application/json'",
+      "expect_exit": 0
+    },
+    {
+      "acceptance": "A10.2",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A10.3",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A10.4",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A10.5",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A10.6",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A10.7",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A10.8",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A10.9",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A10.10",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A10.11",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A11.1",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A11.2",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A11.3",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A11.4",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A11.5",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A11.6",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
+    },
+    {
+      "acceptance": "A11.7",
+      "na": "pre_ci vitest/UI; runtime smoke — контур 3",
+      "reason": "brownfield EXPIM: полная фраза закрыта pre_ci, рантайм — выборочные API/e2e"
     }
   ]
 }

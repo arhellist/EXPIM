@@ -80,6 +80,8 @@ GATE: none
 - src/middleware.ts
 - .github/workflows/ci.yml
 - scripts/run-reports-sql.ts — dev helper execute SQL
+- scripts/runtime-up-app.sh — подъём dev для `--gate runtime`
+- scripts/runtime-down.sh — teardown runtime-контура
 
 Тесты:
 

@@ -11,6 +11,7 @@ function unauthorized(message: string): NextResponse {
 export function evaluateApiAuth(request: NextRequest, env: NodeJS.ProcessEnv = process.env): AuthDecision {
   const { pathname } = request.nextUrl;
   if (!pathname.startsWith('/api/')) return { ok: true };
+  if (pathname === '/api/health') return { ok: true };
 
   const skip =
     env.NODE_ENV === 'development' &&

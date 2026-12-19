@@ -17,6 +17,7 @@
 | DEC-004 | change id sales-returns-p1: UC11 возвраты | 2026-12-18 | принято | 20261218-1951-prodolzhay |
 | DEC-005 | change id release-hygiene: progress.md, DEC-001/002, GET /api/health | 2026-12-18 | принято | 20261218-2004-prodolzhay |
 | DEC-006 | evidence-reseal-pre-release | 2026-12-18 | принято | 20261218-2008-prodolzhay |
-| DEC-007 | DEC-007: BOOKKEEPING += WitnessDone/OUTPUT/ для FACTORY_PATH в PROJECT_ROOT (… | 2026-12-18 | принято | — |
-| DEC-008 | DEC-008: BOOKKEEPING += WitnessDone/SEED/sp-tools/ при FACTORY_PATH в корне; … | 2026-12-18 | принято | — |
-| DEC-009 | DEC-009: checkDepsDone — сплит Dxxa/b удовлетворён, если в progress done роди… | 2026-12-18 | принято | — |
+| DEC-007 | BOOKKEEPING += WitnessDone/OUTPUT/ | 2026-12-18 | принято | 20261218-2200-prodolzhay |
+| DEC-008 | BOOKKEEPING sp-tools; sp review для сплит-id | 2026-12-18 | принято | 20261218-2200-prodolzhay |
+| DEC-009 | depends_done для сплитов Dxxa/b | 2026-12-18 | принято | 20261218-2200-prodolzhay |
+| DEC-010 | DEC-010: сводные акты D08/D10 — commands_skipped=false при полном pre_ci спли… | 2026-12-18 | принято | — |
