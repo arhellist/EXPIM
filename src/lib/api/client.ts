@@ -21,8 +21,15 @@ export class ApiError extends Error {
   }
 }
 
+/** Префикс для демо на https://arhellist.ru/EXPIM (NEXT_PUBLIC_BASE_PATH). */
+export function apiPath(path: string): string {
+  if (/^https?:\/\//i.test(path)) return path;
+  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+  return `${base}${path.startsWith('/') ? path : `/${path}`}`;
+}
+
 export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(path, {
+  const res = await fetch(apiPath(path), {
     ...init,
     headers: {
       'Content-Type': 'application/json',

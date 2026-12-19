@@ -1,6 +1,8 @@
 import { listIntegrationJobs } from '@/infrastructure/marketplace/syncMarketplace';
 import { errorResponse } from '@/lib/api/errors';
 
+export const dynamic = 'force-dynamic';
+
 function serializeJob(job: Awaited<ReturnType<typeof listIntegrationJobs>>['jobs'][number]) {
   return {
     id: job.id,

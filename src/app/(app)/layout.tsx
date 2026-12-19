@@ -27,7 +27,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
         <FiltersProvider>
           <AmbientBackground />
           <div
-            className="app-shell expim-app min-h-screen"
+            className="app-shell expim-app"
             data-mobile-open={mobileOpen}
             data-testid="app-shell"
           >

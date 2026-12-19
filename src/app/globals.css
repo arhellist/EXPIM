@@ -33,13 +33,19 @@ body {
 
 .app-shell {
   display: grid;
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
   grid-template-columns: var(--sidebar-width) 1fr;
 }
 
 @media (max-width: 768px) {
   .app-shell {
     grid-template-columns: 1fr;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: visible;
   }
   .app-shell[data-mobile-open='true'] .app-sidebar {
     transform: translateX(0);
@@ -48,7 +54,18 @@ body {
 
 .app-sidebar {
   width: var(--sidebar-width);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
   transition: transform 0.2s ease;
+}
+
+@media (min-width: 769px) {
+  .app-sidebar {
+    position: sticky;
+    top: 0;
+    align-self: start;
+  }
 }
 
 @media (max-width: 768px) {
@@ -56,6 +73,7 @@ body {
     position: fixed;
     inset: 0 auto 0 0;
     z-index: 40;
+    height: 100%;
     transform: translateX(-100%);
   }
 }

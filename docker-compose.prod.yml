@@ -1,0 +1,21 @@
+# PostgreSQL для демо EXPIM на VPS (только localhost).
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: expim
+      POSTGRES_PASSWORD: ${EXPIM_POSTGRES_PASSWORD:-expim}
+      POSTGRES_DB: expim
+    ports:
+      - '127.0.0.1:5434:5432'
+    volumes:
+      - expim_prod_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U expim -d expim']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  expim_prod_pg:
