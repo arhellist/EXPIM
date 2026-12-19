@@ -18,8 +18,8 @@
     },
     {
       "domain": "platform",
-      "requirements": 3,
-      "scenarios": 6
+      "requirements": 4,
+      "scenarios": 8
     },
     {
       "domain": "reporting",
@@ -29,13 +29,13 @@
   ],
   "issues": [],
   "tax_pass": true,
-  "timestamp": "2026-12-18T16:04:20.881Z",
+  "timestamp": "2026-12-19T09:18:59.211Z",
   "evidence_name": "BASELINE.json",
   "code_hash": {
-    "git_head": "2f0488cb0fa58be49e686fffda8f4de91019033c",
+    "git_head": "b1321e1aa6f65f856b4dcf3b0c9944750c8b0488",
     "git_dirty": null,
     "produces": [],
-    "git_tree": "4a7307c87246be16a6db2bf2c2de068e8839b9b8"
+    "git_tree": "56a3511cbe535ff6e9170c302041b33d07c28d31"
   },
-  "evidence_hash": "e7541642ac65211c0a93e8e5ceab706b692ebeaedd174a290f4886bdc6269cea"
+  "evidence_hash": "043eaeca9442911a24ac7fcece8179624c96e7da4fc6333b4c6640a8d7a9240e"
 }
