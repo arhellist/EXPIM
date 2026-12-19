@@ -1,6 +1,20 @@
 'use client';
 
-import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
+import {
+  defaultPeriod,
+  loadStoredFilters,
+  normalizePeriod,
+  saveStoredFilters,
+} from '@/lib/period';
 
 export type MarketplaceFilter = 'ALL' | 'OZON' | 'WB';
 
@@ -14,13 +28,48 @@ export type FiltersState = {
 
 const FiltersContext = createContext<FiltersState | null>(null);
 
-const DEFAULT_FROM = '2025-12-01';
-const DEFAULT_TO = '2025-12-07';
+export type FiltersProviderProps = {
+  children: ReactNode;
+  /** Тесты: фиксированный период без чтения localStorage. */
+  initialPeriod?: { from: string; to: string };
+};
 
-export function FiltersProvider({ children }: { children: ReactNode }) {
-  const [marketplace, setMarketplace] = useState<MarketplaceFilter>('ALL');
-  const [periodFrom, setPeriodFrom] = useState(DEFAULT_FROM);
-  const [periodTo, setPeriodTo] = useState(DEFAULT_TO);
+export function FiltersProvider({ children, initialPeriod }: FiltersProviderProps) {
+  const boot = initialPeriod ?? defaultPeriod();
+  const [marketplace, setMarketplaceState] = useState<MarketplaceFilter>('ALL');
+  const [periodFrom, setPeriodFrom] = useState(boot.from);
+  const [periodTo, setPeriodTo] = useState(boot.to);
+  const [ready, setReady] = useState(!!initialPeriod);
+
+  useEffect(() => {
+    if (initialPeriod) {
+      setReady(true);
+      return;
+    }
+    const stored = loadStoredFilters();
+    if (stored) {
+      setMarketplaceState(stored.marketplace);
+      const { from, to } = normalizePeriod(stored.periodFrom, stored.periodTo);
+      setPeriodFrom(from);
+      setPeriodTo(to);
+    }
+    setReady(true);
+  }, [initialPeriod]);
+
+  useEffect(() => {
+    if (!ready || initialPeriod) return;
+    saveStoredFilters({ marketplace, periodFrom, periodTo });
+  }, [ready, initialPeriod, marketplace, periodFrom, periodTo]);
+
+  const setMarketplace = useCallback((value: MarketplaceFilter) => {
+    setMarketplaceState(value);
+  }, []);
+
+  const setPeriod = useCallback((from: string, to: string) => {
+    const { from: f, to: t } = normalizePeriod(from, to);
+    setPeriodFrom(f);
+    setPeriodTo(t);
+  }, []);
 
   const value = useMemo(
     () => ({
@@ -28,12 +77,9 @@ export function FiltersProvider({ children }: { children: ReactNode }) {
       setMarketplace,
       periodFrom,
       periodTo,
-      setPeriod: (from: string, to: string) => {
-        setPeriodFrom(from);
-        setPeriodTo(to);
-      },
+      setPeriod,
     }),
-    [marketplace, periodFrom, periodTo],
+    [marketplace, setMarketplace, periodFrom, periodTo, setPeriod],
   );
 
   return <FiltersContext.Provider value={value}>{children}</FiltersContext.Provider>;

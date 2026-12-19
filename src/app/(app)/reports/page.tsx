@@ -6,6 +6,8 @@ import { useFilters } from '@/components/layout/FiltersProvider';
 import { DetailPanel, type SelectedOperation } from '@/components/shared/DetailPanel';
 import { fetchOperationDetails } from '@/lib/api/operations';
 import { fetchMarketplaceReport, fetchProductReport } from '@/lib/api/reports';
+import { TablePagination } from '@/components/shared/TablePagination';
+import { useTablePage } from '@/hooks/useTablePage';
 import { formatRub } from '@/lib/format';
 
 type Tab = 'products' | 'marketplaces';
@@ -39,7 +41,13 @@ export default function ReportsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-2xl text-white">Отчёты</h1>
+      <div>
+        <h1 className="font-display text-2xl text-white">Отчёты</h1>
+        <p className="mt-1 text-sm text-expim-text-secondary">
+          Сводка за период из шапки. Чтобы увидеть расчёт FIFO по конкретной продаже — дашборд или раздел
+          «Продажи», клик по строке.
+        </p>
+      </div>
       <div className="flex gap-2">
         <button
           type="button"
@@ -62,6 +70,7 @@ export default function ReportsPage() {
         <ReportTable
           testId="reports-products-table"
           loading={productsQ.isLoading}
+          pageResetKey={`products-${periodFrom}-${periodTo}-${marketplace}`}
           headers={['SKU', 'Товар', 'Выручка', 'COGS', 'Расходы', 'Прибыль']}
           rows={(productsQ.data ?? []).map((r) => [
             r.sku,
@@ -76,6 +85,7 @@ export default function ReportsPage() {
         <ReportTable
           testId="reports-marketplaces-table"
           loading={mpQ.isLoading}
+          pageResetKey={`mp-${periodFrom}-${periodTo}`}
           headers={['МП', 'Выручка', 'COGS', 'Расходы', 'Прибыль']}
           rows={(mpQ.data ?? []).map((r) => [
             r.marketplace,
@@ -99,17 +109,23 @@ export default function ReportsPage() {
   );
 }
 
+const METRIC_HEADERS = new Set(['Выручка', 'COGS', 'Расходы', 'Прибыль']);
+
 function ReportTable({
   testId,
   loading,
   headers,
   rows,
+  pageResetKey,
 }: {
   testId: string;
   loading: boolean;
   headers: string[];
   rows: string[][];
+  pageResetKey: string;
 }) {
+  const tablePage = useTablePage(rows, undefined, pageResetKey);
+
   if (loading) return <p className="text-expim-text-secondary">Загрузка отчёта…</p>;
   return (
     <div className="overflow-x-auto rounded-expim border border-expim-border">
@@ -117,17 +133,23 @@ function ReportTable({
         <thead className="sticky top-0 bg-expim-bg1 text-expim-text-secondary">
           <tr>
             {headers.map((h) => (
-              <th key={h} className="px-4 py-2 text-left">
+              <th
+                key={h}
+                className={`px-4 py-2 ${METRIC_HEADERS.has(h) ? 'num-center' : 'text-left'}`}
+              >
                 {h}
               </th>
             ))}
           </tr>
         </thead>
         <tbody>
-          {rows.map((cells, i) => (
+          {tablePage.slice.map((cells, i) => (
             <tr key={i} className="border-t border-expim-border/50">
               {cells.map((c, j) => (
-                <td key={j} className={`px-4 py-2 ${j > 0 && j >= headers.length - 4 ? 'font-mono text-right' : ''}`}>
+                <td
+                  key={j}
+                  className={`px-4 py-2 ${METRIC_HEADERS.has(headers[j] ?? '') ? 'num-center font-mono' : 'text-left'}`}
+                >
                   {c}
                 </td>
               ))}
@@ -135,6 +157,13 @@ function ReportTable({
           ))}
         </tbody>
       </table>
+      <TablePagination
+        page={tablePage.page}
+        totalPages={tablePage.totalPages}
+        totalItems={tablePage.totalItems}
+        pageSize={tablePage.pageSize}
+        onPageChange={tablePage.setPage}
+      />
     </div>
   );
 }

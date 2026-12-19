@@ -7,14 +7,15 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import InventoryPage from '@/app/(app)/inventory/page';
 import { InventoryTable } from '@/components/inventory/InventoryTable';
+import { SEED_CATALOG } from '../../prisma/seedCatalog';
 
 const seedPayload = {
   totalValue: '2800.00',
   products: [
     {
       productId: 'a',
-      sku: 'SKU-A',
-      name: 'Товар А',
+      sku: SEED_CATALOG.products.thermos.sku,
+      name: SEED_CATALOG.products.thermos.name,
       quantityTotal: 1,
       lots: [
         {
@@ -28,8 +29,8 @@ const seedPayload = {
     },
     {
       productId: 'b',
-      sku: 'SKU-B',
-      name: 'Товар Б',
+      sku: SEED_CATALOG.products.spatulas.sku,
+      name: SEED_CATALOG.products.spatulas.name,
       quantityTotal: 3,
       lots: [
         {
@@ -69,8 +70,10 @@ describe('inventory UI', () => {
       }),
     );
     renderPage();
-    await waitFor(() => expect(screen.getByTestId('qty-SKU-A')).toHaveTextContent('1'));
-    expect(screen.getByTestId('qty-SKU-B')).toHaveTextContent('3');
+    await waitFor(() =>
+      expect(screen.getByTestId(`qty-${SEED_CATALOG.products.thermos.sku}`)).toHaveTextContent('1'),
+    );
+    expect(screen.getByTestId(`qty-${SEED_CATALOG.products.spatulas.sku}`)).toHaveTextContent('3');
   });
 
   it('A08.7 — суммарная стоимость 2 800 ₽', async () => {
@@ -92,8 +95,8 @@ describe('inventory UI', () => {
   it('A08.8 — раскрытие партии показывает дату и себестоимость', () => {
     // @acceptance A08.8
     render(<InventoryTable products={seedPayload.products} />);
-    fireEvent.click(screen.getByTestId('inventory-row-SKU-A'));
-    const lots = screen.getByTestId('lots-SKU-A');
+    fireEvent.click(screen.getByTestId(`inventory-row-${SEED_CATALOG.products.thermos.sku}`));
+    const lots = screen.getByTestId(`lots-${SEED_CATALOG.products.thermos.sku}`);
     expect(lots).toHaveTextContent('2025-12-03');
     expect(lots).toHaveTextContent('1 000');
   });

@@ -1,23 +1,17 @@
-import { execSync } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { POST as postSync } from '@/app/api/integrations/[marketplace]/sync/route';
 import { GET as getJobs } from '@/app/api/integrations/jobs/route';
 import { prisma } from '@/infrastructure/prisma/client';
-import { recalculateAllProductsFromEpoch } from '@/infrastructure/recalc/recalculateProductFromDate';
+import { ensureTestDatabase } from '../helpers/ensureTestDatabase';
 
 const root = path.resolve(__dirname, '../..');
 const ozonMockPath = path.join(root, 'mocks/ozon/sync.json');
 let ozonMockBackup: string;
 
 beforeAll(async () => {
-  if (!process.env.DATABASE_URL) {
-    process.env.DATABASE_URL = 'postgresql://expim:expim@localhost:5433/expim?schema=public';
-  }
-  execSync('npx prisma migrate deploy', { cwd: root, stdio: 'inherit' });
-  execSync('npm run seed', { cwd: root, stdio: 'inherit' });
-  await recalculateAllProductsFromEpoch();
+  await ensureTestDatabase();
   ozonMockBackup = await fs.readFile(ozonMockPath, 'utf8');
 });
 
@@ -107,7 +101,7 @@ describe('/api/integrations sync', () => {
           {
             externalSaleId: 'mock-ozon-sync-002',
             soldAt: '2025-12-12T00:00:00+03:00',
-            externalProductId: 'OZON-B-001',
+            externalProductId: '1847291088',
             quantity: 1,
             unitPrice: '1250.00',
           },

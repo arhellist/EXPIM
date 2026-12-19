@@ -1,20 +1,13 @@
-import { execSync } from 'node:child_process';
-import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { GET, POST } from '@/app/api/sales/route';
 import { prisma } from '@/infrastructure/prisma/client';
-import { recalculateAllProductsFromEpoch } from '@/infrastructure/recalc/recalculateProductFromDate';
+import { SEED_CATALOG } from '../../prisma/seedCatalog';
+import { ensureTestDatabase } from '../helpers/ensureTestDatabase';
 
-const root = path.resolve(__dirname, '../..');
 const msk = (ymd: string) => `${ymd}T00:00:00+03:00`;
 
 beforeAll(async () => {
-  if (!process.env.DATABASE_URL) {
-    process.env.DATABASE_URL = 'postgresql://expim:expim@localhost:5433/expim?schema=public';
-  }
-  execSync('npx prisma migrate deploy', { cwd: root, stdio: 'inherit' });
-  execSync('npm run seed', { cwd: root, stdio: 'inherit' });
-  await recalculateAllProductsFromEpoch();
+  await ensureTestDatabase();
 });
 
 afterAll(async () => {
@@ -38,7 +31,7 @@ function getSales() {
 describe('/api/sales', () => {
   it('A05.1 — POST sale с consumptions', async () => {
     // @acceptance A05.1
-    const product = await prisma.product.findUniqueOrThrow({ where: { sku: 'SKU-B' } });
+    const product = await prisma.product.findUniqueOrThrow({ where: { sku: SEED_CATALOG.products.spatulas.sku } });
     const res = await postSale({
       marketplace: 'OZON',
       soldAt: msk('2025-12-15'),
@@ -55,7 +48,7 @@ describe('/api/sales', () => {
 
   it('A05.2 — нехватка остатка → 409', async () => {
     // @acceptance A05.2
-    const product = await prisma.product.findUniqueOrThrow({ where: { sku: 'SKU-B' } });
+    const product = await prisma.product.findUniqueOrThrow({ where: { sku: SEED_CATALOG.products.spatulas.sku } });
     const res = await postSale({
       marketplace: 'WB',
       soldAt: msk('2025-12-16'),
@@ -64,12 +57,12 @@ describe('/api/sales', () => {
     expect(res.status).toBe(409);
     const err = (await res.json()) as { error: { code: string; details: { sku: string } } };
     expect(err.error.code).toBe('INSUFFICIENT_STOCK');
-    expect(err.error.details.sku).toBe('SKU-B');
+    expect(err.error.details.sku).toBe(SEED_CATALOG.products.spatulas.sku);
   });
 
   it('A05.3 — idempotencyKey без дубля sale', async () => {
     // @acceptance A05.3
-    const product = await prisma.product.findUniqueOrThrow({ where: { sku: 'SKU-B' } });
+    const product = await prisma.product.findUniqueOrThrow({ where: { sku: SEED_CATALOG.products.spatulas.sku } });
     const key = 'idem-a05-3';
     const body = {
       marketplace: 'OZON' as const,
@@ -91,7 +84,7 @@ describe('/api/sales', () => {
 
   it('A05.4 — invalid marketplace → 400', async () => {
     // @acceptance A05.4
-    const product = await prisma.product.findUniqueOrThrow({ where: { sku: 'SKU-B' } });
+    const product = await prisma.product.findUniqueOrThrow({ where: { sku: SEED_CATALOG.products.spatulas.sku } });
     const res = await postSale({
       marketplace: 'AMAZON',
       soldAt: msk('2025-12-17'),
@@ -129,7 +122,7 @@ describe('/api/sales', () => {
 
   it('A05.7 — backdated soldAt пересобирает fifo', async () => {
     // @acceptance A05.7
-    const productA = await prisma.product.findUniqueOrThrow({ where: { sku: 'SKU-A' } });
+    const productA = await prisma.product.findUniqueOrThrow({ where: { sku: SEED_CATALOG.products.thermos.sku } });
     const res = await postSale({
       marketplace: 'OZON',
       soldAt: msk('2025-12-04'),

@@ -11,15 +11,18 @@ import ReportsPage from '@/app/(app)/reports/page';
 import { AppTopbar } from '@/components/layout/AppTopbar';
 import { FiltersProvider, useFilters } from '@/components/layout/FiltersProvider';
 import { DetailPanel } from '@/components/shared/DetailPanel';
+import { SEED_CATALOG } from '../../prisma/seedCatalog';
 
 vi.mock('recharts', () => ({
   ResponsiveContainer: ({ children }: { children: ReactNode }) => <div>{children}</div>,
-  LineChart: ({ children }: { children: ReactNode }) => <div data-testid="line-chart">{children}</div>,
+  AreaChart: ({ children }: { children: ReactNode }) => <div data-testid="line-chart">{children}</div>,
+  LineChart: ({ children }: { children: ReactNode }) => <div>{children}</div>,
   BarChart: ({ children }: { children: ReactNode }) => <div>{children}</div>,
   PieChart: ({ children }: { children: ReactNode }) => <div>{children}</div>,
   Pie: () => null,
   Cell: () => null,
   Line: () => null,
+  Area: () => null,
   Bar: () => null,
   XAxis: () => null,
   YAxis: () => null,
@@ -39,12 +42,38 @@ const dashAll = {
     inventoryValue: '2800.00',
   },
   revenueByDay: [{ date: '2025-12-05', revenue: '3000.00' }],
-  topProducts: [{ sku: 'SKU-A', name: 'Товар А', revenue: '4500.00' }],
+  profitByDay: [{ date: '2025-12-05', profit: '1610.00' }],
+  topProducts: [
+    { sku: SEED_CATALOG.products.thermos.sku, name: SEED_CATALOG.products.thermos.name, revenue: '4500.00' },
+  ],
+  topProductsByProfit: [
+    { sku: SEED_CATALOG.products.thermos.sku, name: SEED_CATALOG.products.thermos.name, netProfit: '1100.00' },
+  ],
   expenseStructure: [{ type: 'COMMISSION', amount: '690.00' }],
   marketplaceBreakdown: [
     { marketplace: 'OZON', revenue: '5400.00', cogs: '3000.00', expenses: '990.00', netProfit: '1410.00' },
     { marketplace: 'WB', revenue: '1500.00', cogs: '1000.00', expenses: '300.00', netProfit: '200.00' },
   ],
+  recentSaleLines: [
+    {
+      saleId: 'sale-1',
+      saleItemId: 'si-1',
+      soldAt: '2025-12-05T00:00:00+03:00',
+      marketplace: 'OZON',
+      productName: SEED_CATALOG.products.thermos.name,
+      quantity: 2,
+      revenue: '3000.00',
+      cogs: '1800.00',
+      expenses: '550.00',
+      profit: '650.00',
+    },
+  ],
+  inventorySummary: {
+    totalValue: '2800.00',
+    productCount: 2,
+    unitCount: 4,
+    lines: [{ name: 'A', quantity: 1, value: '1000.00' }],
+  },
 };
 
 const dashOzon = {
@@ -126,30 +155,31 @@ describe('dashboard & reports UI', () => {
         if (u.includes('/api/dashboard')) {
           return Promise.resolve({ ok: true, text: async () => JSON.stringify(dashAll) });
         }
-        if (u.includes('/api/sales')) {
-          return Promise.resolve({
-            ok: true,
-            text: async () =>
-              JSON.stringify({
-                items: [
-                  {
-                    id: 'sale-1',
-                    marketplace: 'OZON',
-                    soldAt: '2025-12-05T00:00:00+03:00',
-                    externalSaleId: 'seed',
-                    items: [],
-                  },
-                ],
-              }),
-          });
-        }
         if (u.includes('/api/operations/sale/sale-1/details')) {
           return Promise.resolve({
             ok: true,
             text: async () =>
               JSON.stringify({
                 type: 'sale',
-                items: [{ fifo: [{ lotId: 'l1', quantity: 2 }], revenue: '3000.00' }],
+                marketplace: 'OZON',
+                soldAt: '2025-12-05T00:00:00+03:00',
+                items: [
+                  {
+                    sku: 'SKU-A',
+                    quantity: 2,
+                    unitPrice: '1500.00',
+                    revenue: '3000.00',
+                    fifo: [
+                      {
+                        quantity: 2,
+                        unitCost: '900.00',
+                        amount: '1800.00',
+                        receivedAt: '2025-12-01T00:00:00+03:00',
+                      },
+                    ],
+                  },
+                ],
+                expenses: [{ type: 'COMMISSION', amount: '550.00' }],
               }),
           });
         }
@@ -160,7 +190,7 @@ describe('dashboard & reports UI', () => {
     await waitFor(() => expect(screen.getAllByTestId('operation-row').length).toBeGreaterThan(0));
     fireEvent.click(screen.getAllByTestId('operation-row')[0]);
     await waitFor(() => {
-      expect(screen.getByTestId('detail-panel-body')).toHaveTextContent('fifo');
+      expect(screen.getByTestId('detail-panel-body')).toHaveTextContent('Выручка');
     });
   });
 
@@ -175,8 +205,22 @@ describe('dashboard & reports UI', () => {
             text: async () =>
               JSON.stringify({
                 rows: [
-                  { sku: 'SKU-A', name: 'Товар А', revenue: '4500.00', cogs: '2800.00', expenses: '600.00', netProfit: '1100.00' },
-                  { sku: 'SKU-B', name: 'Товар Б', revenue: '2400.00', cogs: '1200.00', expenses: '440.00', netProfit: '760.00' },
+                  {
+                    sku: SEED_CATALOG.products.thermos.sku,
+                    name: SEED_CATALOG.products.thermos.name,
+                    revenue: '4500.00',
+                    cogs: '2800.00',
+                    expenses: '600.00',
+                    netProfit: '1100.00',
+                  },
+                  {
+                    sku: SEED_CATALOG.products.spatulas.sku,
+                    name: SEED_CATALOG.products.spatulas.name,
+                    revenue: '2400.00',
+                    cogs: '1200.00',
+                    expenses: '440.00',
+                    netProfit: '760.00',
+                  },
                 ],
               }),
           });
@@ -185,8 +229,14 @@ describe('dashboard & reports UI', () => {
       }),
     );
     render(wrap(<ReportsPage />));
-    await waitFor(() => expect(screen.getByTestId('reports-products-table')).toHaveTextContent('SKU-A'));
-    expect(screen.getByTestId('reports-products-table')).toHaveTextContent('SKU-B');
+    await waitFor(() =>
+      expect(screen.getByTestId('reports-products-table')).toHaveTextContent(
+        SEED_CATALOG.products.thermos.sku,
+      ),
+    );
+    expect(screen.getByTestId('reports-products-table')).toHaveTextContent(
+      SEED_CATALOG.products.spatulas.sku,
+    );
   });
 
   it('A09.5 — смена периода перезапрашивает dashboard', async () => {

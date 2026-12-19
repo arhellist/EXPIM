@@ -15,8 +15,13 @@ export type SaleDto = {
 };
 
 export async function listSales(): Promise<SaleDto[]> {
-  const res = await apiFetch<{ items: SaleDto[] }>('/api/sales');
-  return res.items;
+  const all: SaleDto[] = [];
+  for (let page = 1; page <= 200; page++) {
+    const res = await apiFetch<{ items: SaleDto[] }>(`/api/sales?page=${page}`);
+    all.push(...res.items);
+    if (res.items.length < 20) break;
+  }
+  return all;
 }
 
 export type CreateSaleInput = {

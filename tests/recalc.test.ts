@@ -1,23 +1,14 @@
-import { execSync } from 'node:child_process';
-import path from 'node:path';
 import { Prisma } from '@prisma/client';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { prisma } from '@/infrastructure/prisma/client';
-import {
-  recalculateAllProductsFromEpoch,
-  recalculateProductFromDate,
-} from '@/infrastructure/recalc/recalculateProductFromDate';
+import { SEED_CATALOG } from '../prisma/seedCatalog';
+import { recalculateProductFromDate } from '@/infrastructure/recalc/recalculateProductFromDate';
+import { ensureTestDatabase } from './helpers/ensureTestDatabase';
 
-const root = path.resolve(__dirname, '..');
 const msk = (ymd: string) => new Date(`${ymd}T00:00:00+03:00`);
 
 beforeAll(async () => {
-  if (!process.env.DATABASE_URL) {
-    process.env.DATABASE_URL = 'postgresql://expim:expim@localhost:5433/expim?schema=public';
-  }
-  execSync('npx prisma migrate deploy', { cwd: root, stdio: 'inherit' });
-  execSync('npm run seed', { cwd: root, stdio: 'inherit' });
-  await recalculateAllProductsFromEpoch();
+  await ensureTestDatabase();
 });
 
 afterAll(async () => {
@@ -27,7 +18,7 @@ afterAll(async () => {
 describe('recalculateProductFromDate', () => {
   it('A03.6 — backdating без дублей consumptions', async () => {
     // @acceptance A03.6
-    const productA = await prisma.product.findUniqueOrThrow({ where: { sku: 'SKU-A' } });
+    const productA = await prisma.product.findUniqueOrThrow({ where: { sku: SEED_CATALOG.products.thermos.sku } });
     const before = await prisma.fifoConsumption.count({
       where: { saleItem: { productId: productA.id } },
     });

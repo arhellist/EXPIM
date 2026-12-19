@@ -1,6 +1,8 @@
 'use client';
 
 import { Fragment, useState } from 'react';
+import { TablePagination } from '@/components/shared/TablePagination';
+import { useTablePage } from '@/hooks/useTablePage';
 import type { InventoryProductDto } from '@/lib/api/inventory';
 import { formatRub } from '@/lib/format';
 
@@ -14,45 +16,57 @@ function productValue(p: InventoryProductDto): number {
 
 export function InventoryTable({ products }: Props) {
   const [expanded, setExpanded] = useState<string | null>(null);
+  const tablePage = useTablePage(products, undefined, products.length);
 
   return (
-    <div className="table-wrap overflow-x-auto rounded-expim border border-expim-border">
-      <table className="w-full min-w-[720px] text-left text-sm">
-        <thead className="sticky top-0 z-10 border-b border-expim-border bg-expim-bg1 text-expim-text-secondary">
-          <tr>
-            <th className="px-4 py-3" />
-            <th className="px-4 py-3">Товар</th>
-            <th className="px-4 py-3">SKU</th>
-            <th className="px-4 py-3 text-right">Остаток, шт</th>
-            <th className="px-4 py-3 text-right font-mono">Стоимость</th>
-          </tr>
-        </thead>
-        <tbody data-testid="inventory-table">
-          {products.map((p) => {
-            const isOpen = expanded === p.productId;
-            const value = productValue(p);
-            return (
-              <Fragment key={p.productId}>
-                <tr
-                  className="cursor-pointer border-b border-expim-border/60 hover:bg-white/5"
-                  data-testid={`inventory-row-${p.sku}`}
-                  onClick={() => setExpanded(isOpen ? null : p.productId)}
-                >
-                  <td className="px-4 py-3 text-expim-cyan">{isOpen ? '▼' : '▶'}</td>
-                  <td className="px-4 py-3">{p.name}</td>
-                  <td className="px-4 py-3 font-mono text-xs">{p.sku}</td>
-                  <td className="px-4 py-3 text-right font-mono" data-testid={`qty-${p.sku}`}>
-                    {p.quantityTotal}
-                  </td>
-                  <td className="num px-4 py-3 text-right font-mono">{formatRub(value)}</td>
-                </tr>
+    <div className="card">
+      <div className="card-header">
+        <div className="card-title">
+          <span className="dot-accent" />
+          Остатки по товарам
+        </div>
+      </div>
+      <div className="table-wrap">
+        <table className="min-w-[720px]">
+          <thead>
+            <tr>
+              <th className="w-10" />
+              <th>Товар</th>
+              <th className="num-center">SKU</th>
+              <th className="num-center">Остаток, шт</th>
+              <th className="num-center">Стоимость</th>
+            </tr>
+          </thead>
+          <tbody data-testid="inventory-table">
+            {tablePage.slice.map((p) => {
+              const isOpen = expanded === p.productId;
+              const value = productValue(p);
+              const canExpand = p.quantityTotal > 0;
+              return (
+                <Fragment key={p.productId}>
+                  <tr
+                    className={canExpand ? 'cursor-pointer' : undefined}
+                    data-testid={`inventory-row-${p.sku}`}
+                    onClick={() => {
+                      if (!canExpand) return;
+                      setExpanded(isOpen ? null : p.productId);
+                    }}
+                  >
+                    <td className="num">{canExpand ? (isOpen ? '▼' : '▶') : ''}</td>
+                    <td>{p.name}</td>
+                    <td className="num-center font-mono strong">{p.sku}</td>
+                    <td className="num-center font-mono strong" data-testid={`qty-${p.sku}`}>
+                      {p.quantityTotal}
+                    </td>
+                    <td className="num-center font-mono strong">{formatRub(value)}</td>
+                  </tr>
                 {isOpen ? (
                   <tr data-testid={`lots-${p.sku}`}>
                     <td colSpan={5} className="bg-black/20 px-6 py-3">
                       <table className="w-full text-xs text-expim-text-secondary">
                         <thead>
                           <tr>
-                            <th className="py-1 text-left">Партия (FIFO)</th>
+                            <th className="py-1 text-left">Закупочная партия</th>
                             <th className="py-1 text-left">Дата поступления</th>
                             <th className="py-1 text-right">Остаток</th>
                             <th className="py-1 text-right font-mono">Себестоимость</th>
@@ -75,8 +89,16 @@ export function InventoryTable({ products }: Props) {
               </Fragment>
             );
           })}
-        </tbody>
-      </table>
+          </tbody>
+        </table>
+      </div>
+      <TablePagination
+        page={tablePage.page}
+        totalPages={tablePage.totalPages}
+        totalItems={tablePage.totalItems}
+        pageSize={tablePage.pageSize}
+        onPageChange={tablePage.setPage}
+      />
     </div>
   );
 }

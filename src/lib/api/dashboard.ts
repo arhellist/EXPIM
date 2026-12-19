@@ -10,10 +10,25 @@ export type DashboardKpi = {
   inventoryValue: string;
 };
 
+export type DashboardRecentSaleLine = {
+  saleId: string;
+  saleItemId: string;
+  soldAt: string;
+  marketplace: 'OZON' | 'WB';
+  productName: string;
+  quantity: number;
+  revenue: string;
+  cogs: string;
+  expenses: string;
+  profit: string;
+};
+
 export type DashboardPayload = {
   kpi: DashboardKpi;
   revenueByDay: Array<{ date: string; revenue: string }>;
+  profitByDay: Array<{ date: string; profit: string }>;
   topProducts: Array<{ sku: string; name: string; revenue: string }>;
+  topProductsByProfit: Array<{ sku: string; name: string; netProfit: string }>;
   expenseStructure: Array<{ type: string; amount: string }>;
   marketplaceBreakdown: Array<{
     marketplace: string;
@@ -22,6 +37,13 @@ export type DashboardPayload = {
     expenses: string;
     netProfit: string;
   }>;
+  recentSaleLines: DashboardRecentSaleLine[];
+  inventorySummary: {
+    totalValue: string;
+    productCount: number;
+    unitCount: number;
+    lines: Array<{ name: string; quantity: number; value: string }>;
+  };
 };
 
 export async function fetchDashboard(

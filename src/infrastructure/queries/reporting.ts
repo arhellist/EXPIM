@@ -164,12 +164,153 @@ export async function getDashboardPayload(query: PeriodQuery) {
 
   const mpRows = await getMarketplaceReportRows(query.from, query.to);
 
+  const saleLinesRaw = await prisma.saleItem.findMany({
+    where: { sale: saleWhere(period, query.marketplace) },
+    include: {
+      product: { select: { name: true, sku: true } },
+      fifoConsumptions: { select: { amount: true } },
+      sale: {
+        select: {
+          id: true,
+          marketplace: true,
+          soldAt: true,
+          expenses: { select: { amount: true } },
+          items: { select: { quantity: true, unitPrice: true } },
+        },
+      },
+    },
+    orderBy: { sale: { soldAt: 'desc' } },
+  });
+
+  const profitByDayMap = new Map<string, { revenue: Decimal; profit: Decimal }>();
+  const recentSaleLines: Array<{
+    saleId: string;
+    saleItemId: string;
+    soldAt: string;
+    marketplace: Marketplace;
+    productName: string;
+    quantity: number;
+    revenue: string;
+    cogs: string;
+    expenses: string;
+    profit: string;
+  }> = [];
+
+  for (const si of saleLinesRaw) {
+    const lineRevenue = money(si.unitPrice.toString()).mul(si.quantity);
+    const cogs = si.fifoConsumptions.reduce(
+      (s, c) => s.plus(money(c.amount.toString())),
+      new Decimal(0),
+    );
+    const saleRevenue = si.sale.items.reduce(
+      (s, row) => s.plus(money(row.unitPrice.toString()).mul(row.quantity)),
+      new Decimal(0),
+    );
+    const saleExpenseTotal = si.sale.expenses.reduce(
+      (s, e) => s.plus(money(e.amount.toString())),
+      new Decimal(0),
+    );
+    const expenseShare = saleRevenue.isZero()
+      ? new Decimal(0)
+      : saleExpenseTotal.mul(lineRevenue).div(saleRevenue);
+    const profit = lineRevenue.minus(cogs).minus(expenseShare);
+    const day = mskDayKey(si.sale.soldAt);
+    const dayRow = profitByDayMap.get(day) ?? { revenue: new Decimal(0), profit: new Decimal(0) };
+    dayRow.revenue = dayRow.revenue.plus(lineRevenue);
+    dayRow.profit = dayRow.profit.plus(profit);
+    profitByDayMap.set(day, dayRow);
+
+    recentSaleLines.push({
+      saleId: si.sale.id,
+      saleItemId: si.id,
+      soldAt: si.sale.soldAt.toISOString(),
+      marketplace: si.sale.marketplace,
+      productName: si.product.name,
+      quantity: si.quantity,
+      revenue: fmt(lineRevenue),
+      cogs: fmt(cogs),
+      expenses: fmt(expenseShare),
+      profit: fmt(profit),
+    });
+  }
+
+  const profitByDay = Array.from(profitByDayMap.entries())
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([date, v]) => ({ date, profit: fmt(v.profit) }));
+
+  const byProductProfit = new Map<string, { sku: string; name: string; netProfit: Decimal }>();
+  for (const si of saleLinesRaw) {
+    const lineRevenue = money(si.unitPrice.toString()).mul(si.quantity);
+    const cogs = si.fifoConsumptions.reduce(
+      (s, c) => s.plus(money(c.amount.toString())),
+      new Decimal(0),
+    );
+    const saleRevenue = si.sale.items.reduce(
+      (s, row) => s.plus(money(row.unitPrice.toString()).mul(row.quantity)),
+      new Decimal(0),
+    );
+    const saleExpenseTotal = si.sale.expenses.reduce(
+      (s, e) => s.plus(money(e.amount.toString())),
+      new Decimal(0),
+    );
+    const expenseShare = saleRevenue.isZero()
+      ? new Decimal(0)
+      : saleExpenseTotal.mul(lineRevenue).div(saleRevenue);
+    const profit = lineRevenue.minus(cogs).minus(expenseShare);
+    const cur = byProductProfit.get(si.product.sku) ?? {
+      sku: si.product.sku,
+      name: si.product.name,
+      netProfit: new Decimal(0),
+    };
+    cur.netProfit = cur.netProfit.plus(profit);
+    byProductProfit.set(si.product.sku, cur);
+  }
+  const topProductsByProfit = Array.from(byProductProfit.values())
+    .sort((a, b) => b.netProfit.comparedTo(a.netProfit))
+    .slice(0, 3)
+    .map((p) => ({ sku: p.sku, name: p.name, netProfit: fmt(p.netProfit) }));
+
+  const invProducts = await prisma.inventoryLot.findMany({
+    where: { quantityRemaining: { gt: 0 } },
+    select: {
+      quantityRemaining: true,
+      unitCost: true,
+      product: { select: { name: true } },
+    },
+  });
+  const invByProduct = new Map<string, { name: string; qty: number; value: Decimal }>();
+  for (const lot of invProducts) {
+    const key = lot.product.name;
+    const cur = invByProduct.get(key) ?? { name: lot.product.name, qty: 0, value: new Decimal(0) };
+    cur.qty += lot.quantityRemaining;
+    cur.value = cur.value.plus(money(lot.unitCost.toString()).mul(lot.quantityRemaining));
+    invByProduct.set(key, cur);
+  }
+  const inventoryLines = Array.from(invByProduct.values())
+    .sort((a, b) => b.value.comparedTo(a.value))
+    .slice(0, 4)
+    .map((r) => ({
+      name: r.name,
+      quantity: r.qty,
+      value: fmt(r.value),
+    }));
+  const inventoryUnits = inventoryLines.reduce((s, r) => s + r.quantity, 0);
+
   return {
     kpi,
     revenueByDay,
+    profitByDay,
     topProducts,
+    topProductsByProfit,
     expenseStructure,
     marketplaceBreakdown: mpRows,
+    recentSaleLines: recentSaleLines.slice(0, 12),
+    inventorySummary: {
+      totalValue: kpi.inventoryValue,
+      productCount: invByProduct.size,
+      unitCount: inventoryUnits,
+      lines: inventoryLines,
+    },
   };
 }
 
@@ -206,6 +347,9 @@ export async function getProductReportRows(fromYmd: string, toYmd: string, marke
     });
     const expenses = money(expAgg._sum.amount?.toString() ?? '0');
     const netProfit = revenue.minus(cogs).minus(expenses);
+    if (revenue.isZero() && cogs.isZero() && expenses.isZero()) {
+      continue;
+    }
     rows.push({
       productId: p.id,
       sku: p.sku,

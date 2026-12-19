@@ -1,24 +1,19 @@
-import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { GET as getMpReport } from '@/app/api/reports/marketplaces/route';
 import { GET as getProductReport } from '@/app/api/reports/products/route';
 import { prisma } from '@/infrastructure/prisma/client';
-import { recalculateAllProductsFromEpoch } from '@/infrastructure/recalc/recalculateProductFromDate';
 import { runReportsSql } from '../../scripts/run-reports-sql';
+import { SEED_CATALOG } from '../../prisma/seedCatalog';
+import { ensureTestDatabase } from '../helpers/ensureTestDatabase';
 
 const root = path.resolve(__dirname, '../..');
 const from = '2025-12-01';
 const to = '2025-12-07';
 
 beforeAll(async () => {
-  if (!process.env.DATABASE_URL) {
-    process.env.DATABASE_URL = 'postgresql://expim:expim@localhost:5433/expim?schema=public';
-  }
-  execSync('npx prisma migrate deploy', { cwd: root, stdio: 'inherit' });
-  execSync('npm run seed', { cwd: root, stdio: 'inherit' });
-  await recalculateAllProductsFromEpoch();
+  await ensureTestDatabase();
 });
 
 afterAll(async () => {
@@ -34,8 +29,8 @@ describe('queries/reports.sql', () => {
     // @acceptance A11.1
     const sql = await runReportsSql(from, to);
     expect(sql.products.length).toBeGreaterThanOrEqual(2);
-    const skuA = sql.products.find((r) => r.sku === 'SKU-A');
-    const skuB = sql.products.find((r) => r.sku === 'SKU-B');
+    const skuA = sql.products.find((r) => r.sku === SEED_CATALOG.products.thermos.sku);
+    const skuB = sql.products.find((r) => r.sku === SEED_CATALOG.products.spatulas.sku);
     expect(skuA).toBeDefined();
     expect(skuB).toBeDefined();
     expect(num(skuA!.margin_percent)).toBeGreaterThan(0);

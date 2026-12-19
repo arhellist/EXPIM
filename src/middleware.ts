@@ -38,7 +38,12 @@ export function evaluateApiAuth(request: NextRequest, env: NodeJS.ProcessEnv = p
 }
 
 export function middleware(request: NextRequest) {
-  const decision = evaluateApiAuth(request);
+  // Явные process.env.* — в Edge иначе объект env пустой (DefinePlugin).
+  const decision = evaluateApiAuth(request, {
+    NODE_ENV: process.env.NODE_ENV,
+    SKIP_API_AUTH: process.env.SKIP_API_AUTH,
+    INTERNAL_API_TOKEN: process.env.INTERNAL_API_TOKEN,
+  });
   if (!decision.ok) return decision.response;
   return NextResponse.next();
 }

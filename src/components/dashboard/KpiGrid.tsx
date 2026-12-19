@@ -4,44 +4,62 @@ import { formatRub } from '@/lib/format';
 const CARDS: Array<{
   key: keyof DashboardKpi;
   label: string;
-  accent: 'cyan' | 'magenta' | 'lime';
-  isPercent?: boolean;
+  variant: 'cyan' | 'magenta' | 'lime' | 'orange';
+  hint?: string;
 }> = [
-  { key: 'revenue', label: 'Выручка', accent: 'cyan' },
-  { key: 'cogs', label: 'COGS', accent: 'magenta' },
-  { key: 'expenses', label: 'Расходы', accent: 'lime' },
-  { key: 'netProfit', label: 'Чистая прибыль', accent: 'cyan' },
-  { key: 'marginPercent', label: 'Маржа', accent: 'magenta', isPercent: true },
-  { key: 'inventoryValue', label: 'Остатки', accent: 'lime' },
+  { key: 'revenue', label: 'Выручка', variant: 'cyan', hint: 'за период' },
+  { key: 'cogs', label: 'COGS', variant: 'magenta', hint: 'Себестоимость реализованного' },
+  { key: 'expenses', label: 'Расходы', variant: 'orange', hint: 'Комиссия · Логистика · Реклама' },
+  { key: 'netProfit', label: 'Чистая прибыль', variant: 'lime' },
 ];
 
-const accentClass = {
-  cyan: 'border-expim-cyan/40 shadow-[0_0_20px_rgba(0,229,255,0.12)]',
-  magenta: 'border-expim-magenta/40 shadow-[0_0_20px_rgba(255,43,214,0.12)]',
-  lime: 'border-expim-lime/40 shadow-[0_0_20px_rgba(200,255,0,0.08)]',
-};
-
 export function KpiGrid({ kpi }: { kpi: DashboardKpi }) {
+  const margin = kpi.marginPercent;
   return (
-    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3" data-testid="kpi-grid">
+    <div className="kpi-grid" data-testid="kpi-grid">
       {CARDS.map((c) => {
         const raw = kpi[c.key];
-        const value = c.isPercent ? `${raw}%` : formatRub(raw);
+        const value =
+          c.key === 'netProfit' ? (
+            <>
+              {formatRub(raw).replace(/\s?₽/, '')}
+              <span className="unit">₽</span>
+            </>
+          ) : (
+            <>
+              {formatRub(raw).replace(/\s?₽/, '')}
+              <span className="unit">₽</span>
+            </>
+          );
         return (
-          <div
-            key={c.key}
-            className={`rounded-expim border bg-expim-card px-4 py-3 backdrop-blur ${accentClass[c.accent]}`}
-            data-testid={`kpi-${c.key}`}
-          >
-            <KpiLabel label={c.label} />
-            <div className="font-mono text-xl text-white">{value}</div>
+          <div key={c.key} className={`kpi ${c.variant}`} data-testid={`kpi-${c.key}`}>
+            <div className="kpi-label">{c.label}</div>
+            <div className="kpi-value">{value}</div>
+            <div className="kpi-delta">
+              {c.key === 'netProfit' ? (
+                <span className="delta-up">Маржинальность {margin}%</span>
+              ) : (
+                c.hint
+              )}
+            </div>
           </div>
         );
       })}
+      <div className="kpi cyan hidden xl:block" data-testid="kpi-inventoryValue">
+        <div className="kpi-label">Остатки</div>
+        <div className="kpi-value">
+          {formatRub(kpi.inventoryValue).replace(/\s?₽/, '')}
+          <span className="unit">₽</span>
+        </div>
+        <div className="kpi-delta">Стоимость на складе</div>
+      </div>
+      <div className="kpi purple hidden xl:block" data-testid="kpi-marginPercent">
+        <div className="kpi-label">Маржа</div>
+        <div className="kpi-value">
+          {margin}
+          <span className="unit">%</span>
+        </div>
+      </div>
     </div>
   );
-}
-
-function KpiLabel({ label }: { label: string }) {
-  return <div className="text-xs text-expim-text-secondary">{label}</div>;
 }

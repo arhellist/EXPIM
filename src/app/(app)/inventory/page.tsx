@@ -13,21 +13,21 @@ export default function InventoryPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-display text-2xl text-white">Остатки</h1>
-        <p className="text-expim-text-secondary">Партии FIFO по данным склада</p>
-      </div>
-
-      <div className="rounded-expim border border-expim-border bg-expim-card px-4 py-3">
-        <span className="text-sm text-expim-text-secondary">Стоимость остатков</span>
-        <div
-          className="font-mono text-2xl text-expim-cyan"
-          data-testid="inventory-total-value"
-        >
-          {isLoading ? '…' : isError ? '—' : formatRub(data?.totalValue ?? '0')}
+      <div className="kpi cyan" data-testid="inventory-total-kpi">
+        <div className="kpi-label">Стоимость остатков</div>
+        <div className="kpi-value" data-testid="inventory-total-value">
+          {isLoading ? (
+            '…'
+          ) : isError ? (
+            '—'
+          ) : (
+            <>
+              {formatRub(data?.totalValue ?? '0').replace(/\s?₽/, '')}
+              <span className="unit">₽</span>
+            </>
+          )}
         </div>
       </div>
-
       {isError ? (
         <div
           className="rounded-expim border border-expim-magenta/40 bg-expim-magenta/10 px-4 py-3 text-sm text-expim-magenta"
@@ -41,7 +41,12 @@ export default function InventoryPage() {
       {isLoading ? (
         <p className="text-expim-text-secondary">Загрузка остатков…</p>
       ) : data ? (
-        <InventoryTable products={data.products} />
+        <>
+          <p className="mb-3 text-sm text-expim-text-secondary">
+            Остаток по FIFO-партиям: раскройте строку товара — видны закупочные лоты и себестоимость единицы.
+          </p>
+          <InventoryTable products={data.products} />
+        </>
       ) : null}
     </div>
   );

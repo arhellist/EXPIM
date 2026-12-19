@@ -1,11 +1,15 @@
 'use client';
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { z } from 'zod';
+import { useFilters } from '@/components/layout/FiltersProvider';
+import { DateInput } from '@/components/shared/DateInput';
 import { ApiError } from '@/lib/api/client';
+import { invalidateAppQueries } from '@/lib/invalidateAppQueries';
 import type { ProductDto } from '@/lib/api/products';
 import { createSale } from '@/lib/api/sales';
+import { periodIncludingDay } from '@/lib/period';
 
 const schema = z.object({
   marketplace: z.enum(['OZON', 'WB']),
@@ -21,8 +25,13 @@ export type SaleFormProps = {
 
 export function SaleForm({ products }: SaleFormProps) {
   const qc = useQueryClient();
+  const { periodFrom, periodTo, setPeriod } = useFilters();
   const [marketplace, setMarketplace] = useState<'OZON' | 'WB'>('OZON');
-  const [soldAt, setSoldAt] = useState('2025-12-08');
+  const [soldAt, setSoldAt] = useState(periodTo);
+
+  useEffect(() => {
+    setSoldAt(periodTo);
+  }, [periodTo]);
   const [productId, setProductId] = useState('');
   const [quantity, setQuantity] = useState('1');
   const [unitPrice, setUnitPrice] = useState('1500');
@@ -30,8 +39,13 @@ export function SaleForm({ products }: SaleFormProps) {
 
   const mutation = useMutation({
     mutationFn: createSale,
-    onSuccess: async () => {
-      await qc.invalidateQueries({ queryKey: ['sales'] });
+    onSuccess: async (sale) => {
+      const day = sale.soldAt.slice(0, 10);
+      const next = periodIncludingDay(periodFrom, periodTo, day);
+      if (next.from !== periodFrom || next.to !== periodTo) {
+        setPeriod(next.from, next.to);
+      }
+      await invalidateAppQueries(qc);
       setStockError(null);
     },
     onError: (err: unknown) => {
@@ -78,18 +92,20 @@ export function SaleForm({ products }: SaleFormProps) {
       : '—';
 
   return (
-    <div className="rounded-expim border border-expim-border bg-expim-card p-4">
-      <h2 className="font-display text-lg text-white">Новая продажа</h2>
-      <p className="mt-1 text-xs text-expim-text-secondary">
-        COGS (preview): рассчитывается на сервере по FIFO при сохранении
-      </p>
-      <div className="mt-4 grid gap-3 md:grid-cols-2">
+    <div className="card">
+      <div className="card-header">
+        <div className="card-title">
+          <span className="dot-accent" />
+          Новая продажа
+        </div>
+      </div>
+      <div className="grid gap-3 md:grid-cols-2">
         <label className="text-sm text-expim-text-secondary">
           Маркетплейс
           <select
             value={marketplace}
             onChange={(e) => setMarketplace(e.target.value as 'OZON' | 'WB')}
-            className="mt-1 w-full rounded-expim-sm border border-expim-border bg-black/30 px-2 py-2"
+            className="select-expim"
           >
             <option value="OZON">Ozon</option>
             <option value="WB">WB</option>
@@ -97,8 +113,7 @@ export function SaleForm({ products }: SaleFormProps) {
         </label>
         <label className="text-sm text-expim-text-secondary">
           Дата продажи
-          <input
-            type="date"
+          <DateInput
             value={soldAt}
             onChange={(e) => setSoldAt(e.target.value)}
             className="mt-1 w-full rounded-expim-sm border border-expim-border bg-black/30 px-2 py-2"
@@ -109,7 +124,7 @@ export function SaleForm({ products }: SaleFormProps) {
           <select
             value={productId}
             onChange={(e) => setProductId(e.target.value)}
-            className="mt-1 w-full rounded-expim-sm border border-expim-border bg-black/30 px-2 py-2"
+            className="select-expim"
           >
             <option value="">—</option>
             {products.map((p) => (

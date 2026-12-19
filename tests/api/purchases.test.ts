@@ -1,20 +1,13 @@
-import { execSync } from 'node:child_process';
-import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { GET, POST } from '@/app/api/purchases/route';
 import { prisma } from '@/infrastructure/prisma/client';
-import { recalculateAllProductsFromEpoch } from '@/infrastructure/recalc/recalculateProductFromDate';
+import { SEED_CATALOG } from '../../prisma/seedCatalog';
+import { ensureTestDatabase } from '../helpers/ensureTestDatabase';
 
-const root = path.resolve(__dirname, '../..');
 const msk = (ymd: string) => `${ymd}T00:00:00+03:00`;
 
 beforeAll(async () => {
-  if (!process.env.DATABASE_URL) {
-    process.env.DATABASE_URL = 'postgresql://expim:expim@localhost:5433/expim?schema=public';
-  }
-  execSync('npx prisma migrate deploy', { cwd: root, stdio: 'inherit' });
-  execSync('npm run seed', { cwd: root, stdio: 'inherit' });
-  await recalculateAllProductsFromEpoch();
+  await ensureTestDatabase();
 });
 
 afterAll(async () => {
@@ -39,7 +32,7 @@ function getPurchases(page?: number) {
 describe('POST /api/purchases', () => {
   it('A04.1 — создаёт лот с qty=2', async () => {
     // @acceptance A04.1
-    const product = await prisma.product.findUniqueOrThrow({ where: { sku: 'SKU-B' } });
+    const product = await prisma.product.findUniqueOrThrow({ where: { sku: SEED_CATALOG.products.spatulas.sku } });
     const res = await postPurchase({
       receivedAt: msk('2025-12-10'),
       documentNumber: 'API-A04-1',
@@ -53,15 +46,20 @@ describe('POST /api/purchases', () => {
 
   it('A04.2 — GET список содержит документ', async () => {
     // @acceptance A04.2
-    const res = await getPurchases();
-    expect(res.status).toBe(200);
-    const data = (await res.json()) as { items: Array<{ documentNumber: string | null }> };
-    expect(data.items.some((r) => r.documentNumber === 'API-A04-1')).toBe(true);
+    let found = false;
+    for (let page = 1; page <= 30 && !found; page++) {
+      const res = await getPurchases(page);
+      expect(res.status).toBe(200);
+      const data = (await res.json()) as { items: Array<{ documentNumber: string | null }> };
+      if (data.items.some((r) => r.documentNumber === 'API-A04-1')) found = true;
+      if (data.items.length === 0) break;
+    }
+    expect(found).toBe(true);
   });
 
   it('A04.3 — quantity 0 → 400', async () => {
     // @acceptance A04.3
-    const product = await prisma.product.findUniqueOrThrow({ where: { sku: 'SKU-B' } });
+    const product = await prisma.product.findUniqueOrThrow({ where: { sku: SEED_CATALOG.products.spatulas.sku } });
     const res = await postPurchase({
       receivedAt: msk('2025-12-11'),
       items: [{ productId: product.id, quantity: 0, unitCost: 100 }],
@@ -84,7 +82,7 @@ describe('POST /api/purchases', () => {
 
   it('A04.5 — backdated receipt пересчитывает FIFO без дублей', async () => {
     // @acceptance A04.5
-    const productA = await prisma.product.findUniqueOrThrow({ where: { sku: 'SKU-A' } });
+    const productA = await prisma.product.findUniqueOrThrow({ where: { sku: SEED_CATALOG.products.thermos.sku } });
     const before = await prisma.fifoConsumption.count({
       where: { saleItem: { productId: productA.id } },
     });
@@ -112,7 +110,7 @@ describe('POST /api/purchases', () => {
 
   it('A04.6 — audit_log PURCHASE_CREATED', async () => {
     // @acceptance A04.6
-    const product = await prisma.product.findUniqueOrThrow({ where: { sku: 'SKU-B' } });
+    const product = await prisma.product.findUniqueOrThrow({ where: { sku: SEED_CATALOG.products.spatulas.sku } });
     const res = await postPurchase({
       receivedAt: msk('2025-12-12'),
       documentNumber: 'API-A04-6-audit',

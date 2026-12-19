@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run",
+    "test:fast": "vitest run --exclude tests/smoke/**",
     "test:e2e": "playwright test",
     "typecheck": "tsc --noEmit",
     "seed": "tsx prisma/seed.ts",

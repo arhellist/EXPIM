@@ -1,6 +1,12 @@
 import { ExpenseType, Marketplace, Prisma, PrismaClient } from '@prisma/client';
+import { SEED_CATALOG } from './seedCatalog';
+import { recalculateAllProductsFromEpoch } from '../src/infrastructure/recalc/recalculateProductFromDate';
+import { seedBulkCatalog, SEED_TARGET_PRODUCT_COUNT } from './seedBulk';
+import { seedDemoActivity } from './seedDemoActivity';
+import { seedRollingWindow } from './seedRollingWindow';
 
 const prisma = new PrismaClient();
+const { products: P, marketplaceIds: MP, documents: DOC, saleRefs: SALE } = SEED_CATALOG;
 
 /** Даты seed в Europe/Moscow (полночь по Москве). */
 function mskDate(ymd: string): Date {
@@ -30,31 +36,37 @@ async function clearDatabase(): Promise<void> {
 
 export async function seedExpim(): Promise<void> {
   const productA = await prisma.product.create({
-    data: { sku: 'SKU-A', name: 'Товар А', unit: 'шт', status: 'ACTIVE' },
+    data: { sku: P.thermos.sku, name: P.thermos.name, unit: P.thermos.unit, status: 'ACTIVE' },
   });
   const productB = await prisma.product.create({
-    data: { sku: 'SKU-B', name: 'Товар Б', unit: 'шт', status: 'ACTIVE' },
+    data: { sku: P.spatulas.sku, name: P.spatulas.name, unit: P.spatulas.unit, status: 'ACTIVE' },
   });
-  // Доп. номенклатура для демо форм (без операций — не ломает оракулы §12)
   await prisma.product.createMany({
     data: [
-      { sku: 'SKU-C', name: 'Товар В', unit: 'шт', status: 'ACTIVE' },
-      { sku: 'SKU-D', name: 'Товар Г', unit: 'шт', status: 'ACTIVE' },
-      { sku: 'SKU-E', name: 'Товар Д', unit: 'шт', status: 'ACTIVE' },
+      { sku: P.usbcCable.sku, name: P.usbcCable.name, unit: P.usbcCable.unit, status: 'ACTIVE' },
+      { sku: P.organizer.sku, name: P.organizer.name, unit: P.organizer.unit, status: 'ACTIVE' },
+      { sku: P.yogaMat.sku, name: P.yogaMat.name, unit: P.yogaMat.unit, status: 'ACTIVE' },
     ],
   });
 
   await prisma.marketplaceProductMapping.createMany({
     data: [
-      { productId: productA.id, marketplace: Marketplace.OZON, externalProductId: 'OZON-A-001' },
-      { productId: productA.id, marketplace: Marketplace.WB, externalProductId: 'WB-A-001' },
-      { productId: productB.id, marketplace: Marketplace.OZON, externalProductId: 'OZON-B-001' },
+      {
+        productId: productA.id,
+        marketplace: Marketplace.OZON,
+        externalProductId: MP.ozonThermos,
+      },
+      { productId: productA.id, marketplace: Marketplace.WB, externalProductId: MP.wbThermos },
+      {
+        productId: productB.id,
+        marketplace: Marketplace.OZON,
+        externalProductId: MP.ozonSpatulas,
+      },
     ],
   });
 
-  // Поступления §12 → лоты 1:1
   const receiptA1 = await prisma.purchaseReceipt.create({
-    data: { receivedAt: mskDate('2025-12-01'), documentNumber: 'PR-A-01' },
+    data: { receivedAt: mskDate('2025-12-01'), documentNumber: DOC.receiptThermos1 },
   });
   const itemA1 = await prisma.purchaseItem.create({
     data: {
@@ -76,7 +88,7 @@ export async function seedExpim(): Promise<void> {
   });
 
   const receiptA2 = await prisma.purchaseReceipt.create({
-    data: { receivedAt: mskDate('2025-12-03'), documentNumber: 'PR-A-02' },
+    data: { receivedAt: mskDate('2025-12-03'), documentNumber: DOC.receiptThermos2 },
   });
   const itemA2 = await prisma.purchaseItem.create({
     data: {
@@ -98,7 +110,7 @@ export async function seedExpim(): Promise<void> {
   });
 
   const receiptB = await prisma.purchaseReceipt.create({
-    data: { receivedAt: mskDate('2025-12-04'), documentNumber: 'PR-B-01' },
+    data: { receivedAt: mskDate('2025-12-04'), documentNumber: DOC.receiptSpatulas },
   });
   const itemB = await prisma.purchaseItem.create({
     data: {
@@ -119,11 +131,45 @@ export async function seedExpim(): Promise<void> {
     },
   });
 
+  const extraCore = await prisma.product.findMany({
+    where: { sku: { in: [P.usbcCable.sku, P.organizer.sku, P.yogaMat.sku] } },
+    orderBy: { sku: 'asc' },
+  });
+  for (let i = 0; i < extraCore.length; i++) {
+    const prod = extraCore[i]!;
+    const qty = 4 + i;
+    const unitCost = money(150 + i * 40);
+    const receipt = await prisma.purchaseReceipt.create({
+      data: {
+        receivedAt: mskDate('2025-11-28'),
+        documentNumber: `ПТ-CORE-${String(i + 1).padStart(2, '0')}`,
+      },
+    });
+    const item = await prisma.purchaseItem.create({
+      data: {
+        receiptId: receipt.id,
+        productId: prod.id,
+        quantity: qty,
+        unitCost,
+      },
+    });
+    await prisma.inventoryLot.create({
+      data: {
+        productId: prod.id,
+        purchaseItemId: item.id,
+        quantityInitial: qty,
+        quantityRemaining: qty,
+        unitCost,
+        receivedAt: mskDate('2025-11-28'),
+      },
+    });
+  }
+
   const saleOzonA = await prisma.sale.create({
     data: {
       marketplace: Marketplace.OZON,
       soldAt: mskDate('2025-12-05'),
-      externalSaleId: 'seed-ozon-a-20251205',
+      externalSaleId: SALE.ozonThermos,
       status: 'COMPLETED',
       items: {
         create: {
@@ -139,7 +185,7 @@ export async function seedExpim(): Promise<void> {
     data: {
       marketplace: Marketplace.WB,
       soldAt: mskDate('2025-12-06'),
-      externalSaleId: 'seed-wb-a-20251206',
+      externalSaleId: SALE.wbThermos,
       status: 'COMPLETED',
       items: {
         create: {
@@ -155,7 +201,7 @@ export async function seedExpim(): Promise<void> {
     data: {
       marketplace: Marketplace.OZON,
       soldAt: mskDate('2025-12-07'),
-      externalSaleId: 'seed-ozon-b-20251207',
+      externalSaleId: SALE.ozonSpatulas,
       status: 'COMPLETED',
       items: {
         create: {
@@ -168,25 +214,89 @@ export async function seedExpim(): Promise<void> {
   });
 
   const expenseRows: Prisma.ExpenseCreateManyInput[] = [
-    // Ozon Товар А — 2025-12-05
-    { type: ExpenseType.COMMISSION, amount: money(300), occurredAt: mskDate('2025-12-05'), marketplace: Marketplace.OZON, productId: productA.id, saleId: saleOzonA.id },
-    { type: ExpenseType.LOGISTICS, amount: money(100), occurredAt: mskDate('2025-12-05'), marketplace: Marketplace.OZON, productId: productA.id, saleId: saleOzonA.id },
-    { type: ExpenseType.ADVERTISING, amount: money(150), occurredAt: mskDate('2025-12-05'), marketplace: Marketplace.OZON, productId: productA.id, saleId: saleOzonA.id },
-    // WB Товар А — 2025-12-06
-    { type: ExpenseType.COMMISSION, amount: money(150), occurredAt: mskDate('2025-12-06'), marketplace: Marketplace.WB, productId: productA.id, saleId: saleWbA.id },
-    { type: ExpenseType.LOGISTICS, amount: money(50), occurredAt: mskDate('2025-12-06'), marketplace: Marketplace.WB, productId: productA.id, saleId: saleWbA.id },
-    { type: ExpenseType.ADVERTISING, amount: money(100), occurredAt: mskDate('2025-12-06'), marketplace: Marketplace.WB, productId: productA.id, saleId: saleWbA.id },
-    // Ozon Товар Б — 2025-12-07
-    { type: ExpenseType.COMMISSION, amount: money(240), occurredAt: mskDate('2025-12-07'), marketplace: Marketplace.OZON, productId: productB.id, saleId: saleOzonB.id },
-    { type: ExpenseType.LOGISTICS, amount: money(120), occurredAt: mskDate('2025-12-07'), marketplace: Marketplace.OZON, productId: productB.id, saleId: saleOzonB.id },
-    { type: ExpenseType.ADVERTISING, amount: money(80), occurredAt: mskDate('2025-12-07'), marketplace: Marketplace.OZON, productId: productB.id, saleId: saleOzonB.id },
+    {
+      type: ExpenseType.COMMISSION,
+      amount: money(300),
+      occurredAt: mskDate('2025-12-05'),
+      marketplace: Marketplace.OZON,
+      productId: productA.id,
+      saleId: saleOzonA.id,
+    },
+    {
+      type: ExpenseType.LOGISTICS,
+      amount: money(100),
+      occurredAt: mskDate('2025-12-05'),
+      marketplace: Marketplace.OZON,
+      productId: productA.id,
+      saleId: saleOzonA.id,
+    },
+    {
+      type: ExpenseType.ADVERTISING,
+      amount: money(150),
+      occurredAt: mskDate('2025-12-05'),
+      marketplace: Marketplace.OZON,
+      productId: productA.id,
+      saleId: saleOzonA.id,
+    },
+    {
+      type: ExpenseType.COMMISSION,
+      amount: money(150),
+      occurredAt: mskDate('2025-12-06'),
+      marketplace: Marketplace.WB,
+      productId: productA.id,
+      saleId: saleWbA.id,
+    },
+    {
+      type: ExpenseType.LOGISTICS,
+      amount: money(50),
+      occurredAt: mskDate('2025-12-06'),
+      marketplace: Marketplace.WB,
+      productId: productA.id,
+      saleId: saleWbA.id,
+    },
+    {
+      type: ExpenseType.ADVERTISING,
+      amount: money(100),
+      occurredAt: mskDate('2025-12-06'),
+      marketplace: Marketplace.WB,
+      productId: productA.id,
+      saleId: saleWbA.id,
+    },
+    {
+      type: ExpenseType.COMMISSION,
+      amount: money(240),
+      occurredAt: mskDate('2025-12-07'),
+      marketplace: Marketplace.OZON,
+      productId: productB.id,
+      saleId: saleOzonB.id,
+    },
+    {
+      type: ExpenseType.LOGISTICS,
+      amount: money(120),
+      occurredAt: mskDate('2025-12-07'),
+      marketplace: Marketplace.OZON,
+      productId: productB.id,
+      saleId: saleOzonB.id,
+    },
+    {
+      type: ExpenseType.ADVERTISING,
+      amount: money(80),
+      occurredAt: mskDate('2025-12-07'),
+      marketplace: Marketplace.OZON,
+      productId: productB.id,
+      saleId: saleOzonB.id,
+    },
   ];
   await prisma.expense.createMany({ data: expenseRows });
+  await seedBulkCatalog(prisma, SEED_TARGET_PRODUCT_COUNT);
 }
 
 async function main(): Promise<void> {
   await clearDatabase();
   await seedExpim();
+  await recalculateAllProductsFromEpoch();
+  await seedDemoActivity(prisma);
+  await seedRollingWindow(prisma);
 }
 
 main()

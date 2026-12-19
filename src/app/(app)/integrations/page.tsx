@@ -19,7 +19,6 @@ export default function IntegrationsPage() {
 
   return (
     <div className="space-y-8">
-      <h1 className="font-display text-2xl text-white">Интеграции</h1>
       <SyncCards />
       {jobsQ.isError ? (
         <p className="text-sm text-expim-text-secondary">

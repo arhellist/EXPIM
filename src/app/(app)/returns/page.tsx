@@ -2,6 +2,8 @@
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
+import { useFilters } from '@/components/layout/FiltersProvider';
+import { DateInput } from '@/components/shared/DateInput';
 import { apiFetch } from '@/lib/api/client';
 
 type ReturnRow = {
@@ -16,6 +18,7 @@ type ReturnRow = {
 };
 
 export default function ReturnsPage() {
+  const { periodTo } = useFilters();
   const client = useQueryClient();
   const listQ = useQuery({
     queryKey: ['returns'],
@@ -25,7 +28,7 @@ export default function ReturnsPage() {
   const [saleItemId, setSaleItemId] = useState('');
   const [quantity, setQuantity] = useState('1');
   const [amount, setAmount] = useState('');
-  const [returnedAt, setReturnedAt] = useState('2025-12-07');
+  const [returnedAt, setReturnedAt] = useState(periodTo);
 
   const mutation = useMutation({
     mutationFn: () =>
@@ -38,19 +41,14 @@ export default function ReturnsPage() {
           returnedAt,
         }),
       }),
-    onSuccess: () => {
-      void client.invalidateQueries({ queryKey: ['returns'] });
-      void client.invalidateQueries({ queryKey: ['dashboard'] });
+    onSuccess: async () => {
+      const { invalidateAppQueries } = await import('@/lib/invalidateAppQueries');
+      await invalidateAppQueries(client);
     },
   });
 
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-2xl text-white">Возвраты</h1>
-      <p className="text-sm text-expim-text-secondary">
-        Возврат уменьшает выручку и COGS в периоде даты возврата и восстанавливает остаток по FIFO.
-      </p>
-
       <form
         className="grid gap-3 rounded-expim border border-expim-border bg-expim-card/60 p-4 md:grid-cols-2"
         onSubmit={(e) => {
@@ -69,7 +67,7 @@ export default function ReturnsPage() {
         </label>
         <label className="text-sm">
           <span className="text-expim-text-secondary">Дата (YYYY-MM-DD)</span>
-          <input
+          <DateInput
             className="mt-1 w-full rounded-expim-sm border border-expim-border bg-expim-bg1 px-3 py-2 text-white"
             value={returnedAt}
             onChange={(e) => setReturnedAt(e.target.value)}

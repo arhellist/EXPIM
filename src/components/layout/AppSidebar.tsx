@@ -1,66 +1,124 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import { useEffect } from 'react';
+import { useNavigation } from '@/components/layout/NavigationProvider';
+import { icons, NavIcon } from '@/components/layout/navIcons';
 
-const NAV = [
-  { href: '/', label: 'Дашборд' },
-  { href: '/reports', label: 'Отчёты' },
-  { href: '/purchases', label: 'Поступления' },
-  { href: '/sales', label: 'Продажи' },
-  { href: '/expenses', label: 'Расходы' },
-  { href: '/returns', label: 'Возвраты' },
-  { href: '/inventory', label: 'Остатки' },
-  { href: '/integrations', label: 'Интеграции' },
-] as const;
+const GROUPS: Array<{
+  label: string;
+  items: Array<{ href: string; label: string; icon: keyof typeof icons }>;
+}> = [
+  {
+    label: 'Обзор',
+    items: [
+      { href: '/', label: 'Дашборд', icon: 'dashboard' },
+      { href: '/reports', label: 'Отчёты', icon: 'reports' },
+    ],
+  },
+  {
+    label: 'Операции',
+    items: [
+      { href: '/purchases', label: 'Поступления', icon: 'purchases' },
+      { href: '/sales', label: 'Продажи', icon: 'sales' },
+      { href: '/expenses', label: 'Расходы', icon: 'expenses' },
+      { href: '/returns', label: 'Возвраты', icon: 'returns' },
+      { href: '/inventory', label: 'Остатки', icon: 'inventory' },
+    ],
+  },
+  {
+    label: 'Система',
+    items: [{ href: '/integrations', label: 'Интеграции', icon: 'integrations' }],
+  },
+];
 
 type Props = {
   mobileOpen?: boolean;
   onNavigate?: () => void;
 };
 
+function isItemActive(itemHref: string, pathname: string, pendingHref: string | null): boolean {
+  if (pendingHref) return pendingHref === itemHref;
+  if (itemHref === pathname) return true;
+  if (itemHref !== '/' && pathname.startsWith(itemHref)) return true;
+  return false;
+}
+
 export function AppSidebar({ mobileOpen = false, onNavigate }: Props) {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? '/';
+  const router = useRouter();
+  const { pendingHref, navigateTo } = useNavigation();
+
+  useEffect(() => {
+    for (const g of GROUPS) {
+      for (const item of g.items) router.prefetch(item.href);
+    }
+  }, [router]);
 
   return (
     <aside
-      className="app-sidebar flex h-full flex-col border-r border-expim-border bg-expim-bg1/90 backdrop-blur-md"
+      className="app-sidebar sidebar-panel"
       style={{ width: '260px' }}
       data-testid="app-sidebar"
       aria-label="Основная навигация"
     >
-      <div className="border-b border-expim-border px-5 py-6">
-        <div className="font-display text-xl font-semibold tracking-tight text-white">
-          EXPIM
+      <div className="brand">
+        <div className="brand-logo">
+          <span>EX</span>
         </div>
-        <p className="mt-1 text-xs text-expim-text-secondary">Управленческая аналитика</p>
+        <div>
+          <div className="brand-name">EXPIM</div>
+          <div className="brand-sub">Analytics</div>
+        </div>
       </div>
-      <nav className="flex flex-1 flex-col gap-1 p-3" role="navigation" aria-label="Разделы">
-        {NAV.map((item) => {
-          const active = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={onNavigate}
-              className={`box-border rounded-expim-sm border px-3 py-2.5 text-sm transition ${
-                active
-                  ? 'border-expim-cyan/50 bg-white/5 font-medium text-white'
-                  : 'border-transparent text-expim-text-secondary hover:border-expim-border hover:bg-white/5 hover:text-white'
-              }`}
-            >
-              {item.label}
-            </Link>
-          );
-        })}
+
+      <nav className="sidebar-nav flex flex-col gap-7">
+        {GROUPS.map((group) => (
+          <div key={group.label}>
+            <div className="nav-group-label">{group.label}</div>
+            <div className="nav">
+              {group.items.map((item) => {
+                const active = isItemActive(item.href, pathname, pendingHref);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    prefetch
+                    className={`nav-item${active ? ' active' : ''}`}
+                    aria-current={active ? 'page' : undefined}
+                    onPointerDown={(e) => {
+                      if (e.button !== 0) return;
+                      if (isItemActive(item.href, pathname, null)) return;
+                      e.preventDefault();
+                      navigateTo(item.href);
+                      onNavigate?.();
+                    }}
+                    onClick={(e) => {
+                      if (isItemActive(item.href, pathname, null)) return;
+                      e.preventDefault();
+                    }}
+                  >
+                    <NavIcon>{icons[item.icon]}</NavIcon>
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </nav>
-      <div className="hidden px-4 py-3 text-xs text-expim-text-secondary md:block" data-sidebar-width-marker>
-        {/* Маркер ширины для A07.2 */}
+
+      <div className="sidebar-footer">
+        <strong>
+          <span className="status-dot" />
+          Система активна
+        </strong>
+        Демо-режим · mock-синхронизация
       </div>
-      {/* mobileOpen влияет на класс родителя через data-attr на shell */}
       <span className="sr-only">{mobileOpen ? 'menu-open' : 'menu-closed'}</span>
     </aside>
   );
 }
 
-export const SHELL_ROUTES = NAV.map((n) => n.href);
+export const SHELL_ROUTES = GROUPS.flatMap((g) => g.items.map((i) => i.href));

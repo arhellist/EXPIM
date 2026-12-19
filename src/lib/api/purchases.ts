@@ -15,8 +15,13 @@ export type PurchaseReceiptDto = {
 };
 
 export async function listPurchases(): Promise<PurchaseReceiptDto[]> {
-  const res = await apiFetch<{ items: PurchaseReceiptDto[] }>('/api/purchases');
-  return res.items;
+  const all: PurchaseReceiptDto[] = [];
+  for (let page = 1; page <= 200; page++) {
+    const res = await apiFetch<{ items: PurchaseReceiptDto[] }>(`/api/purchases?page=${page}`);
+    all.push(...res.items);
+    if (res.items.length < 20) break;
+  }
+  return all;
 }
 
 export type CreatePurchaseInput = {

@@ -1,20 +1,12 @@
-import { execSync } from 'node:child_process';
-import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { GET, POST } from '@/app/api/returns/route';
 import { GET as getDashboard } from '@/app/api/dashboard/route';
 import { prisma } from '@/infrastructure/prisma/client';
-import { recalculateAllProductsFromEpoch } from '@/infrastructure/recalc/recalculateProductFromDate';
-
-const root = path.resolve(__dirname, '../..');
+import { SEED_CATALOG } from '../../prisma/seedCatalog';
+import { ensureTestDatabase } from '../helpers/ensureTestDatabase';
 
 beforeAll(async () => {
-  if (!process.env.DATABASE_URL) {
-    process.env.DATABASE_URL = 'postgresql://expim:expim@localhost:5433/expim?schema=public';
-  }
-  execSync('npx prisma migrate deploy', { cwd: root, stdio: 'inherit' });
-  execSync('npm run seed', { cwd: root, stdio: 'inherit' });
-  await recalculateAllProductsFromEpoch();
+  await ensureTestDatabase();
 });
 
 afterAll(async () => {
@@ -34,7 +26,7 @@ function postReturn(body: unknown) {
 describe('/api/returns', () => {
   it('P1.2 — возврат уменьшает KPI выручки', async () => {
     // @acceptance P1.2 UC11
-    const product = await prisma.product.findUniqueOrThrow({ where: { sku: 'SKU-B' } });
+    const product = await prisma.product.findUniqueOrThrow({ where: { sku: SEED_CATALOG.products.spatulas.sku } });
     const { POST: postSale } = await import('@/app/api/sales/route');
     const saleRes = await postSale(
       new Request('http://localhost/api/sales', {

@@ -12,7 +12,7 @@
 - Имитация sync Ozon/WB: raw payload, jobs, идемпотентность.
 - REST API (Next.js Route Handlers), Zod, защита `/api/*` заголовком `X-Internal-Token` (см. ADR-0002 в `WitnessDone/OUTPUT/docs/adr/`).
 
-Seed-оракулы на период **2025-12-01 … 2025-12-07** (все МП): выручка **6 900 ₽**, COGS **4 000 ₽**, расходы **1 290 ₽**, чистая прибыль **1 610 ₽**, маржа **23,33%**, остатки **2 800 ₽** (TECH_SPEC §12). Даты — **Europe/Moscow** (`prisma/seed.ts`).
+Seed включает эталон §12 (**2025-12-01 … 2025-12-07**, оракулы **6 900 / 4 000 / 1 290 ₽**…) и **скользящее демо** за последние ~30 дней до даты запуска `npm run seed` (MSK). В UI период по умолчанию — **сегодня** и предыдущие 29 дней; фильтры хранятся в `localStorage`. COGS в продажах считается по **FIFO** (детали — клик по строке на дашборде или в «Продажи»).
 
 ## Архитектура
 
@@ -64,7 +64,7 @@ erDiagram
   InventoryLot ||--o{ FifoConsumption : ""
 ```
 
-Полная схема: [`prisma/schema.prisma`](prisma/schema.prisma). Демо-данные из тестового задания (`about.txt`): **Товар А/Б** + операции декабря; дополнительно в каталоге **Товар В, Г, Д** без движений (`npm run seed`).
+Полная схема: [`prisma/schema.prisma`](prisma/schema.prisma). Демо-каталог в [`prisma/seedCatalog.ts`](prisma/seedCatalog.ts): термокружка, набор лопаток и др.; **суммы и даты** как в `about.txt` §12 (`npm run seed`).
 
 ### Обоснование технических решений
 
@@ -208,9 +208,9 @@ npm run lint && npm run typecheck && npm test   # на стенде или в CI
 
 Пример: [`.env.example`](.env.example). Файл `.env` **не коммитить**.
 
-## SQL-отчёт
+## SQL-запрос для отчётности
 
-Файл [`queries/reports.sql`](queries/reports.sql) — прибыль и маржа по **товарам** и **маркетплейсам** за параметризованный период (`:from`, `:to`).
+Файл [`queries/reports.sql`](queries/reports.sql) — прибыль и маржа по **товарам** и **маркетплейсам** за параметризованный период (`:from`, `:to`). COGS в SQL берётся из таблицы `FifoConsumption` (списания лотов в хронологии поступлений).
 
 ```bash
 npx tsx scripts/run-reports-sql.ts 2025-12-01 2025-12-07
@@ -220,12 +220,39 @@ psql "$DATABASE_URL" -v from="'2025-12-01'" -v to="'2025-12-07'" -f queries/repo
 
 Сверка с REST: `GET /api/reports/products`, `GET /api/reports/marketplaces` — допуск **0,01 ₽**.
 
+Пример фрагмента (агрегация COGS по FIFO для отчёта по товарам):
+
+```sql
+SELECT si."productId", SUM(fc.amount) AS cogs
+FROM "FifoConsumption" fc
+INNER JOIN "SaleItem" si ON si.id = fc."saleItemId"
+INNER JOIN "Sale" s ON s.id = si."saleId"
+WHERE s."soldAt" >= (:from::text || 'T00:00:00+03:00')::timestamptz
+  AND s."soldAt" <= (:to::text || 'T23:59:59.999+03:00')::timestamptz
+GROUP BY si."productId";
+```
+
+Полный скрипт — в [`queries/reports.sql`](queries/reports.sql).
+
+## Автотесты ключевой бизнес-логики
+
+| Тест | Что проверяет |
+|------|----------------|
+| [`tests/fifo.test.ts`](tests/fifo.test.ts) | Домен FIFO: порядок партий, недостаток остатка, восстановление при возврате |
+| [`tests/finance-seed-oracles.test.ts`](tests/finance-seed-oracles.test.ts) | Агрегаты P&amp;L seed на 01–07.12 (выручка, COGS, расходы, маржа) |
+| [`tests/db/seed-oracles.test.ts`](tests/db/seed-oracles.test.ts) | Воспроизводимость seed и стоимость остатков §12 |
+| [`tests/recalc.test.ts`](tests/recalc.test.ts) | Пересчёт при backdating без дублей проводок |
+| [`tests/platform/reports-sql.test.ts`](tests/platform/reports-sql.test.ts) | Согласованность SQL-отчёта и REST API |
+
+Запуск: `npm run test` или быстрее `npm run test:fast`.
+
 ## Проверки
 
 ```bash
 npm run lint
 npm run typecheck
-npm run test
+npm run test          # полный набор (~3–4 мин с БД)
+npm run test:fast     # без tests/smoke (без next build), для итераций (~2 мин)
 npm run build
 
 npx playwright install chromium

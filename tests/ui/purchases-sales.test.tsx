@@ -5,28 +5,35 @@ import '@testing-library/jest-dom/vitest';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { ReactNode } from 'react';
 import PurchasesPage from '@/app/(app)/purchases/page';
 import SalesPage from '@/app/(app)/sales/page';
 import { FiltersProvider } from '@/components/layout/FiltersProvider';
 import { PurchaseForm } from '@/components/purchases/PurchaseForm';
 import { SaleForm } from '@/components/sales/SaleForm';
+import { SEED_CATALOG } from '../../prisma/seedCatalog';
 
 const products = [
-  { id: 'p-a', sku: 'SKU-A', name: 'Товар А' },
-  { id: 'p-b', sku: 'SKU-B', name: 'Товар Б' },
+  { id: 'p-a', sku: SEED_CATALOG.products.thermos.sku, name: SEED_CATALOG.products.thermos.name },
+  { id: 'p-b', sku: SEED_CATALOG.products.spatulas.sku, name: SEED_CATALOG.products.spatulas.name },
 ];
 
-import type { ReactNode } from 'react';
+/** Период, в который попадают моки §12 в тестах UI. */
+const SEED_UI_PERIOD = { from: '2025-12-01', to: '2025-12-31' };
 
-function wrapper(ui: ReactNode, withFilters = false) {
+function wrapper(ui: ReactNode) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
-  const inner = withFilters ? <FiltersProvider>{ui}</FiltersProvider> : ui;
-  return <QueryClientProvider client={client}>{inner}</QueryClientProvider>;
+  return (
+    <QueryClientProvider client={client}>
+      <FiltersProvider initialPeriod={SEED_UI_PERIOD}>{ui}</FiltersProvider>
+    </QueryClientProvider>
+  );
 }
 
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  window.localStorage.clear();
 });
 
 describe('purchases & sales UI', () => {
@@ -48,7 +55,7 @@ describe('purchases & sales UI', () => {
                 {
                   id: 'r-seed',
                   receivedAt: '2025-12-01T00:00:00+03:00',
-                  documentNumber: 'PR-A-01',
+                  documentNumber: SEED_CATALOG.documents.receiptThermos1,
                   comment: null,
                   items: [{ id: 'i1', productId: 'p-a', quantity: 1, unitCost: '800.00', lot: { quantityRemaining: 0 } }],
                 },
@@ -56,8 +63,10 @@ describe('purchases & sales UI', () => {
             }),
         }),
     );
-    render(wrapper(<PurchasesPage />, true));
-    await waitFor(() => expect(screen.getByTestId('purchases-table')).toHaveTextContent('Товар А'));
+    render(wrapper(<PurchasesPage />));
+    await waitFor(() =>
+      expect(screen.getByTestId('purchases-table')).toHaveTextContent(SEED_CATALOG.products.thermos.name),
+    );
   });
 
   it('A08.2 — submit purchase вызывает POST', async () => {
@@ -74,7 +83,14 @@ describe('purchases & sales UI', () => {
     });
     vi.stubGlobal('fetch', fetchMock);
 
-    render(wrapper(<PurchaseForm products={products} />));
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
+    render(
+      <QueryClientProvider client={client}>
+        <FiltersProvider initialPeriod={{ from: '2025-12-01', to: '2025-12-08' }}>
+          <PurchaseForm products={products} />
+        </FiltersProvider>
+      </QueryClientProvider>,
+    );
     fireEvent.change(screen.getByDisplayValue('2025-12-08'), { target: { value: '2025-12-09' } });
     const select = screen.getAllByRole('combobox')[0];
     fireEvent.change(select, { target: { value: 'p-b' } });
@@ -97,7 +113,7 @@ describe('purchases & sales UI', () => {
             error: {
               code: 'INSUFFICIENT_STOCK',
               message: 'Insufficient stock',
-              details: { sku: 'SKU-B' },
+              details: { sku: SEED_CATALOG.products.spatulas.sku },
             },
           }),
       }),
@@ -141,7 +157,7 @@ describe('purchases & sales UI', () => {
             }),
         }),
     );
-    render(wrapper(<SalesPage />, true));
+    render(wrapper(<SalesPage />));
     await waitFor(() => expect(screen.getByTestId('sales-table')).toHaveTextContent('Ozon'));
   });
 

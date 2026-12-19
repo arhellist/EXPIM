@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import { TablePagination } from '@/components/shared/TablePagination';
+import { useTablePage } from '@/hooks/useTablePage';
 export type SyncJobRow = {
   id: string;
   marketplace: 'OZON' | 'WB';
@@ -50,6 +52,8 @@ type JobsTableProps = {
 
 export function JobsTable({ jobs, payloads }: JobsTableProps) {
   const [modalPayload, setModalPayload] = useState<RawPayloadRow | null>(null);
+  const jobsPage = useTablePage(jobs, undefined, jobs.length);
+  const payloadsPage = useTablePage(payloads, undefined, payloads.length);
 
   return (
   <div className="space-y-8">
@@ -75,7 +79,7 @@ export function JobsTable({ jobs, payloads }: JobsTableProps) {
                   </td>
                 </tr>
               ) : (
-                jobs.map((job) => (
+                jobsPage.slice.map((job) => (
                   <tr key={job.id} className="border-t border-expim-border/60" data-testid="job-row">
                     <td className="px-3 py-2 font-mono text-xs text-expim-text-secondary">{job.id.slice(0, 8)}…</td>
                     <td className="px-3 py-2">{job.marketplace}</td>
@@ -97,6 +101,13 @@ export function JobsTable({ jobs, payloads }: JobsTableProps) {
             </tbody>
           </table>
         </div>
+        <TablePagination
+          page={jobsPage.page}
+          totalPages={jobsPage.totalPages}
+          totalItems={jobsPage.totalItems}
+          pageSize={jobsPage.pageSize}
+          onPageChange={jobsPage.setPage}
+        />
       </section>
 
       <section>
@@ -120,7 +131,7 @@ export function JobsTable({ jobs, payloads }: JobsTableProps) {
                   </td>
                 </tr>
               ) : (
-                payloads.map((row) => (
+                payloadsPage.slice.map((row) => (
                   <tr key={row.id} className="border-t border-expim-border/60">
                     <td className="px-3 py-2 font-mono text-xs">{row.id.slice(0, 8)}…</td>
                     <td className="px-3 py-2">{row.marketplace}</td>
@@ -142,6 +153,13 @@ export function JobsTable({ jobs, payloads }: JobsTableProps) {
             </tbody>
           </table>
         </div>
+        <TablePagination
+          page={payloadsPage.page}
+          totalPages={payloadsPage.totalPages}
+          totalItems={payloadsPage.totalItems}
+          pageSize={payloadsPage.pageSize}
+          onPageChange={payloadsPage.setPage}
+        />
       </section>
 
       {modalPayload ? (

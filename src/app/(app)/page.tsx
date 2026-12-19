@@ -1,15 +1,16 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
+import { TablePagination } from '@/components/shared/TablePagination';
+import { useTablePage } from '@/hooks/useTablePage';
 import { DashboardCharts } from '@/components/dashboard/Charts';
 import { KpiGrid } from '@/components/dashboard/KpiGrid';
 import { useFilters } from '@/components/layout/FiltersProvider';
 import { DetailPanel, type SelectedOperation } from '@/components/shared/DetailPanel';
 import { fetchDashboard } from '@/lib/api/dashboard';
 import { fetchOperationDetails } from '@/lib/api/operations';
-import { listPurchases } from '@/lib/api/purchases';
-import { listSales } from '@/lib/api/sales';
+import { formatDayMonth, formatMarketplaceLabel, formatRub } from '@/lib/format';
 
 export default function DashboardPage() {
   const { periodFrom, periodTo, marketplace } = useFilters();
@@ -19,9 +20,6 @@ export default function DashboardPage() {
     queryKey: ['dashboard', periodFrom, periodTo, marketplace],
     queryFn: () => fetchDashboard(periodFrom, periodTo, mp),
   });
-
-  const salesQ = useQuery({ queryKey: ['sales'], queryFn: listSales });
-  const purchasesQ = useQuery({ queryKey: ['purchases'], queryFn: listPurchases });
 
   const [selected, setSelected] = useState<SelectedOperation | null>(null);
   const detailsQ = useQuery({
@@ -33,33 +31,11 @@ export default function DashboardPage() {
     enabled: !!selected,
   });
 
-  const operations = useMemo(() => {
-    const rows: Array<SelectedOperation & { sortKey: string; sub: string }> = [];
-    for (const s of salesQ.data ?? []) {
-      rows.push({
-        type: 'sale',
-        id: s.id,
-        label: `Продажа ${s.marketplace}`,
-        sortKey: s.soldAt,
-        sub: s.externalSaleId ?? s.id.slice(0, 8),
-      });
-    }
-    for (const p of purchasesQ.data ?? []) {
-      rows.push({
-        type: 'purchase',
-        id: p.id,
-        label: 'Поступление',
-        sortKey: p.receivedAt,
-        sub: p.documentNumber ?? p.id.slice(0, 8),
-      });
-    }
-    return rows.sort((a, b) => b.sortKey.localeCompare(a.sortKey)).slice(0, 12);
-  }, [salesQ.data, purchasesQ.data]);
+  const lines = dashboardQ.data?.recentSaleLines ?? [];
+  const tablePage = useTablePage(lines, undefined, `${periodFrom}|${periodTo}|${marketplace}`);
 
   return (
     <div className="space-y-6">
-      <PageHeader />
-
       {dashboardQ.isLoading ? <p className="text-expim-text-secondary">Загрузка дашборда…</p> : null}
       {dashboardQ.isError ? (
         <p className="text-expim-magenta">Ошибка загрузки дашборда</p>
@@ -71,32 +47,80 @@ export default function DashboardPage() {
         </>
       ) : null}
 
-      <section>
-        <h2 className="mb-2 font-display text-lg text-white">Последние операции</h2>
-        <div className="overflow-x-auto rounded-expim border border-expim-border">
-          <table className="w-full text-sm">
-            <thead className="sticky top-0 bg-expim-bg1 text-expim-text-secondary">
+      <div className="card">
+        <div className="card-header">
+          <div>
+            <h2 className="card-title">
+              <span className="dot-accent" />
+              Последние операции
+            </h2>
+            <div className="card-sub">Детализация по каждой продаже</div>
+          </div>
+        </div>
+        <div className="table-wrap">
+          <table>
+            <thead>
               <tr>
-                <th className="px-4 py-2 text-left">Тип</th>
-                <th className="px-4 py-2 text-left">ID</th>
+                <th>Дата</th>
+                <th>Площадка</th>
+                <th>Товар</th>
+                <th className="num">Кол-во</th>
+                <th className="num">Цена</th>
+                <th className="num">COGS</th>
+                <th className="num">Расходы</th>
+                <th className="num">Прибыль</th>
               </tr>
             </thead>
             <tbody data-testid="operations-table">
-              {operations.map((op) => (
-                <tr
-                  key={`${op.type}-${op.id}`}
-                  className="cursor-pointer border-t border-expim-border/50 hover:bg-white/5"
-                  data-testid="operation-row"
-                  onClick={() => setSelected({ type: op.type, id: op.id, label: op.label })}
-                >
-                  <td className="px-4 py-2">{op.label}</td>
-                  <td className="px-4 py-2 font-mono text-xs">{op.sub}</td>
+              {tablePage.slice.map((row) => {
+                const profit = Number(row.profit);
+                return (
+                  <tr
+                    key={row.saleItemId}
+                    className="cursor-pointer"
+                    data-testid="operation-row"
+                    onClick={() =>
+                      setSelected({
+                        type: 'sale',
+                        id: row.saleId,
+                        label: `Продажа · ${row.productName}`,
+                      })
+                    }
+                  >
+                    <td>{formatDayMonth(row.soldAt)}</td>
+                    <td>
+                      <span className={row.marketplace === 'OZON' ? 'tag-ozon' : 'tag-wb'}>
+                        {formatMarketplaceLabel(row.marketplace)}
+                      </span>
+                    </td>
+                    <td className="strong">{row.productName}</td>
+                    <td className="num">{row.quantity}</td>
+                    <td className="num">{formatRub(row.revenue)}</td>
+                    <td className="num">{formatRub(row.cogs)}</td>
+                    <td className="num">{formatRub(row.expenses)}</td>
+                    <td className={`num ${profit >= 0 ? 'profit-pos' : 'profit-neg'}`}>
+                      {profit >= 0 ? '+' : ''}
+                      {formatRub(profit)}
+                    </td>
+                  </tr>
+                );
+              })}
+              {!dashboardQ.isLoading && lines.length === 0 ? (
+                <tr>
+                  <td colSpan={8}>Нет продаж в периоде</td>
                 </tr>
-              ))}
+              ) : null}
             </tbody>
           </table>
         </div>
-      </section>
+        <TablePagination
+          page={tablePage.page}
+          totalPages={tablePage.totalPages}
+          totalItems={tablePage.totalItems}
+          pageSize={tablePage.pageSize}
+          onPageChange={tablePage.setPage}
+        />
+      </div>
 
       <DetailPanel
         open={!!selected}
@@ -106,15 +130,6 @@ export default function DashboardPage() {
         payload={detailsQ.data ?? null}
         error={detailsQ.isError ? 'Не удалось загрузить детали' : null}
       />
-    </div>
-  );
-}
-
-function PageHeader() {
-  return (
-    <div>
-      <h1 className="font-display text-2xl text-white">Дашборд</h1>
-      <p className="text-expim-text-secondary">Управленческие KPI и динамика</p>
     </div>
   );
 }

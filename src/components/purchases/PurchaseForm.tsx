@@ -1,11 +1,15 @@
 'use client';
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { z } from 'zod';
+import { useFilters } from '@/components/layout/FiltersProvider';
+import { DateInput } from '@/components/shared/DateInput';
 import type { ProductDto } from '@/lib/api/products';
 import { createPurchase } from '@/lib/api/purchases';
 import { ApiError } from '@/lib/api/client';
+import { invalidateAppQueries } from '@/lib/invalidateAppQueries';
+import { periodIncludingDay } from '@/lib/period';
 
 const schema = z.object({
   receivedAt: z.string().min(1, 'Укажите дату'),
@@ -22,7 +26,12 @@ export type PurchaseFormProps = {
 
 export function PurchaseForm({ products, onSuccess }: PurchaseFormProps) {
   const qc = useQueryClient();
-  const [receivedAt, setReceivedAt] = useState('2025-12-08');
+  const { periodFrom, periodTo, setPeriod } = useFilters();
+  const [receivedAt, setReceivedAt] = useState(periodTo);
+
+  useEffect(() => {
+    setReceivedAt(periodTo);
+  }, [periodTo]);
   const [documentNumber, setDocumentNumber] = useState('');
   const [productId, setProductId] = useState('');
   const [quantity, setQuantity] = useState('1');
@@ -32,8 +41,13 @@ export function PurchaseForm({ products, onSuccess }: PurchaseFormProps) {
 
   const mutation = useMutation({
     mutationFn: createPurchase,
-    onSuccess: async () => {
-      await qc.invalidateQueries({ queryKey: ['purchases'] });
+    onSuccess: async (receipt) => {
+      const day = receipt.receivedAt.slice(0, 10);
+      const next = periodIncludingDay(periodFrom, periodTo, day);
+      if (next.from !== periodFrom || next.to !== periodTo) {
+        setPeriod(next.from, next.to);
+      }
+      await invalidateAppQueries(qc);
       setApiError(null);
       onSuccess?.();
     },
@@ -76,13 +90,17 @@ export function PurchaseForm({ products, onSuccess }: PurchaseFormProps) {
   };
 
   return (
-    <div className="rounded-expim border border-expim-border bg-expim-card p-4">
-      <h2 className="font-display text-lg text-white">Новое поступление</h2>
-      <div className="mt-4 grid gap-3 md:grid-cols-2">
+    <div className="card">
+      <div className="card-header">
+        <div className="card-title">
+          <span className="dot-accent" />
+          Новое поступление
+        </div>
+      </div>
+      <div className="grid gap-3 md:grid-cols-2">
         <label className="text-sm text-expim-text-secondary">
           Дата поступления
-          <input
-            type="date"
+          <DateInput
             value={receivedAt}
             onChange={(e) => setReceivedAt(e.target.value)}
             className="mt-1 w-full rounded-expim-sm border border-expim-border bg-black/30 px-2 py-2"
@@ -101,7 +119,7 @@ export function PurchaseForm({ products, onSuccess }: PurchaseFormProps) {
           <select
             value={productId}
             onChange={(e) => setProductId(e.target.value)}
-            className="mt-1 w-full rounded-expim-sm border border-expim-border bg-black/30 px-2 py-2"
+            className="select-expim"
           >
             <option value="">—</option>
             {products.map((p) => (

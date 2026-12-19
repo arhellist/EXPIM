@@ -8,6 +8,10 @@ export default defineConfig({
     environment: 'node',
     include: ['tests/**/*.test.ts', 'tests/**/*.test.tsx'],
     testTimeout: 180_000,
+    hookTimeout: 180_000,
+    env: {
+      EXPIM_SEED_FAST: '1',
+    },
     // Интеграционные тесты с общей БД — без параллельного seed.
     fileParallelism: false,
   },
