@@ -228,12 +228,12 @@
     },
     "note": "статистическая оценка, а не замена tax_pass: веса перераспределены по компонентам с непустым знаменателем"
   },
-  "timestamp": "2026-12-19T09:29:13.601Z",
+  "timestamp": "2026-12-19T09:52:30.238Z",
   "code_hash": {
-    "git_head": "bf18540dc450fec2b60e55302ba10be66d3fd408",
+    "git_head": "bf16bd67ce71a16cd26dd311a6e72e8ad48a05b7",
     "git_dirty": null,
     "produces": [],
-    "git_tree": "7e9ba1a95ae519dd50d7efdadaff5095bdbb685c"
+    "git_tree": "a60c63fa048a62cb1c88b9e7e624032d31d37210"
   },
-  "evidence_hash": "091e99ffb0f902e1b56c4573309daf5688b8fd03acc94baa6512a24749ef2646"
+  "evidence_hash": "3ef84a6730c1968ad183b87e768806b9148aeab8d9c0c8b9aadf1324854aa3c8"
 }
